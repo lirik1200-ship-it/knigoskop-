@@ -636,6 +636,7 @@ body.present .report{display:none!important;}
 .free-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-md);flex-wrap:wrap;padding:12px 14px;border:1px solid var(--ink);font-family:var(--text);font-weight:500;font-size:15px;line-height:1.35;color:var(--ink);}
 .free-bar b{font-weight:700;}
 .free-go{padding:9px 14px;background:var(--ink);color:var(--canvas);font-family:var(--ui);font-weight:700;font-size:13px;}
+.fin-free{margin:var(--s-sm) 0;}
 .how{display:flex;flex-direction:column;gap:var(--s-md);padding-top:var(--s-md);border-top:1px solid var(--ink);}
 .cover .how-steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-md);}
 .cover .how-steps li{display:grid;grid-template-columns:44px 1fr;column-gap:var(--s-sm);row-gap:0;padding:0;border:0;counter-increment:none;}
@@ -968,6 +969,7 @@ body:has(#intro:not([hidden])) .menu-btn{background:rgba(24,23,21,.9);color:#f4e
       <p class="rank" id="finRank"></p>
       <div class="fin-teams" id="finTeams" hidden></div>
       <p class="note" id="finSync" style="text-align:center" hidden></p>
+      <div class="free-bar fin-free" id="finFree" hidden><span>Бесплатные сцены на сегодня сыграны, поэтому партия закончилась раньше. Завтра будут ещё шесть.</span><button class="free-go" id="finFreeGo" type="button">Открыть все сцены</button></div>
       <div id="finList"></div>
       <aside class="byline byline-fin">
         <img class="byline-ph" src="img/author.jpg" alt="Кирилл Минкин">
@@ -1192,8 +1194,8 @@ body:has(#intro:not([hidden])) .menu-btn{background:rgba(24,23,21,.9);color:#f4e
   <div class="gate" id="gate" hidden>
     <div class="gate-card">
       <img src="img/emblem.png" alt="">
-      <h1 id="gateH">Две сцены на сегодня сыграны</h1>
-      <p class="gate-lead" id="gateLead">Завтра можно сыграть ещё две. Чтобы продолжить сейчас, подпишитесь на <b>@egeminkin</b> в Telegram или вступите в группу ВКонтакте. Бот проверит подписку и пришлёт ссылку на все сцены.</p>
+      <h1 id="gateH">Бесплатные сцены на сегодня сыграны</h1>
+      <p class="gate-lead" id="gateLead">Завтра можно сыграть ещё шесть. Чтобы продолжить сейчас, подпишитесь на <b>@egeminkin</b> в Telegram или вступите в группу ВКонтакте. Бот проверит подписку и пришлёт ссылку на все сцены.</p>
       <a class="seal-btn gate-go" id="gateGo" href="#" target="_blank" rel="noopener">Открыть через Telegram</a>
       <a class="seal-btn gate-go gate-alt" id="gateVk" href="#" target="_blank" rel="noopener">Открыть через ВКонтакте</a>
       <button class="gate-codelink" id="codeToggle" type="button">У меня есть код</button>
@@ -2717,7 +2719,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets();});
 /* ---------- rounds ---------- */
 function startRound(){
   const R=S.list[S.r]; S.a=blankAnswer();
-  if(!BOOT&&!S.present&&window.KG&&!KG.allow(R.id)) return; // без подписки: 2 сцены в день
+  if(!BOOT&&!S.present&&window.KG&&!KG.allow(R.id)){ // без подписки: 6 сцен в день
+    if(S.r>0){ $('gate').hidden=true; S.list=S.list.slice(0,S.r); S.cut=true; showFinal(); } // сыгранные сцены подводим итогами
+    return; }
   const H=!!R.hero; $('labPlace').textContent=H?'Герой':'Место'; $('chipPlace').dataset.open=H?'sheetHero':'sheetMap'; $('heroInput').value='';
   document.querySelectorAll('.top .rw').forEach(e=>e.textContent=H?'Герой':'Глава');
   $('roundNum').textContent=S.r+1; $('roundTot').textContent=S.list.length; scoreLine();
@@ -2820,6 +2824,7 @@ function showFinal(){
   if(S.teams){const [a,b]=S.teams;$('finTeams').hidden=false;$('finTeams').innerHTML=`<span class="${a.score>b.score?'w':''}">${esc(a.n)}: ${fmt(a.score)}</span><span class="${b.score>a.score?'w':''}">${esc(b.n)}: ${fmt(b.score)}</span>`;$('finRank').textContent=a.score===b.score?'Ничья!':'Победа: '+(a.score>b.score?a.n:b.n);}else $('finTeams').hidden=true;
   if(S.present){$('finTotal').textContent=fmt(S.teams[0].score)+' : '+fmt(S.teams[1].score);$('finOf').textContent='счёт команд';}
   const fs=$('finSync'); fs.hidden=!S.lesson; if(S.lesson){fs.textContent='Отправляю результат учителю…'; saveLesson().then(()=>{fs.textContent=S.lesson.err?'Результат не удалось отправить — покажите этот экран учителю.':'Результат отправлен учителю (урок '+S.lesson.code+').';});}
+  $('finFree').hidden=!S.cut;
   $('result').hidden=true; $('final').hidden=false; $('final').scrollTop=0;
 }
 $('btnAgain').onclick=()=>{if(S&&S.present){exitPresent();return;}$('final').hidden=true;$('intro').hidden=false;};
@@ -3260,9 +3265,10 @@ function homeRefresh(){
   const k=window.KG&&KG.info?KG.info():null, bar=$('freeBar');
   if(!k||k.ok){ bar.hidden=true; return; }
   const left=Math.max(0,k.free-k.used); bar.hidden=false;
-  $('freeTxt').innerHTML=left?'Без подписки сегодня '+(left===1?'ещё одна сцена.':'ещё '+left+' сцены.'):'Бесплатные сцены на сегодня сыграны, завтра будут новые.';
+  $('freeTxt').innerHTML=left?'Без подписки сегодня '+(left===1?'ещё одна сцена.':'ещё '+left+' '+sceneWord(left)+'.'):'Бесплатные сцены на сегодня сыграны, завтра будут новые.';
 }
 $('freeGo').onclick=()=>{ if(window.KG&&KG.gate) KG.gate(); };
+$('finFreeGo').onclick=()=>{ if(window.KG&&KG.gate) KG.gate(); };
 addEventListener('kgchange',homeRefresh);
 $('teachGo').onclick=e=>{e.stopPropagation();openTeacherSet(MODE);};
 document.querySelector('.teach-card').onclick=()=>openTeacherSet(MODE);
@@ -3305,11 +3311,11 @@ drawRuler();
 </script>
 
 <script>
-/* --- доступ: 2 сцены в день бесплатно, дальше по подписке (Telegram-канал или сообщество ВКонтакте, проверяет worker/knigoskop-bot.js).
+/* --- доступ: 6 сцен в день бесплатно, дальше по подписке (Telegram-канал или сообщество ВКонтакте, проверяет worker/knigoskop-bot.js).
    Ссылки учителя (?s=…) и командная игра открыты всегда. --- */
 (function(){
   const API='https://knigoskop.lirik1200.workers.dev', BOT='knigosop_bot', VK='club243636418';
-  const KT='knigoskop_tg', KV='knigoskop_tg_ok', KF='knigoskop_free', FREE=2, FRESH=12*3600e3, GRACE=7*24*3600e3;
+  const KT='knigoskop_tg', KV='knigoskop_tg_ok', KF='knigoskop_free', FREE=6, FRESH=12*3600e3, GRACE=7*24*3600e3;
   const gate=document.getElementById('gate'), msg=document.getElementById('gateMsg');
   const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
   document.getElementById('gateGo').href='https://t.me/'+BOT+'?start=game';
@@ -3318,8 +3324,8 @@ drawRuler();
   const show=(text,cls)=>{msg.className='msg'+(cls?' '+cls:'');msg.textContent=text||'';};
   const open=()=>{closeSheets();show(NOTE);
     const out=!OK&&!LESSON&&freeIds().length>=FREE;
-    document.getElementById('gateH').textContent=out?'Две сцены на сегодня сыграны':'Все сцены по подписке';
-    document.getElementById('gateLead').innerHTML=(out?'Завтра можно сыграть ещё две. Чтобы продолжить сейчас, подпишитесь':'Без подписки открыты две сцены в день. Чтобы играть без ограничений, подпишитесь')+
+    document.getElementById('gateH').textContent=out?'Бесплатные сцены на сегодня сыграны':'Все сцены по подписке';
+    document.getElementById('gateLead').innerHTML=(out?'Завтра можно сыграть ещё шесть. Чтобы продолжить сейчас, подпишитесь':'Без подписки открыты шесть сцен в день. Чтобы играть без ограничений, подпишитесь')+
       ' на <b>@egeminkin</b> в Telegram или вступите в группу ВКонтакте. Бот проверит подписку и пришлёт ссылку на все сцены.';
     gate.hidden=false;gate.scrollTop=0;};
   document.getElementById('gateBack').onclick=()=>{gate.hidden=true;$('result').hidden=true;$('final').hidden=true;$('intro').hidden=false;showStep('stepMode');};

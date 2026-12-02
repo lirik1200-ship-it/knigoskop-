@@ -7,7 +7,7 @@
 //   BOT_TOKEN \u2014 \u0441\u0435\u043a\u0440\u0435\u0442, \u0442\u043e\u043a\u0435\u043d \u0431\u043e\u0442\u0430 \u0438\u0437 @BotFather
 //   SIGN_KEY  \u2014 \u0441\u0435\u043a\u0440\u0435\u0442, \u043b\u044e\u0431\u0430\u044f \u0434\u043b\u0438\u043d\u043d\u0430\u044f \u0441\u043b\u0443\u0447\u0430\u0439\u043d\u0430\u044f \u0441\u0442\u0440\u043e\u043a\u0430 (\u043f\u043e\u0434\u043f\u0438\u0441\u044c \u0441\u0441\u044b\u043b\u043e\u043a \u0434\u043e\u0441\u0442\u0443\u043f\u0430)
 //   CHANNEL   \u2014 \u043f\u0435\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f, \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 @egeminkin
-//   GAME_URL  \u2014 \u043f\u0435\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f, \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 https://lirik1200-ship-it.github.io/knigoskop-/
+//   GAME_URL  \u2014 \u043f\u0435\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f, \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 https://knigo-skop.ru/
 //   DAY_ON    \u2014 \u043f\u0435\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f, 1 = \u043f\u0443\u0431\u043b\u0438\u043a\u043e\u0432\u0430\u0442\u044c \u00ab\u0421\u0446\u0435\u043d\u0443 \u0434\u043d\u044f\u00bb (Cron `0 11,14 * * *` = 14:00 \u0438 17:00 \u041c\u0421\u041a; \u0434\u043d\u0438 \u0438 \u0432\u0440\u0435\u043c\u044f \u0431\u0435\u0440\u0443\u0442\u0441\u044f \u0438\u0437 day.json)
 //   IG_ON, IG_USER_ID, IG_TOKEN \u2014 \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u044f \u0440\u043e\u043b\u0438\u043a\u043e\u0432 \u0432 Instagram (\u0441\u043c. \u0431\u043b\u043e\u043a \u00abInstagram\u00bb \u043d\u0438\u0436\u0435); \u043a\u043e\u043c\u0430\u043d\u0434\u0430 /ig [n] \u2014 \u043f\u0440\u043e\u0431\u043d\u0430\u044f \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u044f
 //   VK_GROUP  \u2014 \u043f\u0435\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f, id \u0441\u043e\u043e\u0431\u0449\u0435\u0441\u0442\u0432\u0430 \u0412\u041a\u043e\u043d\u0442\u0430\u043a\u0442\u0435 (\u0447\u0438\u0441\u043b\u043e \u0431\u0435\u0437 \u043c\u0438\u043d\u0443\u0441\u0430), \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 243636418
@@ -21,7 +21,7 @@ const TTL = 30 * 24 * 3600; // \u0441\u0441\u044b\u043b\u043a\u0430 \u0434\u043e
 
 export default {
   async scheduled(event, env, ctx) {
-    if (String(env.DAY_ON) === '1') ctx.waitUntil(postDay(env, env.CHANNEL));
+    if (String(env.DAY_ON) === '1') ctx.waitUntil(Promise.all([postDay(env, env.CHANNEL), postExtras(env)]));
   },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -107,7 +107,12 @@ async function onUpdate(req, env, ctx) {
     return new Response('ok');
   }
 
+  // \u043e\u0442\u043a\u0443\u0434\u0430 \u043f\u0440\u0438\u0448\u0451\u043b \u0447\u0435\u043b\u043e\u0432\u0435\u043a: /start <\u043c\u0435\u0442\u043a\u0430> (ig, tt, vk, tg \u2026) \u2014 \u0442\u043e\u043b\u044c\u043a\u043e \u0441\u0447\u0451\u0442\u0447\u0438\u043a \u043f\u043e \u0434\u043d\u044f\u043c, \u0431\u0435\u0437 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0435\u0439
+  const src = (cb ? String(cb.data || '').split(':')[1] : (msg.text || '').split(/\s+/)[1]) || 'direct';
+  const SRC = /^[\w-]{1,24}$/.test(src) ? src : 'direct';
+  if (msg) await countEvent(env, 'bot', SRC).catch(() => {});
   const st = await memberStatus(env, from.id);
+  if (st === 'member') await countEvent(env, 'access', SRC).catch(() => {});
   if (st === 'member') {
     const token = await makeToken(env, from.id);
     await api(env, 'sendMessage', {
@@ -118,10 +123,10 @@ async function onUpdate(req, env, ctx) {
   } else if (st === 'none') {
     await api(env, 'sendMessage', {
       chat_id: chat,
-      text: '\u0412\u0441\u0435 \u0441\u0446\u0435\u043d\u044b \u00ab\u041a\u043d\u0438\u0433\u043e\u0441\u043a\u043e\u043f\u0430\u00bb \u043e\u0442\u043a\u0440\u044b\u0442\u044b \u0434\u043b\u044f \u043f\u043e\u0434\u043f\u0438\u0441\u0447\u0438\u043a\u043e\u0432 \u043a\u0430\u043d\u0430\u043b\u0430 ' + env.CHANNEL + '. \u0411\u0435\u0437 \u043f\u043e\u0434\u043f\u0438\u0441\u043a\u0438 \u043c\u043e\u0436\u043d\u043e \u0441\u044b\u0433\u0440\u0430\u0442\u044c \u0434\u0432\u0435 \u0441\u0446\u0435\u043d\u044b \u0432 \u0434\u0435\u043d\u044c.\n\n\u041f\u043e\u0434\u043f\u0438\u0448\u0438\u0442\u0435\u0441\u044c \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u00ab\u042f \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u043b\u0441\u044f\u00bb.',
+      text: '\u0412\u0441\u0435 \u0441\u0446\u0435\u043d\u044b \u00ab\u041a\u043d\u0438\u0433\u043e\u0441\u043a\u043e\u043f\u0430\u00bb \u043e\u0442\u043a\u0440\u044b\u0442\u044b \u0434\u043b\u044f \u043f\u043e\u0434\u043f\u0438\u0441\u0447\u0438\u043a\u043e\u0432 \u043a\u0430\u043d\u0430\u043b\u0430 ' + env.CHANNEL + '. \u0411\u0435\u0437 \u043f\u043e\u0434\u043f\u0438\u0441\u043a\u0438 \u043c\u043e\u0436\u043d\u043e \u0441\u044b\u0433\u0440\u0430\u0442\u044c \u0448\u0435\u0441\u0442\u044c \u0441\u0446\u0435\u043d \u0432 \u0434\u0435\u043d\u044c.\n\n\u041f\u043e\u0434\u043f\u0438\u0448\u0438\u0442\u0435\u0441\u044c \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u00ab\u042f \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u043b\u0441\u044f\u00bb.',
       reply_markup: { inline_keyboard: [
         [{ text: '\u041f\u043e\u0434\u043f\u0438\u0441\u0430\u0442\u044c\u0441\u044f \u043d\u0430 \u043a\u0430\u043d\u0430\u043b', url: channelLink(env) }],
-        [{ text: '\u042f \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u043b\u0441\u044f', callback_data: 'check' }],
+        [{ text: '\u042f \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u043b\u0441\u044f', callback_data: 'check:' + SRC }],
       ] },
     });
   } else {
@@ -238,7 +243,8 @@ async function postDay(env, chat, i, opts) {
   if (!post.ok) return '\u041f\u043e\u0441\u0442 \u043d\u0435 \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u0435\u043d: ' + post.description;
   const poll = await api(env, 'sendPoll', {
     chat_id: chat,
-    question: '\u0418\u0437 \u043a\u0430\u043a\u043e\u0433\u043e \u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u044d\u0442\u0430 \u0441\u0446\u0435\u043d\u0430?',
+    // q: 'author': \u0432 \u044d\u0442\u043e\u0442 \u0434\u0435\u043d\u044c \u0441\u043f\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u043c \u0430\u0432\u0442\u043e\u0440\u0430, \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u044b \u0432 options \u2014 \u0430\u0432\u0442\u043e\u0440\u044b
+    question: d.q === 'author' ? '\u041a\u0442\u043e \u043d\u0430\u043f\u0438\u0441\u0430\u043b \u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0434\u0435\u043d\u0438\u0435, \u0438\u0437 \u043a\u043e\u0442\u043e\u0440\u043e\u0433\u043e \u044d\u0442\u0430 \u0441\u0446\u0435\u043d\u0430?' : '\u0418\u0437 \u043a\u0430\u043a\u043e\u0433\u043e \u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u044d\u0442\u0430 \u0441\u0446\u0435\u043d\u0430?',
     options: d.options.map(text => ({ text })),
     type: 'quiz',
     correct_option_id: d.correct,
@@ -247,11 +253,30 @@ async function postDay(env, chat, i, opts) {
   });
   let res = poll.ok ? 'ok' : '\u041e\u043f\u0440\u043e\u0441 \u043d\u0435 \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u0435\u043d: ' + poll.description;
   // \u0442\u043e \u0436\u0435 \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0438 \u0442\u043e\u0442 \u0436\u0435 \u0440\u043e\u043b\u0438\u043a, \u043d\u043e \u0432\u0435\u0440\u0442\u0438\u043a\u0430\u043b\u044c\u043d\u044b\u0439 \u0438 \u0441 \u0433\u043e\u043b\u043e\u0441\u043e\u043c, \u0443\u0445\u043e\u0434\u0438\u0442 \u0432 Instagram
-  if (chat === env.CHANNEL && String(env.IG_ON) === '1') {
+  if (chat === env.CHANNEL && String(env.IG_ON) === '1' && d.ig) {
     const ig = await postInstagram(env, d, i, 24);
     if (ig !== 'ok') res += ' \u00b7 ' + ig;
   }
   return res;
+}
+
+/* ---------- \u0440\u0430\u0437\u043e\u0432\u044b\u0435 \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u0438: day.json \u2192 extra ----------
+   [{date:'2026-11-24', time:'17:00', video:'img/promo/\u2026.mp4', ig:'\u043f\u043e\u0434\u043f\u0438\u0441\u044c \u0434\u043b\u044f Instagram', tg:'\u043f\u043e\u0434\u043f\u0438\u0441\u044c \u0434\u043b\u044f \u043a\u0430\u043d\u0430\u043b\u0430 (HTML)'}]
+   ig/tg \u043c\u043e\u0436\u043d\u043e \u043d\u0435 \u0443\u043a\u0430\u0437\u044b\u0432\u0430\u0442\u044c \u2014 \u0442\u043e\u0433\u0434\u0430 \u0432 \u044d\u0442\u0443 \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0443 \u043f\u043e\u0441\u0442 \u043d\u0435 \u0443\u0445\u043e\u0434\u0438\u0442. \u0412\u0440\u0435\u043c\u044f \u2014 \u043e\u0434\u043d\u043e \u0438\u0437 \u0447\u0430\u0441\u043e\u0432 Cron (14:00 \u0438\u043b\u0438 17:00 \u041c\u0421\u041a). */
+async function postExtras(env) {
+  const D = await (await fetch(env.GAME_URL + 'day.json?' + Date.now())).json();
+  const now = Date.now(), today = dayMSK(now), hour = new Date(now + MSK).getUTCHours();
+  const out = [];
+  for (const e of D.extra || []) {
+    if (dayMSK(Date.parse(e.date)) !== today || parseInt(e.time, 10) !== hour) continue;
+    const url = env.GAME_URL + e.video;
+    if (e.tg) {
+      const r = await api(env, 'sendVideo', { chat_id: env.CHANNEL, video: url, caption: e.tg, parse_mode: 'HTML', supports_streaming: true });
+      out.push('tg ' + e.video + ': ' + (r.ok ? 'ok' : r.description));
+    }
+    if (e.ig && String(env.IG_ON) === '1') out.push('ig ' + e.video + ': ' + await igReel(env, url, e.ig, 24));
+  }
+  return out.join('\n') || '\u043d\u0435\u0442 \u0440\u0430\u0437\u043e\u0432\u044b\u0445 \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u0439 \u043d\u0430 \u044d\u0442\u043e\u0442 \u0447\u0430\u0441';
 }
 
 /* ---------- Instagram: Reels \u0447\u0435\u0440\u0435\u0437 Graph API ----------
@@ -265,17 +290,20 @@ async function igCall(env, path, params, get) {
   const r = await fetch(IG_API + path + (get ? '?' + q : ''), get ? {} : { method: 'POST', body: q });
   return r.json();
 }
-// tries \u2014 \u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0440\u0430\u0437 \u043f\u043e 5 \u0441 \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0442\u044c, \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u0430\u043b \u043b\u0438 Instagram \u0432\u0438\u0434\u0435\u043e
+// \u0440\u043e\u043b\u0438\u043a \u0441\u0446\u0435\u043d\u044b: \u043f\u043e\u0434\u043f\u0438\u0441\u044c \u0431\u0435\u0440\u0451\u0442\u0441\u044f \u0438\u0437 day.json (\u043f\u043e\u043b\u0435 ig \u2014 \u0441\u0432\u043e\u044f \u0443 \u043a\u0430\u0436\u0434\u043e\u0433\u043e \u0440\u043e\u043b\u0438\u043a\u0430), \u0438\u043d\u0430\u0447\u0435 \u043e\u0431\u0449\u0430\u044f
 async function postInstagram(env, d, i, tries) {
-  if (!env.IG_USER_ID || !env.IG_TOKEN) return '\u043d\u0435 \u0437\u0430\u0434\u0430\u043d\u044b IG_USER_ID \u0438 IG_TOKEN';
-  const caption = `\u0421\u0426\u0415\u041d\u0410 \u0414\u041d\u042f \u00b7 \u2116 ${i + 1}\n\n${HOOKS[i % HOOKS.length]}\n` +
-    `\u041f\u0430\u043d\u043e\u0440\u0430\u043c\u0430 \u043f\u043e\u0432\u043e\u0440\u0430\u0447\u0438\u0432\u0430\u0435\u0442\u0441\u044f \u043f\u043e \u043a\u0440\u0443\u0433\u0443, \u043f\u0440\u0438\u0441\u043c\u043e\u0442\u0440\u0438\u0442\u0435\u0441\u044c \u043a \u0434\u0435\u0442\u0430\u043b\u044f\u043c. \u0412 \u0438\u0433\u0440\u0435 \u0437\u0434\u0435\u0441\u044c ${hiddenDetails(d.spots)} \u0438\u0437 \u0442\u0435\u043a\u0441\u0442\u0430.\n\n` +
+  if (!d.ig) return '\u0434\u043b\u044f \u044d\u0442\u043e\u0439 \u0441\u0446\u0435\u043d\u044b \u0435\u0449\u0451 \u043d\u0435\u0442 \u0432\u0435\u0440\u0442\u0438\u043a\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0440\u043e\u043b\u0438\u043a\u0430 (\u043f\u043e\u043b\u0435 ig \u0432 day.json)';
+  const caption = typeof d.ig === 'string' ? d.ig : `\u0421\u0426\u0415\u041d\u0410 \u0414\u041d\u042f \u00b7 \u2116 ${i + 1}\n\n${HOOKS[i % HOOKS.length]}\n` +
+    `\u0412 \u0438\u0433\u0440\u0435 \u0437\u0434\u0435\u0441\u044c ${hiddenDetails(d.spots)} \u0438\u0437 \u0442\u0435\u043a\u0441\u0442\u0430.\n\n` +
     '\u0418\u0437 \u043a\u0430\u043a\u043e\u0433\u043e \u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u044d\u0442\u0430 \u0441\u0446\u0435\u043d\u0430? \u041f\u0438\u0448\u0438\u0442\u0435 \u043e\u0442\u0432\u0435\u0442 \u0432 \u043a\u043e\u043c\u043c\u0435\u043d\u0442\u0430\u0440\u0438\u044f\u0445 \ud83d\udc47\n\n' +
     '\u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u0441\u0435\u0431\u044f \u043c\u043e\u0436\u043d\u043e \u0432 \u0438\u0433\u0440\u0435 \u00ab\u041a\u043d\u0438\u0433\u043e\u0441\u043a\u043e\u043f\u044a\u00bb: \u0441\u0441\u044b\u043b\u043a\u0430 \u0432 \u0448\u0430\u043f\u043a\u0435 \u043f\u0440\u043e\u0444\u0438\u043b\u044f.\n\n' +
     `#\u0441\u0446\u0435\u043d\u0430_\u0434\u043d\u044f #\u043a\u043d\u0438\u0433\u043e\u0441\u043a\u043e\u043f #${d.grade}\u043a\u043b\u0430\u0441\u0441 #\u043b\u0438\u0442\u0435\u0440\u0430\u0442\u0443\u0440\u0430 #\u0435\u0433\u044d #\u0440\u0443\u0441\u0441\u043a\u0430\u044f\u043b\u0438\u0442\u0435\u0440\u0430\u0442\u0443\u0440\u0430`;
-  const c = await igCall(env, env.IG_USER_ID + '/media', {
-    media_type: 'REELS', video_url: env.GAME_URL + 'img/day/' + d.id + '_v.mp4', caption, share_to_feed: 'true',
-  });
+  return igReel(env, env.GAME_URL + 'img/day/' + d.id + '_v.mp4', caption, tries);
+}
+// tries \u2014 \u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0440\u0430\u0437 \u043f\u043e 5 \u0441 \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0442\u044c, \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u0430\u043b \u043b\u0438 Instagram \u0432\u0438\u0434\u0435\u043e
+async function igReel(env, video_url, caption, tries) {
+  if (!env.IG_USER_ID || !env.IG_TOKEN) return '\u043d\u0435 \u0437\u0430\u0434\u0430\u043d\u044b IG_USER_ID \u0438 IG_TOKEN';
+  const c = await igCall(env, env.IG_USER_ID + '/media', { media_type: 'REELS', video_url, caption, share_to_feed: 'true' });
   if (!c.id) return '\u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 \u043d\u0435 \u0441\u043e\u0437\u0434\u0430\u043d: ' + (c.error ? c.error.message : JSON.stringify(c));
   for (let k = 0; k < tries; k++) {
     await sleep(5000);
@@ -355,7 +383,7 @@ async function statsText(env, days) {
   const V = sc.reduce((a, x) => a + x.v, 0), N = sc.reduce((a, x) => a + x.n, 0);
   const pc = (a, b) => b ? Math.round(100 * a / b) + '%' : '0%';
   let names = {};
-  try { const G = await (await fetch(env.GAME_URL + 'day.json')).json(); names = Object.fromEntries(G.days.map(d => [d.id, d.options[d.correct]])); } catch (e) {}
+  try { const G = await (await fetch(env.GAME_URL + 'day.json')).json(); names = Object.fromEntries(G.days.map(d => [d.id, (d.explanation.match(/\u00ab(.+?)\u00bb/) || [])[1] || d.options[d.correct]])); } catch (e) {}
   const avg = x => (x.pl + x.dr + x.au + x.ti) / x.n;
   const enough = sc.filter(x => x.n >= 3).sort((a, b) => avg(a) - avg(b));
   const line = x => `\u00ab${names[x.id] || x.id}\u00bb: \u0432 \u0441\u0440\u0435\u0434\u043d\u0435\u043c ${Math.round(avg(x))} \u043e\u0447\u043a., \u043e\u0442\u0432\u0435\u0442\u043e\u0432 ${x.n}`;
@@ -367,6 +395,9 @@ async function statsText(env, days) {
     `\u0421\u0446\u0435\u043d \u043e\u0442\u043a\u0440\u044b\u0442\u043e: ${V}, \u043e\u0442\u0432\u0435\u0447\u0435\u043d\u043e: ${N} (${pc(N, V)})\n` +
     `\u0412\u0435\u0440\u043d\u043e \u043d\u0430\u0437\u0432\u0430\u043d\u043e \u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0434\u0435\u043d\u0438\u0435: ${pc(Math.round(T), N)}, \u0430\u0432\u0442\u043e\u0440: ${pc(Math.round(A), N)}, \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435: ${pc(Math.round(Dr), N)}\n` +
     `\u041b\u0438\u0441\u0442\u043e\u0432 \u0440\u0430\u0441\u043f\u0435\u0447\u0430\u0442\u0430\u043d\u043e: ${E('print')}, \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043e\u043a \u043d\u0430 \u0442\u0435\u043b\u0435\u0444\u043e\u043d: ${E('install')}, \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0439 \u043e\u0431 \u043e\u0448\u0438\u0431\u043a\u0430\u0445: ${E('report')}`;
+  const SN = { ig: 'Instagram', tt: 'TikTok', th: 'Threads', vk: '\u0412\u041a', tg: 'Telegram \u00ab\u041a\u043d\u0438\u0433\u043e\u0441\u043a\u043e\u043f\u042a\u00bb', game: '\u0441\u0442\u0430\u0440\u044b\u0435 \u0441\u0441\u044b\u043b\u043a\u0438', direct: '\u0431\u0435\u0437 \u043c\u0435\u0442\u043a\u0438' };
+  const by = e => ev.filter(x => x.ev === e).sort((a, b) => b.n - a.n).map(x => `${SN[x.k] || x.k} ${x.n}`).join(', ');
+  if (E('bot')) t += `\n\n<b>\u041e\u0442\u043a\u0443\u0434\u0430 \u043f\u0440\u0438\u0445\u043e\u0434\u044f\u0442 \u0432 \u0431\u043e\u0442\u0430</b>\n\u041d\u0430\u0436\u0430\u043b\u0438 \u00ab\u0421\u0442\u0430\u0440\u0442\u00bb: <b>${E('bot')}</b> (${by('bot')})\n\u041f\u043e\u043b\u0443\u0447\u0438\u043b\u0438 \u0434\u043e\u0441\u0442\u0443\u043f \u043a \u0438\u0433\u0440\u0435: <b>${E('access')}</b> (${by('access') || '\u043f\u043e\u043a\u0430 \u043d\u0438\u043a\u0442\u043e'})`;
   const hard = enough.slice(0, Math.min(5, Math.ceil(enough.length / 2))), easy = enough.slice(hard.length).reverse().slice(0, 5);
   if (hard.length) t += '\n\n<b>\u0422\u0440\u0443\u0434\u043d\u0435\u0435 \u0432\u0441\u0435\u0433\u043e</b>\n' + hard.map(line).join('\n');
   if (easy.length) t += '\n\n<b>\u041b\u0435\u0433\u0447\u0435 \u0432\u0441\u0435\u0433\u043e</b>\n' + easy.map(line).join('\n');

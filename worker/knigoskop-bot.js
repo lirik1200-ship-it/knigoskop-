@@ -5,7 +5,7 @@
 //   BOT_TOKEN — секрет, токен бота из @BotFather
 //   SIGN_KEY  — секрет, любая длинная случайная строка (подпись ссылок доступа)
 //   CHANNEL   — переменная, например @egeminkin
-//   GAME_URL  — переменная, например https://lirik1200-ship-it.github.io/knigoskop-/
+//   GAME_URL  — переменная, например https://knigo-skop.ru/
 //   DAY_ON    — переменная, 1 = публиковать «Сцену дня» (Cron `0 11,14 * * *` = 14:00 и 17:00 МСК; дни и время берутся из day.json)
 //   IG_ON, IG_USER_ID, IG_TOKEN — публикация роликов в Instagram (см. блок «Instagram» ниже); команда /ig [n] — пробная публикация
 //   VK_GROUP  — переменная, id сообщества ВКонтакте (число без минуса), например 243636418
@@ -19,7 +19,7 @@ const TTL = 30 * 24 * 3600; // ссылка доступа живёт 30 дне�
 
 export default {
   async scheduled(event, env, ctx) {
-    if (String(env.DAY_ON) === '1') ctx.waitUntil(postDay(env, env.CHANNEL));
+    if (String(env.DAY_ON) === '1') ctx.waitUntil(Promise.all([postDay(env, env.CHANNEL), postExtras(env)]));
   },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -105,7 +105,12 @@ async function onUpdate(req, env, ctx) {
     return new Response('ok');
   }
 
+  // откуда пришёл человек: /start <метка> (ig, tt, vk, tg …) — только счётчик по дням, без пользователей
+  const src = (cb ? String(cb.data || '').split(':')[1] : (msg.text || '').split(/\s+/)[1]) || 'direct';
+  const SRC = /^[\w-]{1,24}$/.test(src) ? src : 'direct';
+  if (msg) await countEvent(env, 'bot', SRC).catch(() => {});
   const st = await memberStatus(env, from.id);
+  if (st === 'member') await countEvent(env, 'access', SRC).catch(() => {});
   if (st === 'member') {
     const token = await makeToken(env, from.id);
     await api(env, 'sendMessage', {
@@ -116,10 +121,10 @@ async function onUpdate(req, env, ctx) {
   } else if (st === 'none') {
     await api(env, 'sendMessage', {
       chat_id: chat,
-      text: 'Все сцены «Книгоскопа» открыты для подписчиков канала ' + env.CHANNEL + '. Без подписки можно сыграть две сцены в день.\n\nПодпишитесь и нажмите «Я подписался».',
+      text: 'Все сцены «Книгоскопа» открыты для подписчиков канала ' + env.CHANNEL + '. Без подписки можно сыграть шесть сцен в день.\n\nПодпишитесь и нажмите «Я подписался».',
       reply_markup: { inline_keyboard: [
         [{ text: 'Подписаться на канал', url: channelLink(env) }],
-        [{ text: 'Я подписался', callback_data: 'check' }],
+        [{ text: 'Я подписался', callback_data: 'check:' + SRC }],
       ] },
     });
   } else {
@@ -236,7 +241,8 @@ async function postDay(env, chat, i, opts) {
   if (!post.ok) return 'Пост не отправлен: ' + post.description;
   const poll = await api(env, 'sendPoll', {
     chat_id: chat,
-    question: 'Из какого произведения эта сцена?',
+    // q: 'author': в этот день спрашиваем автора, варианты в options — авторы
+    question: d.q === 'author' ? 'Кто написал произведение, из которого эта сцена?' : 'Из какого произведения эта сцена?',
     options: d.options.map(text => ({ text })),
     type: 'quiz',
     correct_option_id: d.correct,
@@ -245,11 +251,30 @@ async function postDay(env, chat, i, opts) {
   });
   let res = poll.ok ? 'ok' : 'Опрос не отправлен: ' + poll.description;
   // то же расписание и тот же ролик, но вертикальный и с голосом, уходит в Instagram
-  if (chat === env.CHANNEL && String(env.IG_ON) === '1') {
+  if (chat === env.CHANNEL && String(env.IG_ON) === '1' && d.ig) {
     const ig = await postInstagram(env, d, i, 24);
     if (ig !== 'ok') res += ' · ' + ig;
   }
   return res;
+}
+
+/* ---------- разовые публикации: day.json → extra ----------
+   [{date:'2026-11-24', time:'17:00', video:'img/promo/….mp4', ig:'подпись для Instagram', tg:'подпись для канала (HTML)'}]
+   ig/tg можно не указывать — тогда в эту площадку пост не уходит. Время — одно из часов Cron (14:00 или 17:00 МСК). */
+async function postExtras(env) {
+  const D = await (await fetch(env.GAME_URL + 'day.json?' + Date.now())).json();
+  const now = Date.now(), today = dayMSK(now), hour = new Date(now + MSK).getUTCHours();
+  const out = [];
+  for (const e of D.extra || []) {
+    if (dayMSK(Date.parse(e.date)) !== today || parseInt(e.time, 10) !== hour) continue;
+    const url = env.GAME_URL + e.video;
+    if (e.tg) {
+      const r = await api(env, 'sendVideo', { chat_id: env.CHANNEL, video: url, caption: e.tg, parse_mode: 'HTML', supports_streaming: true });
+      out.push('tg ' + e.video + ': ' + (r.ok ? 'ok' : r.description));
+    }
+    if (e.ig && String(env.IG_ON) === '1') out.push('ig ' + e.video + ': ' + await igReel(env, url, e.ig, 24));
+  }
+  return out.join('\n') || 'нет разовых публикаций на этот час';
 }
 
 /* ---------- Instagram: Reels через Graph API ----------
@@ -263,17 +288,20 @@ async function igCall(env, path, params, get) {
   const r = await fetch(IG_API + path + (get ? '?' + q : ''), get ? {} : { method: 'POST', body: q });
   return r.json();
 }
-// tries — сколько раз по 5 с проверять, обработал ли Instagram видео
+// ролик сцены: подпись берётся из day.json (поле ig — своя у каждого ролика), иначе общая
 async function postInstagram(env, d, i, tries) {
-  if (!env.IG_USER_ID || !env.IG_TOKEN) return 'не заданы IG_USER_ID и IG_TOKEN';
-  const caption = `СЦЕНА ДНЯ · № ${i + 1}\n\n${HOOKS[i % HOOKS.length]}\n` +
-    `Панорама поворачивается по кругу, присмотритесь к деталям. В игре здесь ${hiddenDetails(d.spots)} из текста.\n\n` +
+  if (!d.ig) return 'для этой сцены ещё нет вертикального ролика (поле ig в day.json)';
+  const caption = typeof d.ig === 'string' ? d.ig : `СЦЕНА ДНЯ · № ${i + 1}\n\n${HOOKS[i % HOOKS.length]}\n` +
+    `В игре здесь ${hiddenDetails(d.spots)} из текста.\n\n` +
     'Из какого произведения эта сцена? Пишите ответ в комментариях 👇\n\n' +
     'Проверить себя можно в игре «Книгоскопъ»: ссылка в шапке профиля.\n\n' +
     `#сцена_дня #книгоскоп #${d.grade}класс #литература #егэ #русскаялитература`;
-  const c = await igCall(env, env.IG_USER_ID + '/media', {
-    media_type: 'REELS', video_url: env.GAME_URL + 'img/day/' + d.id + '_v.mp4', caption, share_to_feed: 'true',
-  });
+  return igReel(env, env.GAME_URL + 'img/day/' + d.id + '_v.mp4', caption, tries);
+}
+// tries — сколько раз по 5 с проверять, обработал ли Instagram видео
+async function igReel(env, video_url, caption, tries) {
+  if (!env.IG_USER_ID || !env.IG_TOKEN) return 'не заданы IG_USER_ID и IG_TOKEN';
+  const c = await igCall(env, env.IG_USER_ID + '/media', { media_type: 'REELS', video_url, caption, share_to_feed: 'true' });
   if (!c.id) return 'контейнер не создан: ' + (c.error ? c.error.message : JSON.stringify(c));
   for (let k = 0; k < tries; k++) {
     await sleep(5000);
@@ -353,7 +381,7 @@ async function statsText(env, days) {
   const V = sc.reduce((a, x) => a + x.v, 0), N = sc.reduce((a, x) => a + x.n, 0);
   const pc = (a, b) => b ? Math.round(100 * a / b) + '%' : '0%';
   let names = {};
-  try { const G = await (await fetch(env.GAME_URL + 'day.json')).json(); names = Object.fromEntries(G.days.map(d => [d.id, d.options[d.correct]])); } catch (e) {}
+  try { const G = await (await fetch(env.GAME_URL + 'day.json')).json(); names = Object.fromEntries(G.days.map(d => [d.id, (d.explanation.match(/«(.+?)»/) || [])[1] || d.options[d.correct]])); } catch (e) {}
   const avg = x => (x.pl + x.dr + x.au + x.ti) / x.n;
   const enough = sc.filter(x => x.n >= 3).sort((a, b) => avg(a) - avg(b));
   const line = x => `«${names[x.id] || x.id}»: в среднем ${Math.round(avg(x))} очк., ответов ${x.n}`;
@@ -365,6 +393,9 @@ async function statsText(env, days) {
     `Сцен открыто: ${V}, отвечено: ${N} (${pc(N, V)})\n` +
     `Верно названо произведение: ${pc(Math.round(T), N)}, автор: ${pc(Math.round(A), N)}, направление: ${pc(Math.round(Dr), N)}\n` +
     `Листов распечатано: ${E('print')}, установок на телефон: ${E('install')}, сообщений об ошибках: ${E('report')}`;
+  const SN = { ig: 'Instagram', tt: 'TikTok', th: 'Threads', vk: 'ВК', tg: 'Telegram «КнигоскопЪ»', game: 'старые ссылки', direct: 'без метки' };
+  const by = e => ev.filter(x => x.ev === e).sort((a, b) => b.n - a.n).map(x => `${SN[x.k] || x.k} ${x.n}`).join(', ');
+  if (E('bot')) t += `\n\n<b>Откуда приходят в бота</b>\nНажали «Старт»: <b>${E('bot')}</b> (${by('bot')})\nПолучили доступ к игре: <b>${E('access')}</b> (${by('access') || 'пока никто'})`;
   const hard = enough.slice(0, Math.min(5, Math.ceil(enough.length / 2))), easy = enough.slice(hard.length).reverse().slice(0, 5);
   if (hard.length) t += '\n\n<b>Труднее всего</b>\n' + hard.map(line).join('\n');
   if (easy.length) t += '\n\n<b>Легче всего</b>\n' + easy.map(line).join('\n');
