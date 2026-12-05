@@ -538,6 +538,7 @@ img[src$="emblem.png"]{filter:none!important;}
 .seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);}
 .seg button{padding:12px;font-family:var(--display);font-size:22px;line-height:1;}
 .seg button+button{border-left:1.5px solid var(--ink);}
+#tsMode{grid-template-columns:repeat(3,1fr);}
 .seg button small{display:block;margin-top:5px;font-family:var(--ui);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--body);}
 .seg button.on{background:var(--ink);color:var(--canvas);}
 .seg button.on small{color:#bdbdbd;}
@@ -636,6 +637,7 @@ body.present .report{display:none!important;}
 /* ---------- главная: шире на компьютере, карточки рядом, «как это работает», сцена дня, учителям ---------- */
 .cover:has(> #stepMode:not([hidden])){max-width:980px;}
 .mode-grid{display:grid;gap:var(--s-lg);}
+@media (min-width:900px){.mode-grid{grid-template-columns:repeat(3,1fr)!important;}}
 .wn-list{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;}
 .wn-list strong{font-weight:600;color:var(--ink);}
 .free-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-md);flex-wrap:wrap;padding:12px 14px;border:1px solid var(--ink);font-family:var(--text);font-weight:500;font-size:15px;line-height:1.35;color:var(--ink);}
@@ -1096,6 +1098,7 @@ body.present .res-marks{display:none;}
         <p class="sub">Игра по русской литературе для 5–11 классов</p>
         <a class="hero-day" id="heroDay" href="#" hidden></a>
         <div class="whatsnew" id="whatsNew" hidden><b>Новое</b><ul class="wn-list">
+          <li>Третья игра «Угадай автора»: писатель по его вещам и фактам из жизни. Пока 10 авторов 10–11 классов.</li>
           <li>Ещё 20 героев, от Митрофанушки до Воланда. Всего их 39.</li>
           <li>Меню ☰ теперь на каждом экране.</li>
           <li>Игру можно поставить на телефон.</li>
@@ -1106,6 +1109,7 @@ body.present .res-marks{display:none;}
         <div class="mode-grid">
         <button class="mode-card" data-mode="scene" type="button"><img src="img/s_strannik.webp" alt=""><span class="tag" id="mcScene">42 сцены</span><span class="num">I</span><span class="in"><span class="t">Угадай сцену</span><span class="d">Узнайте произведение по месту действия.</span></span></button>
         <button class="mode-card" data-mode="hero" type="button"><img src="img/s_h_chatsky.webp" alt=""><span class="tag new" id="mcHero">Новое · 5 героев</span><span class="num">II</span><span class="in"><span class="t">Угадай героя</span><span class="d">Узнайте героя по его вещам.</span></span></button>
+        <button class="mode-card" data-mode="author" type="button"><img src="img/s_w_chekhov.webp" alt=""><span class="tag new" id="mcAuthor">Новое · 10 писателей</span><span class="num">III</span><span class="in"><span class="t">Угадай автора</span><span class="d">Узнайте писателя по вещам и фактам из жизни.</span></span></button>
         </div>
         <section class="how" aria-labelledby="howH">
           <h3 class="how-h" id="howH">Как играть</h3>
@@ -1158,6 +1162,12 @@ body.present .res-marks{display:none;}
             <li><span><b>Автор и название.</b> Выберите портрет (подписи можно включить) и впишите название.</span></li>
             <li><span><b>Панель мешает?</b> Сверните её язычком сверху и разверните, когда будете готовы ответить.</span></li>
           </ol>
+          <ol id="rulesAuthor" hidden>
+            <li><span><b>Рассмотрите натюрморт.</b> Все вещи на столе принадлежали одному писателю.</span></li>
+            <li><span><b>Найдите детали.</b> За предметами спрятаны факты из его жизни. Детали не подсвечены.</span></li>
+            <li><span><b>Назовите писателя.</b> Впишите фамилию и найдите его портрет.</span></li>
+            <li><span><b>Произведение и направление.</b> Впишите любое его произведение и отметьте направление на шкале.</span></li>
+          </ol>
           <ol id="rulesHero" hidden>
             <li><span><b>Рассмотрите натюрморт.</b> Все вещи на столе принадлежат одному литературному герою.</span></li>
             <li><span><b>Найдите детали.</b> Нажимайте на предметы: у каждой из 3–5 деталей есть косвенная подсказка. Детали не подсвечены.</span></li>
@@ -1191,7 +1201,7 @@ body.present .res-marks{display:none;}
     <div class="hub-tabs" id="hubTabs"><button class="on" data-tab="set" type="button">Набор</button><button data-tab="class" type="button">Классу</button><button data-tab="slide" type="button">На слайде</button><button data-tab="print" type="button">Лист</button></div>
     <section class="hub-tab" data-tab="set">
       <p class="note">Отметьте, что должно выпасть ученикам. Набор сохраняется в этом браузере и нужен для ссылки и для игры на слайде.</p>
-      <div class="seg" id="tsMode"><button data-m="scene" type="button">Сцены<small id="tsMcScene"></small></button><button data-m="hero" type="button">Герои<small id="tsMcHero"></small></button></div>
+      <div class="seg" id="tsMode"><button data-m="scene" type="button">Сцены<small id="tsMcScene"></small></button><button data-m="hero" type="button">Герои<small id="tsMcHero"></small></button><button data-m="author" type="button">Писатели<small id="tsMcAuthor"></small></button></div>
       <div class="ts-bar"><span id="tsCount">Выбрано: 0</span><button class="grade-all" id="tsReset" type="button">Сбросить</button></div>
       <div id="tsList"></div>
       <div class="ts-next" id="tsNext"><span id="tsNextTxt">Отметьте хотя бы одну позицию</span><div class="ts-next-btns"><button type="button" data-goto="class">Ссылка классу</button><button type="button" data-goto="slide">На слайде</button><button type="button" data-goto="print">Лист</button></div></div>
@@ -1277,6 +1287,7 @@ body.present .res-marks{display:none;}
     <button type="button" data-go="home">Главная<small>выбор игры</small></button>
     <button type="button" data-go="scene">Угадай сцену<small>новая партия</small></button>
     <button type="button" data-go="hero">Угадай героя<small>новая партия</small></button>
+    <button type="button" data-go="author">Угадай автора<small>новая партия</small></button>
     <button type="button" data-go="lib">Моя библиотека</button>
     <button type="button" data-go="teacher">Кабинет учителя</button>
     <button type="button" data-go="install" id="menuInstall">Установить на телефон<small>иконка на экране</small></button>
@@ -2588,8 +2599,121 @@ const HEROES = [
           {x:.56,y:.32,w:.16,h:.35,t:'Шахматы',q:'Фигуры на этой доске живые, а партию с хозяином играет огромный кот.'},
           {x:.72,y:.48,w:.25,h:.47,t:'Примус',q:'С ним в лапах кот из свиты устраивает пожар в Торгсине и в ресторане писателей.'}]}
 ];
+/* --- режим «Угадай автора»: натюрморт из вещей писателя, детали — факты биографии.
+   Поля как у героя (hero:true), плюс who:true; titleAlt — любое произведение автора (в форме norm). --- */
+const WRITERS = [
+  {id:'w_ostrovsky', hero:true, who:true, grade:10, loop:1, img:'img/s_w_ostrovsky.webp', heroName:'Александр Николаевич Островский', heroAlt:['островский','александр островский','александр николаевич островский'],
+   title:'Гроза', titleAlt:['гроза','бесприданница','свои люди сочтемся','лес','снегурочка','на всякого мудреца довольно простоты','волки и овцы','доходное место','бедность не порок','банкрот','таланты и поклонники','горячее сердце'],
+   author:'ostrovsky', dir:5, year:'1823–1886', works:'«Гроза», «Бесприданница», «Свои люди — сочтёмся»', place:'',
+   details:['театральная маска и занавес','судебные дела','самовар и пряники','удочка','Волга за окном'],
+   desc:'Островский — создатель русского национального театра: он написал около пятидесяти пьес, и многие из них до сих пор идут на сцене. Он первым показал в театре быт московского купечества, а Малый театр называют «Домом Островского».',
+   quote:'', cite:'',
+   spots:[{x:0,y:.05,w:.22,h:.75,t:'Маска и занавес',q:'Почти полвека его пьесы шли в одном московском театре, который так и называют его домом.'},
+          {x:.13,y:.59,w:.44,h:.39,t:'Судебные дела',q:'В молодости он служил в московском суде и насмотрелся купеческих тяжб, которые потом переселились в его комедии.'},
+          {x:.30,y:.02,w:.40,h:.56,t:'Самовар',q:'Он вырос в Замоскворечье, купеческом районе Москвы, и первым показал на сцене купеческий быт.'},
+          {x:.80,y:0,w:.20,h:.98,t:'Удочка',q:'Лето он проводил в костромской усадьбе и любил сидеть с удочкой у реки.'},
+          {x:.50,y:0,w:.30,h:.50,t:'Волга',q:'Поездка по Волге подарила ему вымышленный волжский город, где над обрывом разражается гроза.'}]},
+  {id:'w_turgenev', hero:true, who:true, grade:10, loop:1, img:'img/s_w_turgenev.webp', heroName:'Иван Сергеевич Тургенев', heroAlt:['тургенев','иван тургенев','иван сергеевич тургенев'],
+   title:'Отцы и дети', titleAlt:['отцы и дети','записки охотника','муму','ася','бежин луг','бирюк','дворянское гнездо','накануне','рудин','первая любовь','хорь и калиныч','стихотворения в прозе','русский язык','певцы','вешние воды','дым','новь'],
+   author:'turgenev', dir:5, year:'1818–1883', works:'«Отцы и дети», «Записки охотника», «Муму»', place:'',
+   details:['ружьё и ягдташ','легавая собака','ноты и оперный бинокль','вид Парижа','дубовая аллея'],
+   desc:'Тургенев — один из самых читаемых в Европе русских писателей XIX века. Страстный охотник, он прославился рассказами о встречах на охоте, а в романе «Отцы и дети» показал спор поколений и нового героя — нигилиста Базарова.',
+   quote:'', cite:'',
+   spots:[{x:.03,y:0,w:.27,h:.68,t:'Ружьё и ягдташ',q:'Страстный охотник, он исходил с ружьём Орловскую губернию, а потом написал цикл рассказов о встречах на охоте.'},
+          {x:.57,y:.38,w:.40,h:.48,t:'Собака',q:'Верная легавая всегда была рядом с хозяином на охоте.'},
+          {x:.06,y:.70,w:.52,h:.27,t:'Ноты и бинокль',q:'Почти сорок лет его жизнь была связана с французской певицей, ради неё он подолгу жил за границей.'},
+          {x:.31,y:0,w:.30,h:.47,t:'Париж',q:'Последние годы он прожил во Франции и умер под Парижем.'},
+          {x:.77,y:0,w:.23,h:.48,t:'Аллея',q:'Родовая усадьба в Орловской губернии с вековыми деревьями — его любимое место в России.'}]},
+  {id:'w_nekrasov', hero:true, who:true, grade:10, loop:1, img:'img/s_w_nekrasov.webp', heroName:'Николай Алексеевич Некрасов', heroAlt:['некрасов','николай некрасов','николай алексеевич некрасов'],
+   title:'Кому на Руси жить хорошо', titleAlt:['кому на руси жить хорошо','мороз красный нос','железная дорога','крестьянские дети','тройка','размышления у парадного подъезда','русские женщины','дедушка мазай и зайцы','поэт и гражданин','элегия','несжатая полоса','на волге','школьник','вчерашний день часу в шестом'],
+   author:'nekrasov', dir:5, year:'1821–1878', works:'«Кому на Руси жить хорошо», «Мороз, Красный нос», «Железная дорога»', place:'',
+   details:['журналы с правкой','медвежья шкура и ружьё','карты и деньги','бурлаки на картине'],
+   desc:'Некрасов — поэт и издатель, который почти тридцать лет руководил лучшими русскими журналами. Главная тема его стихов — жизнь простого народа, а поэма «Кому на Руси жить хорошо» стала народной энциклопедией.',
+   quote:'', cite:'',
+   spots:[{x:.29,y:.44,w:.49,h:.42,t:'Журналы',q:'Почти тридцать лет он издавал лучшие русские журналы, в том числе основанный когда-то Пушкиным.'},
+          {x:0,y:.12,w:.34,h:.88,t:'Медвежья шкура',q:'Заядлый охотник, он ходил даже на медведя.'},
+          {x:.56,y:.68,w:.44,h:.32,t:'Карты',q:'Ему часто везло в карты, и играл он по-крупному.'},
+          {x:.41,y:0,w:.45,h:.36,t:'Бурлаки',q:'Тяжёлая народная жизнь, от бурлаков на Волге до крестьянок в поле, стала главной темой его стихов.'}]},
+  {id:'w_dostoevsky', hero:true, who:true, grade:10, loop:1, img:'img/s_w_dostoevsky.webp', heroName:'Фёдор Михайлович Достоевский', heroAlt:['достоевский','федор достоевский','федор михайлович достоевский'],
+   title:'Преступление и наказание', titleAlt:['преступление и наказание','идиот','братья карамазовы','бедные люди','белые ночи','бесы','униженные и оскорбленные','игрок','записки из мертвого дома','мальчик у христа на елке','подросток','неточка незванова','двойник'],
+   author:'dostoevsky', dir:5, year:'1821–1881', works:'«Преступление и наказание», «Идиот», «Братья Карамазовы»', place:'',
+   details:['кандалы','рулетка','Евангелие','тетрадь со стенографией','петербургский двор-колодец'],
+   desc:'Достоевский — писатель, который исследовал самые тёмные и самые светлые стороны человеческой души. Он пережил смертный приговор и каторгу, а его романы о совести, вере и свободе читают во всём мире.',
+   quote:'', cite:'',
+   spots:[{x:0,y:.40,w:.30,h:.57,t:'Кандалы',q:'За участие в кружке вольнодумцев его приговорили к смертной казни, которую в последний момент заменили каторгой в Омске.'},
+          {x:.30,y:.27,w:.36,h:.30,t:'Рулетка',q:'Он мучительно увлекался рулеткой и проигрывал на немецких курортах последние деньги.'},
+          {x:.27,y:.58,w:.35,h:.42,t:'Евангелие',q:'По дороге на каторгу жёны декабристов подарили ему Евангелие, и он хранил его всю жизнь.'},
+          {x:.61,y:.55,w:.39,h:.45,t:'Стенография',q:'Чтобы успеть к сроку, он продиктовал роман стенографистке за 26 дней, а потом женился на ней.'},
+          {x:.62,y:0,w:.33,h:.40,t:'Двор-колодец',q:'Почти все его романы живут в тесном и душном Петербурге.'}]},
+  {id:'w_tolstoy', hero:true, who:true, grade:10, loop:1, img:'img/s_w_tolstoy.webp', heroName:'Лев Николаевич Толстой', heroAlt:['толстой','лев толстой','лев николаевич толстой'],
+   title:'Война и мир', titleAlt:['война и мир','анна каренина','детство','отрочество','юность','после бала','кавказский пленник','севастопольские рассказы','воскресение','хаджи мурат','смерть ивана ильича','казаки','крейцерова соната','отец сергий','живой труп'],
+   author:'tolstoy', dir:5, year:'1828–1910', works:'«Война и мир», «Анна Каренина», «Детство»', place:'',
+   details:['сапоги и сапожный инструмент','коса','плуг','крестьянская рубаха','велосипед','грифельная доска'],
+   desc:'Толстой — автор романа-эпопеи «Война и мир», одной из величайших книг мировой литературы. Граф и владелец Ясной Поляны, в старости он стремился жить просто, как крестьянин, и проповедовал непротивление злу насилием.',
+   quote:'', cite:'',
+   spots:[{x:0,y:.49,w:.38,h:.51,t:'Сапоги',q:'Граф и владелец огромного имения сам шил себе сапоги.'},
+          {x:0,y:0,w:.22,h:.48,t:'Коса',q:'Летом он выходил на покос вместе с крестьянами.'},
+          {x:.24,y:.06,w:.17,h:.50,t:'Плуг',q:'Художник Репин написал картину, где хозяин этих вещей сам идёт за плугом.'},
+          {x:.42,y:.30,w:.20,h:.58,t:'Рубаха',q:'Он ходил в простой рубахе с поясом, и такой фасон потом назвали по его фамилии.'},
+          {x:.61,y:.20,w:.32,h:.48,t:'Велосипед',q:'Он научился ездить на велосипеде в 67 лет.'},
+          {x:.72,y:.68,w:.26,h:.22,t:'Грифельная доска',q:'В своём имении он открыл школу для крестьянских детей и сам написал для них учебник.'}]},
+  {id:'w_chekhov', hero:true, who:true, grade:10, loop:1, img:'img/s_w_chekhov.webp', heroName:'Антон Павлович Чехов', heroAlt:['чехов','антон чехов','антон павлович чехов'],
+   title:'Вишнёвый сад', titleAlt:['вишневый сад','чайка','три сестры','дядя ваня','человек в футляре','крыжовник','о любви','ионыч','хамелеон','толстый и тонкий','палата 6','палата номер 6','дама с собачкой','каштанка','ванька','лошадиная фамилия','злоумышленник','смерть чиновника','тоска','степь','попрыгунья','остров сахалин','хирургия','налим'],
+   author:'chekhov', dir:5, year:'1860–1904', works:'«Вишнёвый сад», «Человек в футляре», «Чайка»', place:'',
+   details:['врачебный саквояж','карта Сахалина','мангуст','две таксы','пенсне','Ялта за окном'],
+   desc:'Чехов — мастер короткого рассказа и создатель нового театра, где главное происходит не в словах, а между ними. Начинал он с юмористических сценок, а стал одним из самых ставящих драматургов мира.',
+   quote:'', cite:'',
+   spots:[{x:0,y:.32,w:.36,h:.45,t:'Саквояж',q:'По профессии он был врачом и шутил, что медицина его законная жена, а литература любовница.'},
+          {x:.21,y:0,w:.30,h:.46,t:'Карта',q:'Он проехал через всю Сибирь, чтобы описать каторжный остров на краю России.'},
+          {x:.53,y:.30,w:.19,h:.36,t:'Мангуст',q:'На обратном пути с Дальнего Востока он купил на Цейлоне мангуста и привёз его домой.'},
+          {x:.60,y:.63,w:.40,h:.27,t:'Таксы',q:'Двух такс ему подарил издатель, а клички им дали в честь лекарств.'},
+          {x:.30,y:.73,w:.22,h:.18,t:'Пенсне',q:'Без него хозяина этих вещей трудно представить на фотографиях.'},
+          {x:.70,y:0,w:.30,h:.43,t:'Ялта',q:'Последние годы из-за болезни он жил у моря, в белом доме среди кипарисов.'}]},
+  {id:'w_bunin', hero:true, who:true, grade:11, loop:1, img:'img/s_w_bunin.webp', heroName:'Иван Алексеевич Бунин', heroAlt:['бунин','иван бунин','иван алексеевич бунин'],
+   title:'Господин из Сан-Франциско', titleAlt:['господин из сан франциско','темные аллеи','чистый понедельник','антоновские яблоки','легкое дыхание','солнечный удар','жизнь арсеньева','окаянные дни','деревня','митина любовь','холодная осень','косцы','листопад','суходол'],
+   author:'bunin', dir:5, year:'1870–1953', works:'«Господин из Сан-Франциско», «Тёмные аллеи», «Чистый понедельник»', place:'',
+   details:['Нобелевская медаль','корзина антоновских яблок','чемодан эмигранта','тёмная аллея'],
+   desc:'Бунин — поэт и прозаик, первый русский писатель, получивший Нобелевскую премию. После революции он эмигрировал во Францию и там написал лучшие свои рассказы о любви и о потерянной России.',
+   quote:'', cite:'',
+   spots:[{x:.41,y:.46,w:.19,h:.44,t:'Медаль',q:'Он первым из русских писателей получил Нобелевскую премию.'},
+          {x:0,y:.18,w:.37,h:.62,t:'Яблоки',q:'Запах осенних яблок в старой усадьбе стал для него запахом ушедшей дворянской России.'},
+          {x:.66,y:.30,w:.34,h:.70,t:'Чемодан',q:'После революции он навсегда уехал во Францию.'},
+          {x:.49,y:0,w:.29,h:.44,t:'Аллея',q:'Его поздние рассказы о любви собраны в книгу, названную как тенистые парковые дорожки.'}]},
+  {id:'w_gorky', hero:true, who:true, grade:11, loop:1, img:'img/s_w_gorky.webp', heroName:'Максим Горький', heroAlt:['горький','максим горький','алексей пешков','пешков','алексей максимович пешков'],
+   title:'На дне', titleAlt:['на дне','старуха изергиль','детство','в людях','мои университеты','мать','челкаш','песня о буревестнике','песня о соколе','макар чудра','жизнь клима самгина','мещане','дачники','фома гордеев'],
+   author:'gorky', dir:5, dirAlt:[4], year:'1868–1936', works:'«На дне», «Старуха Изергиль», «Детство»', place:'',
+   details:['котомка и посох','мука и калачи','пароход на картине','Капри за окном'],
+   desc:'Горький — писатель, который вырос «в людях» и узнал жизнь снизу: был подмастерьем, посудником, пекарем и бродягой. Его ранние романтические рассказы и пьеса о ночлежке «На дне» сделали его знаменитым.',
+   quote:'', cite:'',
+   spots:[{x:0,y:.02,w:.31,h:.98,t:'Котомка и посох',q:'В юности он пешком исходил Русь, от Волги до Кавказа.'},
+          {x:.30,y:.40,w:.48,h:.53,t:'Мука и калачи',q:'В Казани он работал в пекарне по ночам, а днём мечтал учиться.'},
+          {x:.31,y:0,w:.31,h:.35,t:'Пароход',q:'Подростком он мыл посуду на волжском пароходе, и повар приучил его к книгам.'},
+          {x:.71,y:0,w:.29,h:.58,t:'Капри',q:'Много лет он прожил на итальянском острове, куда к нему приезжали писатели и художники.'}]},
+  {id:'w_akhmatova', hero:true, who:true, grade:11, loop:1, img:'img/s_w_akhmatova.webp', heroName:'Анна Андреевна Ахматова', heroAlt:['ахматова','анна ахматова','анна андреевна ахматова','горенко'],
+   title:'Реквием', titleAlt:['реквием','поэма без героя','вечер','четки','белая стая','мужество','песня последней встречи','сжала руки под темной вуалью','мне голос был','родная земля','подорожник','anno domini','бег времени'],
+   author:'akhmatova', dir:6, year:'1889–1966', works:'«Реквием», «Поэма без героя», «Вечер»', place:'',
+   details:['шаль на кресле','рисунок профиля','чётки','сад старинного дворца'],
+   desc:'Ахматова — одна из главных поэтов XX века. Начинала она с тонких стихов о любви, а в поэме «Реквием» сказала от имени тысяч женщин, стоявших в тюремных очередях в годы репрессий.',
+   quote:'', cite:'',
+   spots:[{x:0,y:.21,w:.41,h:.69,t:'Шаль',q:'На знаменитом портрете художника Альтмана она изображена в синем платье с жёлтой шалью.'},
+          {x:.22,y:0,w:.21,h:.33,t:'Рисунок',q:'Молодой итальянский художник в Париже сделал с неё множество рисунков, один она хранила всю жизнь.'},
+          {x:.46,y:.78,w:.21,h:.16,t:'Чётки',q:'Так называлась одна из её ранних книг стихов.'},
+          {x:.66,y:0,w:.33,h:.68,t:'Сад дворца',q:'Почти тридцать лет она жила в Ленинграде, во флигеле старинного дворца на Фонтанке.'}]},
+  {id:'w_bulgakov', hero:true, who:true, grade:11, loop:1, img:'img/s_w_bulgakov.webp', heroName:'Михаил Афанасьевич Булгаков', heroAlt:['булгаков','михаил булгаков','михаил афанасьевич булгаков'],
+   title:'Мастер и Маргарита', titleAlt:['мастер и маргарита','собачье сердце','белая гвардия','дни турбиных','записки юного врача','роковые яйца','бег','театральный роман','морфий','иван васильевич','дьяволиада','кабала святош','зойкина квартира'],
+   author:'bulgakov', dir:5, year:'1891–1940', works:'«Мастер и Маргарита», «Собачье сердце», «Белая гвардия»', place:'',
+   details:['врачебный саквояж','лампа под зелёным абажуром','чёрный кот','пишущая машинка','крутая киевская улица'],
+   desc:'Булгаков — писатель и драматург, по профессии врач. При жизни его много запрещали, а главный роман «Мастер и Маргарита» вышел только через четверть века после его смерти и сразу стал одной из самых любимых книг.',
+   quote:'', cite:'',
+   spots:[{x:0,y:.38,w:.36,h:.56,t:'Саквояж',q:'До литературы он работал врачом в глухом сельском земстве и потом описал эти годы в рассказах.'},
+          {x:.26,y:.08,w:.22,h:.62,t:'Лампа',q:'Лампа под абажуром для него знак домашнего уюта, который нельзя покидать даже в смуту.'},
+          {x:.49,y:.18,w:.19,h:.55,t:'Кот',q:'Огромный чёрный кот из свиты самого загадочного его героя ходит на задних лапах и чинит примус.'},
+          {x:.64,y:.53,w:.33,h:.39,t:'Машинка',q:'Свой последний роман он, уже больной, диктовал жене, и она перепечатывала его на машинке.'},
+          {x:.70,y:0,w:.22,h:.48,t:'Киевская улица',q:'Он вырос в Киеве, в доме на крутой старинной улице, где потом поселил своих героев.'}]}
+];
 const HPOOL = HEROES;
-const ALLPOOL = POOL.concat(HPOOL);
+const WPOOL = WRITERS;   // режим «Угадай автора»: натюрморты из вещей писателя
+const ALLPOOL = POOL.concat(HPOOL, WPOOL);
 
 const CITY = Object.fromEntries(MAP.cities.map(c=>[c.id,c]));
 const LBL = {tiflis:'below',capri:'below',schongrabern:'below',naples:'left'};
@@ -2611,7 +2735,7 @@ function newGame(mode,opts){
   S = {r:0, total:0, results:[], list, authorOrder:shuffle(AUTHORS), teams:opts.teams?opts.teams.map(n=>({n,score:0})):null, lesson:opts.lesson||null, present:!!opts.present};
   document.body.classList.toggle('present',S.present); $('pbar').hidden=!S.present; $('pexit').hidden=!S.present;
   buildAuthors();
-  if(!BOOT) track('start',(list[0]&&list[0].hero?'hero':'scene')+(S.present?'-slide':S.lesson?'-lesson':LESSON?'-set':''));
+  if(!BOOT) track('start',(list[0]&&list[0].who?'author':list[0]&&list[0].hero?'hero':'scene')+(S.present?'-slide':S.lesson?'-lesson':LESSON?'-set':''));
   startRound();
 }
 function blankAnswer(){return {place:null, dir:null, author:null, title:'', hero:''};}
@@ -2814,7 +2938,7 @@ function updateChips(){
   const a=S.a;
   const pv = a.place ? (a.place.type==='city'?CITY[a.place.id].name:(a.place.type==='unknown'?'точное место неизвестно':a.place.text)) : null;
   $('btnUnknown').classList.toggle('on',!!(a.place&&a.place.type==='unknown'));
-  if(S.list[S.r].hero) setChip('chipPlace','valPlace',a.hero.trim()||null,'вписать имя'); else setChip('chipPlace','valPlace',pv,'на карте');
+  if(S.list[S.r].hero) setChip('chipPlace','valPlace',a.hero.trim()||null,S.list[S.r].who?'вписать фамилию':'вписать имя'); else setChip('chipPlace','valPlace',pv,'на карте');
   const au = a.author ? AUTHORS.find(x=>x.id===a.author) : null;
   setChip('chipAuthor','valAuthor',au?( $('namesToggle').checked||au.anon ? au.name : 'Портрет выбран'):null,'по портрету');
   setChip('chipTitle','valTitle',a.title.trim()?('«'+a.title.trim()+'»'):null,'вписать');
@@ -2835,8 +2959,9 @@ function startRound(){
   if(!BOOT&&!S.present&&window.KG&&!KG.allow(R.id)){ // без подписки: 6 сцен в день
     if(S.r>0){ $('gate').hidden=true; S.list=S.list.slice(0,S.r); S.cut=true; showFinal(); } // сыгранные сцены подводим итогами
     return; }
-  const H=!!R.hero; $('labPlace').textContent=H?'Герой':'Место'; $('chipPlace').dataset.open=H?'sheetHero':'sheetMap'; $('heroInput').value='';
-  document.querySelectorAll('.top .rw').forEach(e=>e.textContent=H?'Герой':'Глава');
+  const H=!!R.hero; $('labPlace').textContent=H?(R.who?'Писатель':'Герой'):'Место'; $('chipPlace').dataset.open=H?'sheetHero':'sheetMap'; $('heroInput').value='';
+  modeWords(R);
+  document.querySelectorAll('.top .rw').forEach(e=>e.textContent=R.who?'Писатель':H?'Герой':'Глава');
   $('roundNum').textContent=S.r+1; $('roundTot').textContent=S.list.length; scoreLine();
   $('placeInput').value=''; $('titleInput').value=''; markAuthor(); setDir(null); updateChips(); closeSheets();
   if(M.svg){M.vb={x:0,y:0,w:MAP.w,h:MAP.h};applyVB();}
@@ -2846,7 +2971,7 @@ function startRound(){
   $('result').hidden=true;$('final').hidden=true;
   if(S.present) renderPbar();
 }
-function missing(){const a=S.a,m=[];if(S.list[S.r].hero){if(!a.hero.trim())m.push('герой');}else if(!a.place)m.push('место');if(a.dir==null)m.push('направление');if(!a.author)m.push('автор');if(!a.title.trim())m.push('название');return m;}
+function missing(){const a=S.a,m=[];if(S.list[S.r].hero){if(!a.hero.trim())m.push(S.list[S.r].who?'писатель':'герой');}else if(!a.place)m.push('место');if(a.dir==null)m.push('направление');if(!a.author)m.push('автор');if(!a.title.trim())m.push('название');return m;}
 function hideConfirm(){$('confirmBar').hidden=true;$('btnAnswer').hidden=false;}
 $('btnAnswer').onclick=()=>{const m=missing();if(m.length){$('confirmTxt').textContent='Не заполнено: '+m.join(', ')+'.';$('confirmBar').hidden=false;$('btnAnswer').hidden=true;closeSheets();}else submit();};
 $('btnBack').onclick=hideConfirm; $('btnForce').onclick=()=>{hideConfirm();submit();};
@@ -2871,8 +2996,8 @@ function scorePlace(R,a){
 }
 function scoreTitle(R,t){const n=norm(t); if(!n) return {pts:0,det:'Название не вписано'};
   const ok=R.titleAlt.some(a=>{const d=lev(n,a);return n===a||d<=Math.max(1,Math.floor(a.length*0.2));});
-  return {pts:ok?MAX.title:0,det:`Ваш ответ: <b>«${esc(t.trim())}»</b>`+(ok?'':` · верно: «${R.title}»`)};}
-function scoreHero(R,t){const n=norm(t); if(!n) return {pts:0,det:'Герой не назван'};
+  return {pts:ok?MAX.title:0,det:`Ваш ответ: <b>«${esc(t.trim())}»</b>`+(ok?'':(R.who?` · например: «${R.title}»`:` · верно: «${R.title}»`))};}
+function scoreHero(R,t){const n=norm(t); if(!n) return {pts:0,det:R.who?'Писатель не назван':'Герой не назван'};
   const ok=R.heroAlt.some(a=>n===a||(' '+n+' ').includes(' '+a+' ')||lev(n,a)<=Math.max(1,Math.floor(a.length*0.2)));
   return {pts:ok?MAX.place:0,det:`Ваш ответ: <b>${esc(t.trim())}</b>`+(ok?' · верно':` · верно: ${R.heroName}`)};}
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -2892,19 +3017,19 @@ function submit(){
 }
 function showResult(R,x){
   const au=AUTHORS.find(a=>a.id===R.author);
-  $('resRound').innerHTML=`${R.hero?'Герой':'Глава'} <b>${S.r+1}</b>&nbsp;из&nbsp;<b>${S.list.length}</b>`;
+  $('resRound').innerHTML=`${R.who?'Писатель':R.hero?'Герой':'Глава'} <b>${S.r+1}</b>&nbsp;из&nbsp;<b>${S.list.length}</b>`;
   $('resImg').src=R.img;
   $('resEyebrow').textContent=DIRS[R.dir]+' · '+R.year;
   $('resTitle').textContent=R.hero?R.heroName:'«'+R.title+'»';
-  $('resFacts').innerHTML=R.hero?`<span>Произведение: <b>«${esc(R.title)}»</b></span><span>Автор: <b>${au.name}</b></span>`:`<span>Автор: <b>${au.name}</b></span><span>Место: <b>${R.place}</b></span>`;
+  $('resFacts').innerHTML=R.who?`<span>Годы жизни: <b>${esc(R.year)}</b></span><span>Главное: <b>${esc(R.works)}</b></span>`:R.hero?`<span>Произведение: <b>«${esc(R.title)}»</b></span><span>Автор: <b>${au.name}</b></span>`:`<span>Автор: <b>${au.name}</b></span><span>Место: <b>${R.place}</b></span>`;
   $('resDesc').textContent=R.desc;
   $('resQuote').hidden=!R.quote; $('resQuote').innerHTML=R.quote?esc(R.quote)+`<cite>${R.cite}</cite>`:'';
   $('resDetails').innerHTML=(R.details||[]).map(d=>`<li>${esc(d)}</li>`).join('');
   const fnd=R.spots?[...S.found].map(k=>R.spots[k].t):[]; $('resFound').textContent=fnd.length?'Вы открыли в сцене: '+fnd.join(', ')+'.':''; $('resFound').hidden=!fnd.length;
     const row=(lab,r,max)=>`<div class="lrow ${r.pts>=max?'ok':(r.pts===0?'no':'')}"><span class="lab">${lab}</span><span class="pts">${fmt(r.pts)} <small>из ${fmt(max)}</small></span><span class="det">${r.det}</span></div>`;
   const mx=roundMax(R);
-  $('resTiles').innerHTML=row(R.hero?'Герой':'Место',x.pl,MAX.place)+row('Направление',x.dr,MAX.dir)+row('Автор',x.ar,MAX.author)+row('Название',x.tr,MAX.title)+(x.sp?row('Детали сцены',x.sp,x.sp.max):'')+`<div class="lrow sum"><span class="lab">Итого за главу</span><span class="pts">${fmt(x.sum)} <small>из ${fmt(mx)}</small></span></div>`;
-  $('btnNext').textContent = S.r+1<S.list.length?(S.list[S.r+1].hero?'Следующий герой':'Следующая глава'):'Итоги';
+  $('resTiles').innerHTML=row(R.who?'Писатель':R.hero?'Герой':'Место',x.pl,MAX.place)+row('Направление',x.dr,MAX.dir)+row(R.who?'Портрет':'Автор',x.ar,MAX.author)+row(R.who?'Произведение':'Название',x.tr,MAX.title)+(x.sp?row('Детали сцены',x.sp,x.sp.max):'')+`<div class="lrow sum"><span class="lab">Итого за главу</span><span class="pts">${fmt(x.sum)} <small>из ${fmt(mx)}</small></span></div>`;
+  $('btnNext').textContent = S.r+1<S.list.length?(S.list[S.r+1].who?'Следующий писатель':S.list[S.r+1].hero?'Следующий герой':'Следующая глава'):'Итоги';
   scoreLine(); renderEge(R);
   repReset(); $('result').hidden=false; $('result').scrollTop=0;
   const noMap=!!(R.noPlace||R.hero); $('resMap').hidden=noMap; document.querySelector('.legend').hidden=noMap; if(!noMap) drawResultMap(R,x.pl);
@@ -2930,10 +3055,10 @@ function drawResultMap(R,pl){
 }
 $('btnNext').onclick=()=>{S.r++; if(S.r<S.list.length) startRound(); else showFinal();};
 function showFinal(){
-  if(!S.present) track('finish',S.list[0]&&S.list[0].hero?'hero':'scene');
+  if(!S.present) track('finish',S.list[0]&&S.list[0].who?'author':S.list[0]&&S.list[0].hero?'hero':'scene');
   $('finTotal').textContent=fmt(S.total);
   const mx=S.list.reduce((a,R)=>a+roundMax(R),0), t=S.total/mx; $('finOf').textContent='из '+fmt(mx); $('finRank').textContent = t>=0.83?'Магистр словесности':t>=0.6?'Знаток русской литературы':t>=0.33?'Внимательный читатель':'Читатель-новичок';
-  $('finList').innerHTML=S.results.map((r,i)=>`<div class="rrow"><img src="${thumb(r.R)}" alt=""><span class="t">${r.R.hero?esc(r.R.heroName)+' · ':''}«${r.R.title}»<small>${AUTHORS.find(a=>a.id===r.R.author).name} · ${DIRS[r.R.dir]}</small></span><span class="p">${fmt(r.sum)}</span></div>`).join('');
+  $('finList').innerHTML=S.results.map((r,i)=>`<div class="rrow"><img src="${thumb(r.R)}" alt=""><span class="t">${r.R.who?esc(r.R.heroName):(r.R.hero?esc(r.R.heroName)+' · ':'')+'«'+r.R.title+'»'}<small>${AUTHORS.find(a=>a.id===r.R.author).name} · ${DIRS[r.R.dir]}</small></span><span class="p">${fmt(r.sum)}</span></div>`).join('');
   if(S.teams){const [a,b]=S.teams;$('finTeams').hidden=false;$('finTeams').innerHTML=`<span class="${a.score>b.score?'w':''}">${esc(a.n)}: ${fmt(a.score)}</span><span class="${b.score>a.score?'w':''}">${esc(b.n)}: ${fmt(b.score)}</span>`;$('finRank').textContent=a.score===b.score?'Ничья!':'Победа: '+(a.score>b.score?a.n:b.n);}else $('finTeams').hidden=true;
   if(S.present){$('finTotal').textContent=fmt(S.teams[0].score)+' : '+fmt(S.teams[1].score);$('finOf').textContent='счёт команд';}
   const fs=$('finSync'); fs.hidden=!S.lesson; if(S.lesson){fs.textContent='Отправляю результат учителю…'; saveLesson().then(()=>{fs.textContent=S.lesson.err?'Результат не удалось отправить — покажите этот экран учителю.':'Результат отправлен учителю (урок '+S.lesson.code+').';});}
@@ -2945,9 +3070,9 @@ function roundMax(R){return 5000;}
 /* --- выбор классов: сцены распределены по федеральной рабочей программе --- */
 const GRADES={viy:[8],frog:[5],tsarevna:[5],krylov:[5],vasyutka:[5],spyash:[5],dubrov:[6],oleg:[6],urok:[6],smotr:[7],kalash:[7],hamel:[7],gener:[7],biryuk:[7],danko:[7],larra:[7],sudba:[8],terkin:[8],posle:[8],asya:[8],futlyar:[10],kryzh:[10],balnat:[10],dub:[10],ohota:[10],odin:[11],matera:[11],senokos:[11],svadba:[11],vozvrat:[11],slovo:[9],liza:[9],shinel:[8],vsadnik:[9],mtsyri:[8],pin:[10],capri:[11],chp:[11],grib:[11],kapdoch:[8],shen:[10],aust:[10],borodino:[10],fili:[10],groza:[10],blok:[11],taman:[9],meri:[9],oblomov:[10],revizor:[8],famusov:[9],sad:[10],nadne:[11],don:[11],onegin:[9],plyushkin:[9],otcy:[10],matryona:[8],rekviem:[11],glupov:[10],sobach:[8],nekrasov:[10],braslet:[11],levsha:[6],strannik:[10],ionych:[10],izergil:[7,11],olesya:[11],plennik:[5],mumu:[5],rozhdestvo:[5],bezhin:[6],bulba:[7]};
 const GRADE_LIST=[5,6,7,8,9,10,11];
-const inGrades=(R,set)=>(GRADES[R.id]||GRADE_LIST).some(g=>set.has(g));
+const inGrades=(R,set)=>(GRADES[R.id]||(R.who&&R.grade?[R.grade]:GRADE_LIST)).some(g=>set.has(g));
 let MODE='scene', COUNT=6;
-const modePool=()=>MODE==='hero'?HPOOL:POOL;
+const modePool=()=>MODE==='hero'?HPOOL:MODE==='author'?WPOOL:POOL;
 const gradeCount=g=>modePool().filter(R=>inGrades(R,new Set([g]))).length;
 const selGrades=new Set();
 function resetGrades(){selGrades.clear();GRADE_LIST.forEach(g=>{if(gradeCount(g)>0)selGrades.add(g);});}
@@ -2962,10 +3087,12 @@ let DAYNO=null; // «Сцена дня» из Telegram-канала: ссылк�
  else{try{const v=JSON.parse(localStorage.getItem(LKEY)||'null');if(Array.isArray(v))ids=v;}catch(e){}}
  if(ids){const ok=ids.filter(id=>ALLPOOL.some(R=>R.id===id)); if(ok.length){LESSON=ok; try{localStorage.setItem(LKEY,JSON.stringify(ok));}catch(e){}}}}
 if(LESSON&&LESSON.every(id=>HPOOL.some(R=>R.id===id))){MODE='hero';resetGrades();}
+if(LESSON&&LESSON.every(id=>WPOOL.some(R=>R.id===id))){MODE='author';resetGrades();}
 const gradePool=()=>LESSON?ALLPOOL.filter(R=>LESSON.includes(R.id)):modePool().filter(R=>inGrades(R,selGrades));
 const sceneWord=n=>{const d=n%10,h=n%100;return d===1&&h!==11?'сцена':(d>=2&&d<=4&&(h<12||h>14)?'сцены':'сцен');};
 const heroWord=n=>{const d=n%10,h=n%100;return d===1&&h!==11?'герой':(d>=2&&d<=4&&(h<12||h>14)?'героя':'героев');};
-const unitWord=n=>MODE==='hero'?heroWord(n):sceneWord(n);
+const writerWord=n=>{const d=n%10,h=n%100;return d===1&&h!==11?'писатель':(d>=2&&d<=4&&(h<12||h>14)?'писателя':'писателей');};
+const unitWord=n=>MODE==='hero'?heroWord(n):MODE==='author'?writerWord(n):sceneWord(n);
 function renderGrades(){
   ['gradeLab','gradeRow','gradeTools'].forEach(id=>$(id).hidden=!!LESSON); $('lessonBar').hidden=!LESSON;
   if(LESSON){const n=gradePool().length;$('lessonTxt').textContent=DAYNO?'Сцена дня № '+DAYNO:'Набор от учителя: '+n+' '+unitWord(n);return;}
@@ -2988,29 +3115,29 @@ $('lessonOff').onclick=()=>{LESSON=null;DAYNO=null;resetGrades();try{localStorag
 /* --- кабинет учителя: набор сцен галочками → ссылка для учеников --- */
 const TKEY='knigoskop_teacher_sel';
 let TSMODE='scene';
-const tsPool=()=>TSMODE==='hero'?HPOOL:POOL;
-const tsKey=()=>TSMODE==='hero'?TKEY+'_hero':TKEY;
+const tsPool=()=>TSMODE==='hero'?HPOOL:TSMODE==='author'?WPOOL:POOL;
+const tsKey=()=>TSMODE==='hero'?TKEY+'_hero':TSMODE==='author'?TKEY+'_author':TKEY;
 function tsSel(){return [...new Set([...document.querySelectorAll('#tsList input:checked')].map(i=>i.value))];}
-function tsWord(n){return TSMODE==='hero'?heroWord(n):sceneWord(n);}
+function tsWord(n){return TSMODE==='hero'?heroWord(n):TSMODE==='author'?writerWord(n):sceneWord(n);}
 function tsUpdate(){const ids=tsSel(); $('tsCount').textContent='Выбрано: '+ids.length+' '+tsWord(ids.length); $('tsLink').value=ids.length?location.href.split(/[?#]/)[0]+'?s='+ids.join(','):''; $('tsMsg').textContent='';
-  $('slideSum').textContent=ids.length?'На слайде будет: '+ids.length+' '+tsWord(ids.length)+' из набора.':'Набор пуст — выпадут шесть случайных вопросов режима «'+(TSMODE==='hero'?'Угадай героя':'Угадай сцену')+'».';
+  $('slideSum').textContent=ids.length?'На слайде будет: '+ids.length+' '+tsWord(ids.length)+' из набора.':'Набор пуст — выпадут шесть случайных вопросов режима «'+(TSMODE==='hero'?'Угадай героя':TSMODE==='author'?'Угадай автора':'Угадай сцену')+'».';
   try{localStorage.setItem(tsKey(),JSON.stringify(ids));}catch(e){} tsNav(ids);}
 function buildTsList(){
   let saved=[]; try{saved=JSON.parse(localStorage.getItem(tsKey())||'[]');}catch(e){}
   document.querySelectorAll('#tsMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===TSMODE));
-  $('tsMcScene').textContent=POOL.length+' '+sceneWord(POOL.length); $('tsMcHero').textContent=HPOOL.length+' '+heroWord(HPOOL.length);
+  $('tsMcScene').textContent=POOL.length+' '+sceneWord(POOL.length); $('tsMcHero').textContent=HPOOL.length+' '+heroWord(HPOOL.length); $('tsMcAuthor').textContent=WPOOL.length+' '+writerWord(WPOOL.length);
   const pool=tsPool();
   $('tsList').innerHTML=GRADE_LIST.filter(g=>pool.some(R=>inGrades(R,new Set([g])))).map(g=>{
     const sc=pool.filter(R=>inGrades(R,new Set([g])));
     return `<section class="ts-grade"><div class="ts-head"><h3>${g} класс</h3><button type="button" class="grade-all" data-tg="${g}">Выбрать весь класс</button></div>`+
-      sc.map(R=>{const au=AUTHORS.find(a=>a.id===R.author);return `<label><input type="checkbox" value="${R.id}"${saved.includes(R.id)?' checked':''}><img src="${thumb(R)}" alt="" loading="lazy"><span>${R.hero?esc(R.heroName)+' · ':''}«${esc(R.title)}»<small>${esc(au.name)}${R.hero?'':' · '+esc(R.place)}</small></span></label>`;}).join('')+'</section>';}).join('');
+      sc.map(R=>{const au=AUTHORS.find(a=>a.id===R.author);return `<label><input type="checkbox" value="${R.id}"${saved.includes(R.id)?' checked':''}><img src="${thumb(R)}" alt="" loading="lazy"><span>${R.who?esc(R.heroName):(R.hero?esc(R.heroName)+' · ':'')+'«'+esc(R.title)+'»'}<small>${esc(au.name)}${R.hero?'':' · '+esc(R.place)}</small></span></label>`;}).join('')+'</section>';}).join('');
   $('tsList').querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const bx=[...b.closest('section').querySelectorAll('input')],on=bx.some(i=>!i.checked);bx.forEach(i=>i.checked=on);tsUpdate();});
   $('tsList').querySelectorAll('input').forEach(i=>i.onchange=tsUpdate);
   tsUpdate();
 }
 function hubTab(t){document.querySelectorAll('#hubTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));document.querySelectorAll('#tsPanel .hub-tab').forEach(x=>x.hidden=x.dataset.tab!==t);}
 function openTeacherSet(m){
-  if(m==='hero'||m==='scene') TSMODE=m;
+  if(m==='hero'||m==='scene'||m==='author') TSMODE=m;
   buildTsList(); hubTab('set'); $('tsPanel').hidden=false; $('tsPanel').scrollTop=0;
 }
 document.querySelectorAll('#hubTabs button').forEach(b=>b.onclick=()=>hubTab(b.dataset.tab));
@@ -3235,10 +3362,10 @@ $('btnJoin').onclick=joinLesson;
 $('btnTeacher').onclick=openTeacher;
 /* --- стартовые шаги: режим → кто вы → настройка --- */
 function showStep(id){['stepMode','stepWho','stepPlay'].forEach(x=>$(x).hidden=x!==id);$('intro').scrollTop=0;if(id==='stepMode')homeRefresh();}
-function applyModeTexts(){const H=MODE==='hero', t=H?'Угадай героя':'Угадай сцену';
-  $('whoKick').textContent=t; $('playKick').textContent=t; $('countLab').textContent=H?'Сколько героев?':'Сколько сцен?';
-  $('rulesScene').hidden=H; $('rulesHero').hidden=!H;
-  $('scoreLineTxt').textContent=H?'За героя до 5 000 очков: герой 1 500, направление 1 000, автор 1 000, произведение 1 500.':'За главу до 5 000 очков: место 1 500, направление 1 000, автор 1 000, название 1 500. После ответа можно получить ещё 300 за вопрос в духе ЕГЭ.';}
+function applyModeTexts(){const W=MODE==='author', H=MODE==='hero'||W, t=W?'Угадай автора':H?'Угадай героя':'Угадай сцену';
+  $('whoKick').textContent=t; $('playKick').textContent=t; $('countLab').textContent=W?'Сколько писателей?':H?'Сколько героев?':'Сколько сцен?';
+  $('rulesScene').hidden=H; $('rulesHero').hidden=!H||W; $('rulesAuthor').hidden=!W;
+  $('scoreLineTxt').textContent=W?'За писателя до 5 000 очков: фамилия 1 500, направление 1 000, портрет 1 000, произведение 1 500.':H?'За героя до 5 000 очков: герой 1 500, направление 1 000, автор 1 000, произведение 1 500.':'За главу до 5 000 очков: место 1 500, направление 1 000, автор 1 000, название 1 500. После ответа можно получить ещё 300 за вопрос в духе ЕГЭ.';}
 function setMode(m){MODE=m;LESSON=null;try{localStorage.removeItem(LKEY);}catch(e){}resetGrades();COUNT=6;applyModeTexts();renderGrades();renderCount();}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);showStep('stepWho');});
 $('backWho').onclick=()=>showStep('stepMode');
@@ -3251,8 +3378,9 @@ $('codeGo').onclick=()=>{const c=$('codeLesson').value.trim().toUpperCase().repl
   m.textContent=''; $('lesCode').value=c; openLessonJoin();};
 $('codeLesson').addEventListener('keydown',e=>{if(e.key==='Enter')$('codeGo').click();});
 $('mcScene').textContent=POOL.length+' '+sceneWord(POOL.length);
-$('mcHero').textContent='Новое · '+HPOOL.length+' '+heroWord(HPOOL.length);
-(function(){const KN='knigoskop_news',V='2026-11-24';let seen=null;try{seen=localStorage.getItem(KN);}catch(e){}
+$('mcHero').textContent=HPOOL.length+' '+heroWord(HPOOL.length);
+$('mcAuthor').textContent='Новое · '+WPOOL.length+' '+writerWord(WPOOL.length);
+(function(){const KN='knigoskop_news',V='2026-12-06';let seen=null;try{seen=localStorage.getItem(KN);}catch(e){}
   if(seen!==V)$('whatsNew').hidden=false;
   $('whatsNewClose').onclick=()=>{$('whatsNew').hidden=true;try{localStorage.setItem(KN,V);}catch(e){}};})();
 applyModeTexts(); renderGrades(); renderCount();
@@ -3296,7 +3424,7 @@ $('menu').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ const g=b.dat
   if(g==='lib'){ openLib(); return; }
   if(g==='install'){ if(INSTALL){ INSTALL.prompt(); INSTALL.userChoice.finally(()=>{INSTALL=null;}); } else { $('installPanel').hidden=false; $('installPanel').scrollTop=0; } return; }
   if(!goHome()) return;
-  if(g==='scene'||g==='hero') document.querySelector('[data-mode="'+g+'"]').click();
+  if(g==='scene'||g==='hero'||g==='author') document.querySelector('[data-mode="'+g+'"]').click();
   else if(g==='teacher') openTeacherSet(MODE); });
 $('menu').querySelectorAll('a').forEach(a=>a.onclick=()=>menuOpen(false));
 addEventListener('keydown',e=>{
@@ -3338,18 +3466,18 @@ document.querySelector('#hubTabs [data-tab="print"]').addEventListener('click',p
 $('prGo').onclick=async()=>{
   const ids=tsSel(), m=$('prMsg'); m.className='msg'; m.textContent='';
   if(!ids.length){ m.textContent='Отметьте хотя бы одну позицию на вкладке «Набор».'; return; }
-  const list=ids.map(id=>tsPool().find(R=>R.id===id)).filter(Boolean), H=TSMODE==='hero';
+  const list=ids.map(id=>tsPool().find(R=>R.id===id)).filter(Boolean), H=TSMODE!=='scene', HL=TSMODE==='author'?'Писатель':'Герой';
   const title=$('prTitle').value.trim(), date=new Date().toLocaleDateString('ru-RU');
   const dirs='<b>Направление</b>'+DIRS.map(d=>`<span>${d}</span>`).join('');
   let h=`<div class="${PRL==='1'?'ps-one':'ps-two'}"><header class="ps-head"><img src="img/emblem.png" alt=""><span class="ps-brand">Книгоскопъ</span><span class="ps-title">${esc(title||(H?'Угадай героя':'Угадай сцену'))}</span></header>`;
   if($('prName').checked) h+=`<div class="ps-who"><span>Имя и фамилия <i></i></span><span class="sm">Класс <i></i></span><span class="sm">Дата <i></i></span></div>`;
   h+=`<p class="ps-task">${H?'Все вещи на картинке принадлежат одному литературному герою. Назовите героя, произведение и автора, отметьте направление.':'Узнайте произведение по сцене. Назовите место действия, автора и название, отметьте направление.'}</p>`;
-  list.forEach((R,i)=>{ h+=`<section class="ps-scene"><h2><b>${i+1}</b>${H?'Герой':'Сцена'}</h2><div class="ps-body"><img src="${R.img}" alt=""><div class="ps-fields">`+
-    `<div class="ps-f">${H?'Герой':'Место действия'}<i></i></div><div class="ps-f">Автор<i></i></div><div class="ps-f">Название<i></i></div></div></div>`+
+  list.forEach((R,i)=>{ h+=`<section class="ps-scene"><h2><b>${i+1}</b>${H?HL:'Сцена'}</h2><div class="ps-body"><img src="${R.img}" alt=""><div class="ps-fields">`+
+    `<div class="ps-f">${H?HL:'Место действия'}<i></i></div><div class="ps-f">Автор<i></i></div><div class="ps-f">Название<i></i></div></div></div>`+
     `<div class="ps-dirs">${dirs}</div><div class="ps-det">Какие детали подсказали ответ<i></i><i></i>${PRL==='1'?'<i></i><i></i>':''}</div></section>`; });
   const foot=`<footer class="ps-foot"><span>Книгоскопъ · игра по русской литературе · Кирилл Минкин</span><span>${date}</span></footer>`;
   h+=foot+'</div>';
-  if($('prKey').checked){ h+=`<section class="ps-key"><h2>Ответы</h2><table><tr><th>№</th><th>Произведение</th><th>Автор</th><th>${H?'Герой':'Место'}</th><th>Направление</th></tr>`+
+  if($('prKey').checked){ h+=`<section class="ps-key"><h2>Ответы</h2><table><tr><th>№</th><th>Произведение</th><th>Автор</th><th>${H?HL:'Место'}</th><th>Направление</th></tr>`+
     list.map((R,i)=>`<tr><td>${i+1}</td><td>«${esc(R.title)}»</td><td>${esc(AUTHORS.find(a=>a.id===R.author).name)}</td><td>${esc(H?R.heroName:R.place)}</td><td>${DIRS[R.dir]}</td></tr>`).join('')+'</table>'+foot+'</section>'; }
   const box=$('printSheet'); box.innerHTML=h; m.className='msg ok'; m.textContent='Готовлю лист…';
   await Promise.all([...box.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r;})));
@@ -3413,6 +3541,16 @@ $('videoPanel').querySelectorAll('[data-closep]').forEach(b=>b.addEventListener(
     $('dayNote').textContent='Из канала @egeminkin.'+(nextTxt?' Следующая '+nextTxt+'.':'');
   }).catch(()=>{});
 })();
+
+
+/* --- подписи окна имени: герой или писатель --- */
+function modeWords(R){ const W=!!R.who;
+  document.querySelector('#sheetHero h2').textContent=W?'Кто этот писатель?':'Кто этот герой?';
+  $('heroInput').placeholder=W?'фамилия писателя':'имя героя';
+  const nt=document.querySelector('#sheetHero .note'); if(nt) nt.textContent=W?'Достаточно фамилии. Мелкие опечатки игра простит.':'Достаточно имени или фамилии, как героя называют в книге. Мелкие опечатки игра простит.';
+  const tl=document.querySelector('#chipTitle .c-lab'); if(tl) tl.textContent=W?'Произведение':'Название';
+  document.querySelector('#sheetTitle h2').textContent=W?'Назовите любое его произведение':'Как называется произведение?';
+}
 
 $('btnCreate').onclick=createLesson;
 $('btnPickAll').onclick=()=>{const b=[...$('scenePick').querySelectorAll('input')],on=b.some(i=>!i.checked);b.forEach(i=>i.checked=on);};
