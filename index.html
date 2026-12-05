@@ -711,7 +711,7 @@ body.present #resTiles,body.present .legend,body.present .rrow .p{display:none!i
 /* верх главной: сцена «Тамани» на всю ширину и тёмный уход в фон */
 #stepMode{position:relative;}
 #stepMode::before{content:"";position:absolute;z-index:-1;top:calc(-1 * var(--s-2xl));left:calc(50% - 50vw);width:100vw;height:clamp(330px,58vw,480px);
-  background:linear-gradient(180deg,rgba(12,11,10,.25) 0%,rgba(12,11,10,.55) 50%,rgba(12,11,10,.8) 100%),url(img/s_taman.webp) center 38%/cover no-repeat;
+  background:linear-gradient(180deg,rgba(12,11,10,.25) 0%,rgba(12,11,10,.55) 50%,rgba(12,11,10,.8) 100%),var(--hero-img,url(img/s_taman.webp)) center 38%/cover no-repeat;
   -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);}
 .intro .brand{gap:var(--s-md);padding-top:clamp(40px,10vw,96px);}
 .intro .cover .brand img{width:72px;height:72px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55));}
@@ -853,7 +853,7 @@ html[data-theme="dark"] .m-city text{stroke:var(--land);}
 html[data-theme="dark"] .m-mount path{fill:#a59d90;stroke:var(--land);}
 /* светлый вход: сцена сверху — обложка с чёткой нижней границей, остальное на светлом фоне */
 html[data-theme="light"] #stepMode::before{height:var(--heroH,clamp(240px,40vw,320px));-webkit-mask-image:none;mask-image:none;
-  background:linear-gradient(180deg,rgba(12,11,10,.42) 0%,rgba(12,11,10,.55) 60%,rgba(12,11,10,.68) 100%),url(img/s_taman.webp) center 38%/cover no-repeat;}
+  background:linear-gradient(180deg,rgba(12,11,10,.42) 0%,rgba(12,11,10,.55) 60%,rgba(12,11,10,.68) 100%),var(--hero-img,url(img/s_taman.webp)) center 38%/cover no-repeat;}
 html[data-theme="light"] .intro .whatsnew{margin-top:var(--s-md);}
 html[data-theme="light"] .intro :is(.mode-card,.day-card,.teach-card){box-shadow:0 14px 30px -18px rgba(0,0,0,.55);}
 html[data-theme="light"] .gate::before{position:absolute;height:clamp(180px,28vh,240px);-webkit-mask-image:none;mask-image:none;
@@ -874,6 +874,63 @@ body:not(:has(#intro:not([hidden]) #stepMode:not([hidden]))) .theme-btn,body:has
 .intro :is(.day-card,.teach-card) .seal-btn:hover{background:#fff;border-color:#fff;color:#0c0b0a;}
 /* печать всегда светлая */
 @media print{html[data-theme="dark"]{--ink:#000000;--ink-soft:#1a1a1a;--body:#757575;--hairline:#e0e0e0;--canvas:#ffffff;--canvas-soft:#f5f5f5;--fg-rgb:12,11,10;--hi:#0c0b0a;}}
+
+/* ---------- пять улучшений (06.12.2026): панель ответа по шагам, результат как событие, библиотека-коллекция, живая сцена дня наверху, игра в стиле входа ---------- */
+:root{--acc:#b0261f;}
+/* 1. панель ответа: следующий шаг подсвечен, готовые отмечены */
+.chip.next{box-shadow:inset 0 0 0 2px var(--acc);}
+.chip.next .c-lab{color:var(--acc);}
+.chip.next::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px var(--acc);animation:chipPulse 1.6s ease-in-out infinite;pointer-events:none;}
+@keyframes chipPulse{0%,100%{opacity:0}50%{opacity:.55}}
+.chip.filled .c-lab::after{content:" ✓";color:var(--ok);font-style:normal;font-family:var(--ui);font-weight:700;}
+.ruler.next{box-shadow:0 0 0 2px var(--acc);}
+.dir-name.unset.next{color:var(--acc);}
+/* 2. результат: значки ответов, набегающие очки, кнопка «Поделиться» */
+.res-marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s-sm);}
+.res-marks span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-family:var(--ui);font-weight:600;font-size:13px;line-height:1;background:var(--canvas-soft);color:var(--ink);}
+.res-marks span::before{font-weight:700;}
+.res-marks .ok{background:var(--ok-soft);color:var(--ok);}
+.res-marks .ok::before{content:"✓";}
+.res-marks .no{background:var(--bad-soft);color:var(--bad);}
+.res-marks .no::before{content:"✗";}
+.res-marks .part::before{content:"≈";}
+body.present .res-marks{display:none;}
+.res-marks span{animation:markIn .45s var(--ease-in) both;}
+.res-marks span:nth-child(2){animation-delay:.12s}.res-marks span:nth-child(3){animation-delay:.24s}.res-marks span:nth-child(4){animation-delay:.36s}
+@keyframes markIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.next-row{display:flex;flex-wrap:wrap;gap:var(--s-sm);justify-content:center;}
+#btnShare[hidden]{display:none;}
+/* 3. библиотека-коллекция: размытые силуэты неразгаданных сцен, прогресс по классам */
+.lib-grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:10px;margin:var(--s-sm) 0 var(--s-md);}
+.lib-grades div{display:flex;flex-direction:column;gap:5px;font-family:var(--ui);font-size:12px;font-weight:600;color:var(--body);}
+.lib-grades b{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);}
+.lib-grades i{display:block;height:3px;background:var(--hairline);font-style:normal;}
+.lib-grades i::before{content:"";display:block;height:100%;width:var(--p,0%);background:var(--acc);}
+.lcard.locked{position:relative;overflow:hidden;padding:0;border:0;background:var(--canvas-soft);}
+.lcard.locked img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;filter:blur(9px) grayscale(.6) brightness(.75);transform:scale(1.2);}
+.lcard.locked .ln{position:relative;font-family:var(--display);font-weight:700;font-size:34px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6);}
+.lcard.locked .lg{position:absolute;left:8px;bottom:6px;font-family:var(--ui);font-weight:600;font-size:11px;color:rgba(255,255,255,.85);}
+.lcard:not(.locked) img{animation:libIn .6s var(--ease-in) both;}
+@keyframes libIn{from{filter:blur(8px);opacity:.4}to{filter:none;opacity:1}}
+/* 4. живая сцена дня наверху главной */
+#stepMode::before{width:110vw;left:calc(50% - 55vw);animation:heroDrift 40s ease-in-out infinite alternate;}
+@keyframes heroDrift{from{transform:translateX(-4vw)}to{transform:translateX(4vw)}}
+.hero-day{align-self:flex-start;margin:-10px 0 var(--s-sm);font-family:var(--display);font-style:italic;font-size:17px;color:#fff;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:5px;text-shadow:0 1px 12px rgba(0,0,0,.7);}
+.hero-day:hover{text-decoration-color:#fff;}
+.hero-day[hidden]{display:none;}
+/* 5. игровые экраны в стиле входа: Playfair 700 в заголовках, курсивные подписи вместо капса, тонкие линии вместо рамок */
+.sheet-head h2,.res-title,.panel .page h2,.final-total .num{font-weight:700;letter-spacing:-.02em;}
+.panel .page h2,.final-total{border-bottom:1px solid var(--hairline);}
+.ledger{border-top:1px solid var(--hairline);}
+.rubric,.sec-lab,.final-total .of,.lrow.sum .lab,.c-lab{font-family:var(--display);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;}
+.rubric{font-size:18px;color:var(--body);}
+.sec-lab{font-size:20px;color:var(--ink);}
+.final-total .of{font-size:18px;}
+.lrow.sum .lab{font-size:20px;}
+.lrow.sum .pts{font-weight:700;}
+.c-lab{font-size:14px;line-height:1.1;}
+.chips{border-color:var(--hairline);}
+.final-emblem{filter:none;}
 </style>
 
 <div id="app">
@@ -904,8 +961,8 @@ body:not(:has(#intro:not([hidden]) #stepMode:not([hidden]))) .theme-btn,body:has
     <div class="dock-in">
       <button class="dock-tab" id="dockTab" aria-expanded="true">▾ свернуть панель</button>
       <div class="chips">
-        <button class="chip" id="chipPlace" data-open="sheetMap"><span class="c-lab" id="labPlace">Место</span><span class="c-val" id="valPlace">отметить на карте</span></button>
-        <button class="chip" id="chipAuthor" data-open="sheetAuthor"><span class="c-lab">Автор</span><span class="c-val" id="valAuthor">узнать по портрету</span></button>
+        <button class="chip" id="chipPlace" data-open="sheetMap"><span class="c-lab" id="labPlace">Место</span><span class="c-val" id="valPlace">на карте</span></button>
+        <button class="chip" id="chipAuthor" data-open="sheetAuthor"><span class="c-lab">Автор</span><span class="c-val" id="valAuthor">по портрету</span></button>
         <button class="chip" id="chipTitle" data-open="sheetTitle"><span class="c-lab">Название</span><span class="c-val" id="valTitle">вписать</span></button>
       </div>
       <div class="dir-read"><div class="dir-name unset" id="dirName">Сдвиньте линейку</div></div>
@@ -990,6 +1047,7 @@ body:not(:has(#intro:not([hidden]) #stepMode:not([hidden]))) .theme-btn,body:has
       <div class="res-hero"><span class="plate" id="resRound"></span><img id="resImg" alt=""></div>
       <p class="rubric" id="resEyebrow"></p>
       <h1 class="res-title" id="resTitle"></h1>
+      <div class="res-marks" id="resMarks" aria-label="Ваши ответы"></div>
       <div class="fleuron"><svg width="90" height="14" viewBox="0 0 90 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 7h28M60 7h28"/><path d="M45 2c-4 0-6 5-10 5 4 0 6 5 10 5 4 0 6-5 10-5-4 0-6-5-10-5z"/><circle cx="33" cy="7" r="1.3" fill="currentColor"/><circle cx="57" cy="7" r="1.3" fill="currentColor"/></svg></div>
       <div class="facts" id="resFacts"></div>
       <p class="res-desc" id="resDesc"></p>
@@ -1027,7 +1085,7 @@ body:not(:has(#intro:not([hidden]) #stepMode:not([hidden]))) .theme-btn,body:has
         <div class="byline-tx"><span class="byline-lab">Понравилась игра?</span><b>Кирилл Минкин</b><small>Создание образовательных продуктов, подготовка к ЕГЭ и истории из жизни учителя частной школы и аспиранта — в Telegram и ВКонтакте</small></div>
         <div class="promo-links"><a class="ink-btn" href="https://t.me/knigo_skop" target="_blank" rel="noopener">Канал игры в Telegram</a><a class="ink-btn" href="https://t.me/egeminkin" target="_blank" rel="noopener">Личный канал @egeminkin</a><a class="ink-btn" href="https://vk.ru/club243636418" target="_blank" rel="noopener">Группа ВКонтакте</a></div>
       </aside>
-      <div class="next-row"><button class="seal-btn" id="btnAgain">Ещё партию</button></div>
+      <div class="next-row"><button class="ink-btn" id="btnShare" type="button" hidden>Поделиться результатом</button><button class="seal-btn" id="btnAgain">Ещё партию</button></div>
     </article>
   </div>
 
@@ -1036,6 +1094,7 @@ body:not(:has(#intro:not([hidden]) #stepMode:not([hidden]))) .theme-btn,body:has
       <section class="step" id="stepMode">
         <div class="brand"><img src="img/emblem.png" alt=""><div><h1>Книгоскопъ</h1></div></div>
         <p class="sub">Игра по русской литературе для 5–11 классов</p>
+        <a class="hero-day" id="heroDay" href="#" hidden></a>
         <div class="whatsnew" id="whatsNew" hidden><b>Новое</b><ul class="wn-list">
           <li>Ещё 20 героев, от Митрофанушки до Воланда. Всего их 39.</li>
           <li>Меню ☰ теперь на каждом экране.</li>
@@ -1180,6 +1239,7 @@ body:not(:has(#intro:not([hidden]) #stepMode:not([hidden]))) .theme-btn,body:has
   <div class="screen panel" id="libPanel" hidden><article class="page">
     <h2>Моя библиотека</h2>
     <p class="note" style="text-align:center" id="libCount"></p>
+    <div class="lib-grades" id="libGrades"></div>
     <p class="note" style="text-align:center">Сцена попадает сюда, когда вы верно назвали произведение. Библиотека хранится в этом браузере.</p>
     <div class="lib-grid" id="libGrid"></div>
     <div class="prow"><button class="pbtn" data-closep>Закрыть</button></div>
@@ -2754,9 +2814,9 @@ function updateChips(){
   const a=S.a;
   const pv = a.place ? (a.place.type==='city'?CITY[a.place.id].name:(a.place.type==='unknown'?'точное место неизвестно':a.place.text)) : null;
   $('btnUnknown').classList.toggle('on',!!(a.place&&a.place.type==='unknown'));
-  if(S.list[S.r].hero) setChip('chipPlace','valPlace',a.hero.trim()||null,'вписать имя'); else setChip('chipPlace','valPlace',pv,'отметить на карте');
+  if(S.list[S.r].hero) setChip('chipPlace','valPlace',a.hero.trim()||null,'вписать имя'); else setChip('chipPlace','valPlace',pv,'на карте');
   const au = a.author ? AUTHORS.find(x=>x.id===a.author) : null;
-  setChip('chipAuthor','valAuthor',au?( $('namesToggle').checked||au.anon ? au.name : 'Портрет выбран'):null,'узнать по портрету');
+  setChip('chipAuthor','valAuthor',au?( $('namesToggle').checked||au.anon ? au.name : 'Портрет выбран'):null,'по портрету');
   setChip('chipTitle','valTitle',a.title.trim()?('«'+a.title.trim()+'»'):null,'вписать');
   $('mapFoot').textContent = a.place ? (a.place.type==='unknown'?'Отмечено: точное место неизвестно':a.place.type==='city'?'Точка поставлена — можно свернуть':'Место вписано — можно свернуть') : 'Нажмите на город или впишите место';
   hideConfirm();
@@ -3348,6 +3408,7 @@ $('videoPanel').querySelectorAll('[data-closep]').forEach(b=>b.addEventListener(
       $('dayGo').textContent='Канал @egeminkin'; $('dayGo').href='https://t.me/egeminkin'; $('dayGo').target='_blank'; return; }
     const x=D.days[idx%D.days.length], url='?s='+x.id+'&day='+(idx+1);
     $('dayImg').src='img/s_'+x.id+'.webp'; $('dayImgLink').href=url; $('dayGo').href=url;
+    $('stepMode').style.setProperty('--hero-img','url(img/s_'+x.id+'.webp)'); $('heroDay').href=url; $('heroDay').textContent='На фоне сцена дня № '+(idx+1)+'. Узнаете, откуда она?'; $('heroDay').hidden=false; dispatchEvent(new Event('resize'));
     $('dayKick').textContent='Сцена дня № '+(idx+1);
     $('dayNote').textContent='Из канала @egeminkin.'+(nextTxt?' Следующая '+nextTxt+'.':'');
   }).catch(()=>{});
@@ -3445,11 +3506,62 @@ drawRuler();
   btn.onclick=flip; item.onclick=flip;
   if(mq&&mq.addEventListener) mq.addEventListener('change',e=>{if(!saved()){root.setAttribute('data-theme',e.matches?'dark':'light');paint();}});
   /* светлый вход: обложка со сценой заканчивается сразу под подзаголовком */
-  function heroH(){const st=document.getElementById('stepMode'), sub=st&&st.querySelector('.sub'); if(!sub||st.hidden) return;
+  function heroH(){const st=document.getElementById('stepMode'), sub=st&&(st.querySelector('#heroDay:not([hidden])')||st.querySelector('.sub')); if(!sub||st.hidden) return;
     const top=st.getBoundingClientRect().top, b=sub.getBoundingClientRect().bottom; if(b>top) st.style.setProperty('--heroH',Math.round(b-top+48)+'px');}
   addEventListener('resize',heroH); addEventListener('load',heroH); if(document.fonts) document.fonts.ready.then(heroH);
   new MutationObserver(heroH).observe(document.getElementById('stepMode'),{attributes:true,attributeFilter:['hidden']});
   paint();
+})();
+</script>
+
+<script>
+/* --- пять улучшений (06.12.2026). Существующие функции не переписаны, а обёрнуты: логика и подсчёт очков прежние --- */
+(function(){
+  const step=()=>{ if(!S||!S.a||!S.list[S.r]) return;
+    /* 1. следующий шаг ответа и прогресс на кнопке */
+    const order=['chipPlace','chipAuthor','chipTitle'], firstEmpty=order.find(id=>$(id).classList.contains('empty'));
+    order.forEach(id=>$(id).classList.toggle('next',id===firstEmpty));
+    const dirNext=!firstEmpty&&S.a.dir==null; $('ruler').classList.toggle('next',dirNext); $('dirName').classList.toggle('next',dirNext);
+    const done=4-missing().length; $('btnAnswer').textContent=done<4?'Дать ответ · '+done+' из 4':'Дать ответ';
+  };
+  const _uc=updateChips; updateChips=function(){_uc.apply(this,arguments);step();};
+  const _sd=setDir; setDir=function(){_sd.apply(this,arguments);step();};
+
+  /* 2. результат: значки, набегающие очки; итоги: набегающая сумма и «Поделиться» */
+  const count=(el,to,ms,fmtFn)=>{ if(!el) return; if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmtFn(to);return;}
+    const t0=performance.now(); const tick=t=>{const k=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-k,3); el.textContent=fmtFn(Math.round(to*e)); if(k<1) requestAnimationFrame(tick);}; requestAnimationFrame(tick); };
+  const _sr=showResult; showResult=function(R,x){ _sr.apply(this,arguments);
+    const kind=(r,max)=>r.pts>=max?'ok':r.pts>0?'part':'no';
+    const m=[[R.hero?'Герой':'Место',kind(x.pl,MAX.place)],['Направление',kind(x.dr,MAX.dir)],['Автор',kind(x.ar,MAX.author)],['Название',kind(x.tr,MAX.title)]];
+    const last=S.results[S.results.length-1]; if(last) last.marks=m.map(a=>a[1]);
+    $('resMarks').innerHTML=m.map(([l,k])=>`<span class="${k}">${l}</span>`).join('');
+    const pts=document.querySelector('#resTiles .lrow.sum .pts');
+    if(pts&&pts.firstChild&&pts.firstChild.nodeType===3){const node=pts.firstChild; const sp=document.createElement('span'); node.replaceWith(sp); sp.after(' '); count(sp,x.sum,900,fmt);}
+  };
+  const _sf=showFinal; showFinal=function(){ _sf.apply(this,arguments);
+    $('btnShare').hidden=!!S.present||!S.results.length;
+    if(!S.present) count($('finTotal'),S.total,1200,fmt);
+  };
+  const dot=k=>k==='ok'?'●':k==='part'?'◐':'○';
+  $('btnShare').onclick=async()=>{
+    const mx=S.list.reduce((a,R)=>a+roundMax(R),0), hero=S.list[0]&&S.list[0].hero;
+    const head=DAYNO&&S.list.length===1?'Книгоскопъ · Сцена дня № '+DAYNO:'Книгоскопъ · '+(hero?'Угадай героя':'Угадай сцену');
+    const rows=S.results.map(r=>(r.marks||[]).map(dot).join('')).join(' ');
+    const text=head+'\n'+rows+'\n'+fmt(S.total)+' из '+fmt(mx)+' очков\nhttps://knigo-skop.ru/';
+    const b=$('btnShare'), was=b.textContent;
+    try{ if(navigator.share){await navigator.share({text});return;} await navigator.clipboard.writeText(text); b.textContent='Скопировано, можно вставить в чат'; }
+    catch(e){ if(e&&e.name==='AbortError') return; b.textContent='Не получилось скопировать'; }
+    setTimeout(()=>b.textContent=was,2500);
+  };
+
+  /* 3. библиотека-коллекция */
+  const _ol=openLib; openLib=function(){ _ol.apply(this,arguments);
+    const s=libGet(), cards=$('libGrid').children;
+    POOL.forEach((R,i)=>{const c=cards[i]; if(!c||!c.classList.contains('locked')) return; const g=(GRADES[R.id]||[])[0];
+      c.innerHTML=`<img src="${thumb(R)}" alt="" loading="lazy"><span class="ln">${i+1}</span>${g?`<span class="lg">${g} класс</span>`:''}`;});
+    $('libGrades').innerHTML=GRADE_LIST.map(g=>{const all=POOL.filter(R=>inGrades(R,new Set([g]))); if(!all.length) return '';
+      const have=all.filter(R=>s.has(R.id)).length; return `<div><span><b>${g}</b> класс</span>${have} из ${all.length}<i style="--p:${Math.round(have/all.length*100)}%"></i></div>`;}).join('');
+  };
 })();
 </script>
 </body>
