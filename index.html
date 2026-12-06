@@ -318,6 +318,16 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px so
 .lrow .pts{font-family:var(--ui);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;text-align:right;}
 .lrow .pts small{font-size:12px;color:var(--body);font-weight:400;}
 .lrow .det{grid-column:1 / -1;font-family:var(--serif);font-size:15px;line-height:1.45;color:var(--body);}
+.yrb{display:block;position:relative;height:44px;margin:10px 4px 2px;}
+.yrb::before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:var(--hairline);}
+.yrb-life{position:absolute;top:9px;height:11px;background:var(--ink);border-radius:2px;min-width:3px;}
+.yrb-life i{position:absolute;bottom:13px;font-style:normal;font-family:var(--ui);font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap;}
+.yrb-life i:first-child{right:100%;margin-right:-6px;}.yrb-life i:last-child{left:100%;margin-left:-6px;}
+.yrb-you{position:absolute;top:4px;width:2px;height:21px;margin-left:-1px;background:var(--sealwax);}
+.yrb-you::after{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--sealwax);}
+.yrb-t{position:absolute;top:26px;transform:translateX(-50%);font-family:var(--ui);font-size:10px;color:var(--body);}
+.yrb-t.l0{transform:none;}
+html[data-theme="dark"] .yrb{--sealwax:#e0675c;}
 .lrow .det b{font-family:var(--display);font-style:italic;font-weight:400;font-size:17px;color:var(--ink);}
 .lrow.ok .pts{color:var(--ok);}
 .lrow.no .pts{color:var(--bad);}
@@ -608,6 +618,7 @@ body.present .report{display:none!important;}
   .ps-f i{display:block;height:9mm;border-bottom:.3mm solid #000;}
   .ps-dirs{display:flex;flex-wrap:wrap;gap:1.5mm 4.5mm;margin-top:3.5mm;font-family:var(--ui);font-size:9pt;}
   .ps-dirs b{font-size:8pt;letter-spacing:.1em;text-transform:uppercase;margin-right:1mm;}
+  .ps-dirs i{display:inline-block;width:24mm;border-bottom:.3mm solid #000;}
   .ps-dirs span::before{content:"";display:inline-block;width:3mm;height:3mm;border:.3mm solid #000;margin-right:1.4mm;vertical-align:-.3mm;}
   .ps-det{margin-top:3mm;font-family:var(--ui);font-size:8pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
   .ps-det i{display:block;height:7.5mm;border-bottom:.3mm solid #999;}
@@ -1166,7 +1177,7 @@ body.present .res-marks{display:none;}
             <li><span><b>Рассмотрите натюрморт.</b> Все вещи на столе принадлежали одному писателю.</span></li>
             <li><span><b>Найдите детали.</b> За предметами спрятаны факты из его жизни. Детали не подсвечены.</span></li>
             <li><span><b>Назовите писателя.</b> Впишите фамилию и найдите его портрет.</span></li>
-            <li><span><b>Произведение и направление.</b> Впишите любое его произведение и отметьте направление на шкале.</span></li>
+            <li><span><b>Произведение и год рождения.</b> Впишите любое его произведение и отметьте на шкале год, когда писатель родился. Ошибка до 5 лет засчитывается полностью.</span></li>
           </ol>
           <ol id="rulesHero" hidden>
             <li><span><b>Рассмотрите натюрморт.</b> Все вещи на столе принадлежат одному литературному герою.</span></li>
@@ -2747,7 +2758,9 @@ strip.innerHTML=[0,1,2].map(()=>'<div class="ptile"><img alt=""><div class="spot
 const tiles=[...strip.querySelectorAll('.ptile')], imgs=tiles.map(t=>t.querySelector('img')), img=imgs[0];
 const P={x:0,y:0,w:0,h:0,z:1,vx:0,drag:null,idle:true,last:0,pinch:null,ptrs:new Map()};
 function mastH(){const t=document.querySelector('.top');return t?t.offsetHeight:0;}
-function baseScale(){const W=pano.clientWidth,H=pano.clientHeight;if(P.flat)return Math.min((H-mastH())/img.naturalHeight,W/img.naturalWidth);return Math.max(H/img.naturalHeight,W/img.naturalWidth);}
+function fitScale(){const W=pano.clientWidth,H=pano.clientHeight;return Math.min((H-mastH())/img.naturalHeight,W/img.naturalWidth);}
+function baseScale(){const W=pano.clientWidth,H=pano.clientHeight;if(P.flat)return (H-mastH())/img.naturalHeight; /* натюрморт по высоте экрана, на телефоне листается вбок */
+  return Math.max(H/img.naturalHeight,W/img.naturalWidth);}
 function sizePano(){const s=baseScale()*P.z;P.w=img.naturalWidth*s;P.h=img.naturalHeight*s;tiles.forEach(t=>{t.style.width=(P.w+1)+'px';t.style.marginRight='-1px';t.style.height=P.h+'px';});}
 function layoutPano(keep){
   if(!img.naturalWidth) return; const W=pano.clientWidth,H=pano.clientHeight;
@@ -2755,7 +2768,7 @@ function layoutPano(keep){
   sizePano(); P.x=W/2-u*P.w; P.y=H/2-v*P.h; clampPano(); applyPano();
 }
 function zoomPano(f,cx,cy){
-  if(!P.w) return; const z=P.flat?Math.min(5,Math.max(1,P.z*f)):Math.min(3.2,Math.max(0.5,P.z*f)); if(z===P.z) return;
+  if(!P.w) return; const z=P.flat?Math.min(5,Math.max(fitScale()/baseScale(),P.z*f)):Math.min(3.2,Math.max(0.5,P.z*f)); if(z===P.z) return;
   const r=pano.getBoundingClientRect(); cx=(cx??r.left+r.width/2)-r.left; cy=(cy??r.top+r.height/2)-r.top;
   const u=(cx-P.x)/P.w, v=(cy-P.y)/P.h; P.z=z; sizePano(); P.x=cx-u*P.w; P.y=cy-v*P.h; clampPano(); applyPano(); P.idle=false;
 }
@@ -2764,9 +2777,9 @@ function applyPano(){ if(!P.w) return; if(P.flat){const W=pano.clientWidth; P.x=
 let BOOT=false; // фоновая партия при открытии страницы: панорамы не грузим, пока игрок не нажал «Играть»
 function loadScene(R){
   if(BOOT){drawSpots(R);return;}
-  strip.classList.add('loading'); P.z=1; P.flat=!!R.hero; tiles[0].style.visibility=tiles[2].style.visibility=P.flat?'hidden':''; $('dragHint').classList.toggle('zoomy',P.flat); $('dragTxt').textContent=P.flat?'Приближайте, чтобы рассмотреть детали':'Потяните, чтобы осмотреться';
+  strip.classList.add('loading'); P.z=1; P.flat=!!R.hero; tiles[0].style.visibility=tiles[2].style.visibility=P.flat?'hidden':''; $('dragHint').classList.toggle('zoomy',P.flat); $('dragTxt').textContent=P.flat?'Потяните вбок, приближайте, ищите детали':'Потяните, чтобы осмотреться';
   const src=R.img.replace('/s_','/l_');
-  img.onload=()=>{imgs.slice(1).forEach(i=>i.src=src);layoutPano(false);strip.classList.remove('loading');P.idle=true;$('dragHint').classList.remove('gone');};
+  img.onload=()=>{imgs.slice(1).forEach(i=>i.src=src);layoutPano(false);if(P.flat)$('dragTxt').textContent=P.w>pano.clientWidth+2?'Потяните вбок, приближайте, ищите детали':'Приближайте, чтобы рассмотреть детали';strip.classList.remove('loading');P.idle=true;$('dragHint').classList.remove('gone');};
   img.src=src; drawSpots(R);
 }
 function drawSpots(R){
@@ -2787,6 +2800,7 @@ $('dockTab').onclick=()=>{const m=dockEl.classList.toggle('min');$('dockTab').te
 function tick(t){
   const dt=Math.min(50,t-(P.last||t)); P.last=t;
   if(P.idle && !P.drag && P.w && !P.flat){ P.x-=dt*0.018; applyPano(); }
+  else if(P.idle && !P.drag && P.flat && P.w>pano.clientWidth+2){ const W=pano.clientWidth; P.dir=P.dir||-1; P.x+=P.dir*dt*0.012; if(P.x<=W-P.w)P.dir=1; else if(P.x>=0)P.dir=-1; applyPano(); } // натюрморт медленно ходит туда-обратно
   else if(!P.drag && Math.abs(P.vx)>0.05){P.x+=P.vx;P.vx*=0.94;applyPano();}
   requestAnimationFrame(tick);
 }
@@ -2808,8 +2822,19 @@ requestAnimationFrame(tick);
 const ruler=$('ruler'), needle=$('needle');
 const PAD=0.08; // side padding fraction
 const stopX = i => PAD + i*(1-2*PAD)/(DIRS.length-1);
+/* «Угадай автора»: вместо направлений шкала годов рождения 1800–1920, в S.a.dir хранится год */
+const YR0=1800, YR1=1920, isYR=()=>!!(S&&S.list&&S.list[S.r]&&S.list[S.r].who), born=R=>parseInt(R.year,10);
+const yrX = y => PAD + (y-YR0)/(YR1-YR0)*(1-2*PAD);
+const yrPts = d => d==null?0:d<=5?MAX.dir:d<=15?600:d<=30?300:0;
+const lets = n => n%10===1&&n%100!==11?'год':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'года':'лет');
 function drawRuler(){
   const tk=$('ticks'); tk.innerHTML='';
+  if(isYR()){ ruler.dataset.k='yr'; ruler.setAttribute('aria-label','Год рождения писателя'); ruler.setAttribute('aria-valuemin',YR0); ruler.setAttribute('aria-valuemax',YR1);
+    for(let y=YR0;y<=YR1;y+=5){const d=document.createElement('div');d.className='tick'+(y%20===0?' maj':'');d.style.left=(yrX(y)*100)+'%';tk.appendChild(d);}
+    for(let k=1;k<4;k++){for(const y of [YR0-k*5,YR1+k*5]){const d=document.createElement('div');d.className='tick';d.style.left=(yrX(y)*100)+'%';d.style.opacity=.35;tk.appendChild(d);}}
+    for(let i=0;i<=6;i++){const l=document.createElement('div');l.className='lab'+(i%2?' alt':'');l.textContent=YR0+i*20;l.style.left=(yrX(YR0+i*20)*100)+'%';l.dataset.i=i;tk.appendChild(l);}
+    setDir(S?S.a.dir:null,false); return; }
+  ruler.dataset.k='dir'; ruler.setAttribute('aria-label','Литературное направление'); ruler.setAttribute('aria-valuemin',0); ruler.setAttribute('aria-valuemax',DIRS.length-1);
   const N=(DIRS.length-1)*5;
   for(let k=0;k<=N;k++){const f=PAD+k*(1-2*PAD)/N;const d=document.createElement('div');d.className='tick'+(k%5===0?' maj':'');d.style.left=(f*100)+'%';tk.appendChild(d);}
   // outer decorative ticks
@@ -2821,18 +2846,24 @@ function setDir(i,live){
   if(S) S.a.dir=i;
   needle.classList.toggle('unset',i==null);
   needle.classList.toggle('live',!!live);
+  if(isYR()){ needle.style.left=((i==null?0.5:yrX(i))*100)+'%';
+    const dn=$('dirName'); dn.textContent=i==null?'Отметьте год рождения':'Год рождения: '+i; dn.classList.toggle('unset',i==null);
+    ruler.setAttribute('aria-valuenow',i==null?'':i); ruler.setAttribute('aria-valuetext',i==null?'не выбрано':i+' год');
+    document.querySelectorAll('.ruler .lab').forEach(l=>l.classList.toggle('on',i!=null&&Math.abs(YR0+l.dataset.i*20-i)<5)); return; }
   needle.style.left=((i==null?0.5:stopX(i))*100)+'%';
   const dn=$('dirName'); dn.textContent = i==null?'Сдвиньте линейку':DIRS[i]; dn.classList.toggle('unset',i==null);
   ruler.setAttribute('aria-valuenow',i==null?'':i); ruler.setAttribute('aria-valuetext',i==null?'не выбрано':DIRS[i]);
   document.querySelectorAll('.ruler .lab').forEach(l=>l.classList.toggle('on',+l.dataset.i===i));
 }
-function dirFromX(clientX){const r=ruler.getBoundingClientRect();const f=(clientX-r.left)/r.width;let best=0,bd=9;DIRS.forEach((_,i)=>{const d=Math.abs(stopX(i)-f);if(d<bd){bd=d;best=i;}});return {i:best,f:Math.min(1,Math.max(0,f))};}
+function dirFromX(clientX){const r=ruler.getBoundingClientRect();const f=(clientX-r.left)/r.width;
+  if(isYR()){const y=Math.min(YR1,Math.max(YR0,Math.round(YR0+(f-PAD)/(1-2*PAD)*(YR1-YR0))));return {i:y,f:yrX(y)};}
+  let best=0,bd=9;DIRS.forEach((_,i)=>{const d=Math.abs(stopX(i)-f);if(d<bd){bd=d;best=i;}});return {i:best,f:Math.min(1,Math.max(0,f))};}
 let rDrag=false;
 ruler.addEventListener('pointerdown',e=>{rDrag=true;ruler.setPointerCapture(e.pointerId);const {i,f}=dirFromX(e.clientX);setDir(i,true);needle.style.left=(f*100)+'%';hideConfirm();});
 ruler.addEventListener('pointermove',e=>{if(!rDrag)return;const {i,f}=dirFromX(e.clientX);setDir(i,true);needle.style.left=(f*100)+'%';});
 const rEnd=e=>{if(!rDrag)return;rDrag=false;setDir(S.a.dir,false);};
 ruler.addEventListener('pointerup',rEnd);ruler.addEventListener('pointercancel',rEnd);
-ruler.addEventListener('keydown',e=>{let i=S.a.dir==null?2:S.a.dir;if(e.key==='ArrowLeft'){setDir(Math.max(0,i-(S.a.dir==null?0:1)));e.preventDefault();}if(e.key==='ArrowRight'){setDir(Math.min(DIRS.length-1,i+(S.a.dir==null?0:1)));e.preventDefault();}});
+ruler.addEventListener('keydown',e=>{if(isYR()){const st=e.shiftKey?10:1,y=S.a.dir==null?1860:S.a.dir;if(e.key==='ArrowLeft'){setDir(Math.max(YR0,y-st));e.preventDefault();}if(e.key==='ArrowRight'){setDir(Math.min(YR1,y+st));e.preventDefault();}return;}let i=S.a.dir==null?2:S.a.dir;if(e.key==='ArrowLeft'){setDir(Math.max(0,i-(S.a.dir==null?0:1)));e.preventDefault();}if(e.key==='ArrowRight'){setDir(Math.min(DIRS.length-1,i+(S.a.dir==null?0:1)));e.preventDefault();}});
 
 /* ---------- map ---------- */
 const SVGNS='http://www.w3.org/2000/svg';
@@ -2963,7 +2994,7 @@ function startRound(){
   modeWords(R);
   document.querySelectorAll('.top .rw').forEach(e=>e.textContent=R.who?'Писатель':H?'Герой':'Глава');
   $('roundNum').textContent=S.r+1; $('roundTot').textContent=S.list.length; scoreLine();
-  $('placeInput').value=''; $('titleInput').value=''; markAuthor(); setDir(null); updateChips(); closeSheets();
+  $('placeInput').value=''; $('titleInput').value=''; markAuthor(); if(ruler.dataset.k!==(R.who?'yr':'dir')) drawRuler(); setDir(null); updateChips(); closeSheets();
   if(M.svg){M.vb={x:0,y:0,w:MAP.w,h:MAP.h};applyVB();}
   S.found=new Set(); loadScene(R);
   const nx=S.list[S.r+1]; if(nx&&!BOOT){const p=new Image();p.src=nx.img.replace('/s_','/l_');}
@@ -2971,7 +3002,7 @@ function startRound(){
   $('result').hidden=true;$('final').hidden=true;
   if(S.present) renderPbar();
 }
-function missing(){const a=S.a,m=[];if(S.list[S.r].hero){if(!a.hero.trim())m.push(S.list[S.r].who?'писатель':'герой');}else if(!a.place)m.push('место');if(a.dir==null)m.push('направление');if(!a.author)m.push('автор');if(!a.title.trim())m.push('название');return m;}
+function missing(){const a=S.a,m=[];if(S.list[S.r].hero){if(!a.hero.trim())m.push(S.list[S.r].who?'писатель':'герой');}else if(!a.place)m.push('место');if(a.dir==null)m.push(S.list[S.r].who?'год рождения':'направление');if(!a.author)m.push('автор');if(!a.title.trim())m.push('название');return m;}
 function hideConfirm(){$('confirmBar').hidden=true;$('btnAnswer').hidden=false;}
 $('btnAnswer').onclick=()=>{const m=missing();if(m.length){$('confirmTxt').textContent='Не заполнено: '+m.join(', ')+'.';$('confirmBar').hidden=false;$('btnAnswer').hidden=true;closeSheets();}else submit();};
 $('btnBack').onclick=hideConfirm; $('btnForce').onclick=()=>{hideConfirm();submit();};
@@ -3006,7 +3037,7 @@ function submit(){
   const R=S.list[S.r], a=S.a;
   const pl=R.hero?scoreHero(R,a.hero):scorePlace(R,a);
   const dirOk=a.dir===R.dir||(R.dirAlt||[]).includes(a.dir);
-  const dr={pts:dirOk?MAX.dir:0,det:a.dir==null?'Направление не выбрано':`Ваш ответ: <b>${DIRS[a.dir]}</b>`+(dirOk?'':` · верно: ${DIRS[R.dir]}`)};
+  const dr=R.who?yearRow(R,a.dir):{pts:dirOk?MAX.dir:0,det:a.dir==null?'Направление не выбрано':`Ваш ответ: <b>${DIRS[a.dir]}</b>`+(dirOk?'':` · верно: ${DIRS[R.dir]}`)};
   const auOk=a.author===R.author; const au=a.author?AUTHORS.find(x=>x.id===a.author):null; const auR=AUTHORS.find(x=>x.id===R.author);
   const ar={pts:auOk?MAX.author:0,det:au?`Ваш выбор: <b>${au.name}</b>`+(auOk?'':` · верно: ${auR.name}`):'Автор не выбран'};
   const tr=scoreTitle(R,a.title);
@@ -3014,6 +3045,15 @@ function submit(){
   const sum=pl.pts+dr.pts+ar.pts+tr.pts; addPts(sum); S.results.push({R,sum,team:S.teams?S.r%2:null}); if(tr.pts>0&&!R.hero) libAdd(R.id); saveLesson();
   showResult(R,{pl,dr,ar,tr,sp,sum});
   track('ans',R.id,{pl:pl.pts,dr:dr.pts,au:ar.pts,ti:tr.pts,sp:S.found.size});
+}
+/* год рождения: очки и полоса жизни на шкале 1800–1970 */
+function yearRow(R,g){
+  const b=born(R), e=parseInt(String(R.year).split(/[–-]/)[1],10)||b, d=g==null?null:Math.abs(g-b), pts=yrPts(d);
+  const A=1800,B=1980,X=y=>((Math.min(B,Math.max(A,y))-A)/(B-A)*100).toFixed(2)+'%';
+  const band=`<span class="yrb" aria-hidden="true"><span class="yrb-life" style="left:${X(b)};width:calc(${X(e)} - ${X(b)})"><i>${b}</i><i>${e}</i></span>`+
+    (g==null?'':`<span class="yrb-you${d===0?' hit':''}" style="left:${X(g)}"></span>`)+[1800,1850,1900,1950].map(y=>`<span class="yrb-t${y===A?' l0':''}" style="left:${X(y)}">${y}</span>`).join('')+`</span>`;
+  const det=g==null?'Год рождения не отмечен':`Ваш ответ: <b>${g}</b>`+(d===0?' · точно':` · верно: ${b}, разница ${d} ${lets(d)}`);
+  return {pts,det:det+band};
 }
 function showResult(R,x){
   const au=AUTHORS.find(a=>a.id===R.author);
@@ -3028,7 +3068,7 @@ function showResult(R,x){
   const fnd=R.spots?[...S.found].map(k=>R.spots[k].t):[]; $('resFound').textContent=fnd.length?'Вы открыли в сцене: '+fnd.join(', ')+'.':''; $('resFound').hidden=!fnd.length;
     const row=(lab,r,max)=>`<div class="lrow ${r.pts>=max?'ok':(r.pts===0?'no':'')}"><span class="lab">${lab}</span><span class="pts">${fmt(r.pts)} <small>из ${fmt(max)}</small></span><span class="det">${r.det}</span></div>`;
   const mx=roundMax(R);
-  $('resTiles').innerHTML=row(R.who?'Писатель':R.hero?'Герой':'Место',x.pl,MAX.place)+row('Направление',x.dr,MAX.dir)+row(R.who?'Портрет':'Автор',x.ar,MAX.author)+row(R.who?'Произведение':'Название',x.tr,MAX.title)+(x.sp?row('Детали сцены',x.sp,x.sp.max):'')+`<div class="lrow sum"><span class="lab">Итого за главу</span><span class="pts">${fmt(x.sum)} <small>из ${fmt(mx)}</small></span></div>`;
+  $('resTiles').innerHTML=row(R.who?'Писатель':R.hero?'Герой':'Место',x.pl,MAX.place)+row(R.who?'Год рождения':'Направление',x.dr,MAX.dir)+row(R.who?'Портрет':'Автор',x.ar,MAX.author)+row(R.who?'Произведение':'Название',x.tr,MAX.title)+(x.sp?row('Детали сцены',x.sp,x.sp.max):'')+`<div class="lrow sum"><span class="lab">${R.who?'Итого за писателя':R.hero?'Итого за героя':'Итого за главу'}</span><span class="pts">${fmt(x.sum)} <small>из ${fmt(mx)}</small></span></div>`;
   $('btnNext').textContent = S.r+1<S.list.length?(S.list[S.r+1].who?'Следующий писатель':S.list[S.r+1].hero?'Следующий герой':'Следующая глава'):'Итоги';
   scoreLine(); renderEge(R);
   repReset(); $('result').hidden=false; $('result').scrollTop=0;
@@ -3365,7 +3405,7 @@ function showStep(id){['stepMode','stepWho','stepPlay'].forEach(x=>$(x).hidden=x
 function applyModeTexts(){const W=MODE==='author', H=MODE==='hero'||W, t=W?'Угадай автора':H?'Угадай героя':'Угадай сцену';
   $('whoKick').textContent=t; $('playKick').textContent=t; $('countLab').textContent=W?'Сколько писателей?':H?'Сколько героев?':'Сколько сцен?';
   $('rulesScene').hidden=H; $('rulesHero').hidden=!H||W; $('rulesAuthor').hidden=!W;
-  $('scoreLineTxt').textContent=W?'За писателя до 5 000 очков: фамилия 1 500, направление 1 000, портрет 1 000, произведение 1 500.':H?'За героя до 5 000 очков: герой 1 500, направление 1 000, автор 1 000, произведение 1 500.':'За главу до 5 000 очков: место 1 500, направление 1 000, автор 1 000, название 1 500. После ответа можно получить ещё 300 за вопрос в духе ЕГЭ.';}
+  $('scoreLineTxt').textContent=W?'За писателя до 5 000 очков: фамилия 1 500, год рождения 1 000, портрет 1 000, произведение 1 500.':H?'За героя до 5 000 очков: герой 1 500, направление 1 000, автор 1 000, произведение 1 500.':'За главу до 5 000 очков: место 1 500, направление 1 000, автор 1 000, название 1 500. После ответа можно получить ещё 300 за вопрос в духе ЕГЭ.';}
 function setMode(m){MODE=m;LESSON=null;try{localStorage.removeItem(LKEY);}catch(e){}resetGrades();COUNT=6;applyModeTexts();renderGrades();renderCount();}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);showStep('stepWho');});
 $('backWho').onclick=()=>showStep('stepMode');
@@ -3468,17 +3508,17 @@ $('prGo').onclick=async()=>{
   if(!ids.length){ m.textContent='Отметьте хотя бы одну позицию на вкладке «Набор».'; return; }
   const list=ids.map(id=>tsPool().find(R=>R.id===id)).filter(Boolean), H=TSMODE!=='scene', HL=TSMODE==='author'?'Писатель':'Герой';
   const title=$('prTitle').value.trim(), date=new Date().toLocaleDateString('ru-RU');
-  const dirs='<b>Направление</b>'+DIRS.map(d=>`<span>${d}</span>`).join('');
+  const WR=TSMODE==='author', dirs=WR?'<b>Год рождения</b><i></i>':'<b>Направление</b>'+DIRS.map(d=>`<span>${d}</span>`).join('');
   let h=`<div class="${PRL==='1'?'ps-one':'ps-two'}"><header class="ps-head"><img src="img/emblem.png" alt=""><span class="ps-brand">Книгоскопъ</span><span class="ps-title">${esc(title||(H?'Угадай героя':'Угадай сцену'))}</span></header>`;
   if($('prName').checked) h+=`<div class="ps-who"><span>Имя и фамилия <i></i></span><span class="sm">Класс <i></i></span><span class="sm">Дата <i></i></span></div>`;
-  h+=`<p class="ps-task">${H?'Все вещи на картинке принадлежат одному литературному герою. Назовите героя, произведение и автора, отметьте направление.':'Узнайте произведение по сцене. Назовите место действия, автора и название, отметьте направление.'}</p>`;
+  h+=`<p class="ps-task">${WR?'Все вещи на картинке принадлежали одному писателю. Назовите писателя и любое его произведение, укажите год рождения.':H?'Все вещи на картинке принадлежат одному литературному герою. Назовите героя, произведение и автора, отметьте направление.':'Узнайте произведение по сцене. Назовите место действия, автора и название, отметьте направление.'}</p>`;
   list.forEach((R,i)=>{ h+=`<section class="ps-scene"><h2><b>${i+1}</b>${H?HL:'Сцена'}</h2><div class="ps-body"><img src="${R.img}" alt=""><div class="ps-fields">`+
-    `<div class="ps-f">${H?HL:'Место действия'}<i></i></div><div class="ps-f">Автор<i></i></div><div class="ps-f">Название<i></i></div></div></div>`+
+    (WR?`<div class="ps-f">Писатель<i></i></div><div class="ps-f">Произведение<i></i></div></div></div>`:`<div class="ps-f">${H?HL:'Место действия'}<i></i></div><div class="ps-f">Автор<i></i></div><div class="ps-f">Название<i></i></div></div></div>`)+
     `<div class="ps-dirs">${dirs}</div><div class="ps-det">Какие детали подсказали ответ<i></i><i></i>${PRL==='1'?'<i></i><i></i>':''}</div></section>`; });
   const foot=`<footer class="ps-foot"><span>Книгоскопъ · игра по русской литературе · Кирилл Минкин</span><span>${date}</span></footer>`;
   h+=foot+'</div>';
-  if($('prKey').checked){ h+=`<section class="ps-key"><h2>Ответы</h2><table><tr><th>№</th><th>Произведение</th><th>Автор</th><th>${H?HL:'Место'}</th><th>Направление</th></tr>`+
-    list.map((R,i)=>`<tr><td>${i+1}</td><td>«${esc(R.title)}»</td><td>${esc(AUTHORS.find(a=>a.id===R.author).name)}</td><td>${esc(H?R.heroName:R.place)}</td><td>${DIRS[R.dir]}</td></tr>`).join('')+'</table>'+foot+'</section>'; }
+  if($('prKey').checked){ h+=`<section class="ps-key"><h2>Ответы</h2><table><tr><th>№</th><th>Произведение</th><th>Автор</th><th>${H?HL:'Место'}</th><th>${WR?'Годы жизни':'Направление'}</th></tr>`+
+    list.map((R,i)=>`<tr><td>${i+1}</td><td>«${esc(R.title)}»</td><td>${esc(AUTHORS.find(a=>a.id===R.author).name)}</td><td>${esc(H?R.heroName:R.place)}</td><td>${WR?esc(R.year):DIRS[R.dir]}</td></tr>`).join('')+'</table>'+foot+'</section>'; }
   const box=$('printSheet'); box.innerHTML=h; m.className='msg ok'; m.textContent='Готовлю лист…';
   await Promise.all([...box.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r;})));
   await document.fonts.ready; m.textContent=''; track('print',TSMODE,{n:list.length}); window.print();
@@ -3670,7 +3710,7 @@ drawRuler();
     const t0=performance.now(); const tick=t=>{const k=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-k,3); el.textContent=fmtFn(Math.round(to*e)); if(k<1) requestAnimationFrame(tick);}; requestAnimationFrame(tick); };
   const _sr=showResult; showResult=function(R,x){ _sr.apply(this,arguments);
     const kind=(r,max)=>r.pts>=max?'ok':r.pts>0?'part':'no';
-    const m=[[R.who?'Писатель':R.hero?'Герой':'Место',kind(x.pl,MAX.place)],['Направление',kind(x.dr,MAX.dir)],[R.who?'Портрет':'Автор',kind(x.ar,MAX.author)],[R.who?'Произведение':'Название',kind(x.tr,MAX.title)]];
+    const m=[[R.who?'Писатель':R.hero?'Герой':'Место',kind(x.pl,MAX.place)],[R.who?'Год рождения':'Направление',kind(x.dr,MAX.dir)],[R.who?'Портрет':'Автор',kind(x.ar,MAX.author)],[R.who?'Произведение':'Название',kind(x.tr,MAX.title)]];
     const last=S.results[S.results.length-1]; if(last) last.marks=m.map(a=>a[1]);
     $('resMarks').innerHTML=m.map(([l,k])=>`<span class="${k}">${l}</span>`).join('');
     const pts=document.querySelector('#resTiles .lrow.sum .pts');
