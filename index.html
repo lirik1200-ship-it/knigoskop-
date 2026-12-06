@@ -3670,7 +3670,7 @@ drawRuler();
     const t0=performance.now(); const tick=t=>{const k=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-k,3); el.textContent=fmtFn(Math.round(to*e)); if(k<1) requestAnimationFrame(tick);}; requestAnimationFrame(tick); };
   const _sr=showResult; showResult=function(R,x){ _sr.apply(this,arguments);
     const kind=(r,max)=>r.pts>=max?'ok':r.pts>0?'part':'no';
-    const m=[[R.hero?'Герой':'Место',kind(x.pl,MAX.place)],['Направление',kind(x.dr,MAX.dir)],['Автор',kind(x.ar,MAX.author)],['Название',kind(x.tr,MAX.title)]];
+    const m=[[R.who?'Писатель':R.hero?'Герой':'Место',kind(x.pl,MAX.place)],['Направление',kind(x.dr,MAX.dir)],[R.who?'Портрет':'Автор',kind(x.ar,MAX.author)],[R.who?'Произведение':'Название',kind(x.tr,MAX.title)]];
     const last=S.results[S.results.length-1]; if(last) last.marks=m.map(a=>a[1]);
     $('resMarks').innerHTML=m.map(([l,k])=>`<span class="${k}">${l}</span>`).join('');
     const pts=document.querySelector('#resTiles .lrow.sum .pts');
