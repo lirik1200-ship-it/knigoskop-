@@ -90,7 +90,7 @@ document.documentElement.setAttribute('data-theme',d?'dark':'light');})();</scri
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
 <style>
 /* ============ Книгоскопъ · «Журнальный разворот» — по DESIGN.md (WIRED) ============ */
 :root{
@@ -107,7 +107,7 @@ document.documentElement.setAttribute('data-theme',d?'dark':'light');})();</scri
   /* type: WiredDisplay → Playfair Display, BreveText → Source Serif 4, Apercu → Inter */
   --display:"Playfair Display", "Times New Roman", Georgia, serif;
   --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
-  --ui:"Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ui:"Fira Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   /* spacing (DESIGN.md) */
   --s-xs:4px; --s-sm:8px; --s-md:12px; --s-lg:16px; --s-xl:20px; --s-2xl:24px; --s-3xl:32px; --s-4xl:48px;
   --mast:48px;
@@ -676,9 +676,9 @@ body.present .report{display:none!important;}
   .ps-key td:first-child{font-family:var(--display);font-size:13pt;width:8mm;}
   .ps-foot{display:flex;justify-content:space-between;margin-top:6mm;padding-top:2mm;border-top:.3mm solid #000;font-family:var(--ui);font-size:7.5pt;letter-spacing:.06em;color:#555;break-inside:avoid;}
 }
-/* мелкий текст: Montserrat во всей игре (выбрал пользователь 29.11.2026, раньше Inter и Golos Text) */
-:root{--text:"Montserrat","Helvetica Neue",Arial,sans-serif;}
-/* мелкий текст в самой игре тоже Montserrat; засечки остаются у заголовков и текста для чтения (разбор, цитаты, пояснение ЕГЭ) */
+/* мелкий текст: Fira Sans во всей игре (выбрал пользователь 09.12.2026; раньше Montserrat, Inter, Golos Text) */
+:root{--text:"Fira Sans","Helvetica Neue",Arial,sans-serif;}
+/* мелкий текст в самой игре тоже Fira Sans; засечки остаются у заголовков и текста для чтения (разбор, цитаты, пояснение ЕГЭ) */
 .c-val,.facts,.note,.help-list li,.found-note,.lrow .det,.score-line,.grade-note,.byline-tx small,.lcard figcaption i,.scene-pick label,.legend-list,.steps,.ege .eo button,.txt-in{font-family:var(--text);font-style:normal;}
 .c-val,.note,.help-list li,.lrow .det,.legend-list,.ege .eo button{font-weight:500;}
 @media (max-width:430px){.hub-tabs button{white-space:nowrap;font-size:11px;letter-spacing:.03em;}.ts-next .ts-next-btns button{font-size:12px;padding-left:4px;padding-right:4px;white-space:nowrap;}}
@@ -1180,6 +1180,18 @@ html[data-theme="dark"] .intro{--wn-dot:#e0574d;}
 .intro :is(.day-card,.teach-card) .seal-btn::after{content:"→";font-weight:400;transition:transform .2s;}
 .intro :is(.day-card,.teach-card) .seal-btn:hover{background:#c92c24;border-color:#c92c24;color:#fff;}
 .intro :is(.day-card,.teach-card) .seal-btn:hover::after{transform:translateX(3px);}
+
+/* ---------- Fira Sans: крупнее мелкие подписи, ровные сетки (09.12.2026) ---------- */
+.grade-row button small,.count-row button small,.seg button small,.ts-ol,.c-lab,.menu-lab,.spot-pill,.why-txt h3 em,.yrb-t,.jr-scale span,.jr-res b small,.lcard.locked .lg,.jr-top,.jr-tc .c,.jr-task h3 span{font-size:12px!important;letter-spacing:.05em!important;}
+.ts-grade label small,.spot-note small,.lrow .pts small,.rrow .t small,.lcard figcaption,.les-list button small,.menu a small,.menu button small,.jr-p .cap,.jr-faces figcaption,.jr-finlist small,.quote cite,.fld label,.place-in label,.ts-chip button,.lib-grades div{font-size:13px!important;}
+.hub-tabs button{font-size:13px;letter-spacing:.04em;}
+@media (max-width:430px){.hub-tabs button{font-size:12px;}.c-lab{font-size:11px!important;letter-spacing:.03em!important;}}
+/* плитки классов: последний ряд растягивается на всю ширину */
+.grade-row:not([hidden]){display:flex!important;flex-wrap:wrap;}
+.grade-row button{flex:1 1 calc(25% - 8px);min-width:0;}
+/* абзацы Fira Sans — обычное начертание (500 у Fira выглядит жирно) */
+.how-p,.teach-p,.day-note,.step-sub,.note,.rules ol,.score-line,.gate-lead,.help-list li,.lrow .det,.legend-list,.facts,.found-note,.jr-intro,.jr-lead,.jr-pol,.jr-facts,.jr-hint,.jr-tl li,.free-bar,.byline-tx small,.teach-list,.ts-ol + *,.crit-src,.c-val{font-weight:400!important;}
+.rules ol b,.free-bar b,.how-p b,.teach-p b{font-weight:600!important;}
 </style>
 
 <div id="app">
