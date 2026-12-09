@@ -5382,7 +5382,7 @@ addEventListener('kgchange',homeRefresh);
 $('teachGo').onclick=e=>{e.stopPropagation();openTeacherSet(MODE);};
 document.querySelector('.teach-card').onclick=()=>openTeacherSet(MODE);
 const VIDEOS={'how-play':{h:'Как играть',src:'img/video/how-play.mp4?v=2',poster:'img/video/how-play.jpg',note:'Сцена из романа «Война и мир»: осмотр панорамы, скрытая деталь, направление, место, автор и название.'},
-  'how-install':{h:'Как поставить на телефон',src:'img/video/how-install.mp4?v=2',poster:'img/video/how-install.jpg',note:'Меню ☰ → «Установить на телефон». На iPhone: Safari → «Поделиться» → «На экран „Домой“». На Android: Chrome → ⋮ → «Установить приложение».'}};
+  'how-install':{h:'Как поставить на телефон',src:'img/video/how-install.mp4?v=3',poster:'img/video/how-install.jpg?v=3',note:'Меню ☰ → «Установить на телефон». На iPhone: Safari → «Поделиться» → «На экран „Домой“». На Android: Chrome → ⋮ → «Установить приложение».'}};
 document.querySelectorAll('[data-video]').forEach(b=>b.onclick=()=>{ const v=VIDEOS[b.dataset.video], el=$('vidEl');
   $('videoH').textContent=v.h; $('videoNote').textContent=v.note; el.poster=v.poster; el.src=v.src;
   $('videoPanel').hidden=false; $('videoPanel').scrollTop=0; el.play().catch(()=>{}); });
