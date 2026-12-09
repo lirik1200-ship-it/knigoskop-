@@ -1589,7 +1589,7 @@ html[data-theme="dark"] .intro{--wn-dot:#e0574d;}
   <div class="screen panel" id="videoPanel" hidden><article class="page">
     <button class="back-link" data-closep type="button">← Назад</button>
     <h2 id="videoH">Как играть</h2>
-    <div class="vid-wrap"><video id="vidEl" controls playsinline muted preload="none"></video></div>
+    <div class="vid-wrap"><video id="vidEl" controls playsinline preload="none"></video></div>
     <p class="note" id="videoNote"></p>
     <div class="prow"><button class="pbtn" data-closep type="button">Понятно</button></div>
   </article></div>
@@ -5381,8 +5381,8 @@ $('finFreeGo').onclick=()=>{ if(window.KG&&KG.gate) KG.gate(); };
 addEventListener('kgchange',homeRefresh);
 $('teachGo').onclick=e=>{e.stopPropagation();openTeacherSet(MODE);};
 document.querySelector('.teach-card').onclick=()=>openTeacherSet(MODE);
-const VIDEOS={'how-play':{h:'Как играть',src:'img/video/how-play.mp4',poster:'img/video/how-play.jpg',note:'Сцена из романа «Война и мир»: осмотр панорамы, скрытая деталь, направление, место, автор и название.'},
-  'how-install':{h:'Как поставить на телефон',src:'img/video/how-install.mp4',poster:'img/video/how-install.jpg',note:'Меню ☰ → «Установить на телефон». На iPhone: Safari → «Поделиться» → «На экран „Домой“». На Android: Chrome → ⋮ → «Установить приложение».'}};
+const VIDEOS={'how-play':{h:'Как играть',src:'img/video/how-play.mp4?v=2',poster:'img/video/how-play.jpg',note:'Сцена из романа «Война и мир»: осмотр панорамы, скрытая деталь, направление, место, автор и название.'},
+  'how-install':{h:'Как поставить на телефон',src:'img/video/how-install.mp4?v=2',poster:'img/video/how-install.jpg',note:'Меню ☰ → «Установить на телефон». На iPhone: Safari → «Поделиться» → «На экран „Домой“». На Android: Chrome → ⋮ → «Установить приложение».'}};
 document.querySelectorAll('[data-video]').forEach(b=>b.onclick=()=>{ const v=VIDEOS[b.dataset.video], el=$('vidEl');
   $('videoH').textContent=v.h; $('videoNote').textContent=v.note; el.poster=v.poster; el.src=v.src;
   $('videoPanel').hidden=false; $('videoPanel').scrollTop=0; el.play().catch(()=>{}); });
