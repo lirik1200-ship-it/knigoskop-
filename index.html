@@ -1028,6 +1028,123 @@ body.present .res-marks{display:none;}
 .ln-wr select{width:auto;max-width:100%;}
 .ln-chain{counter-reset:ln;}
 .ln-chain label span::before{counter-increment:ln;content:counter(ln) ". ";font-family:var(--ui);font-size:14px;font-weight:700;}
+/* ---------- режим V «Литературные журналы» (09.12.2026) ---------- */
+.jr-intro{margin:-6px 0 0;max-width:62ch;font-family:var(--text);font-weight:500;font-size:16px;line-height:1.55;color:var(--ink-soft);}
+#jrPlay{display:flex;flex-direction:column;gap:var(--s-xl);}
+.jr-top{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--hairline);font-family:var(--ui);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--body);}
+.jr-top b{color:var(--ink);}
+.jr-head{display:grid;grid-template-columns:1fr;gap:var(--s-lg);align-items:center;}
+.jr-head.open{grid-template-columns:minmax(0,1fr) minmax(120px,38%);}
+.jr-tc{display:flex;flex-direction:column;gap:6px;padding:var(--s-lg) 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);}
+.jr-tc .k{font-family:var(--display);font-style:italic;font-size:18px;color:var(--body);}
+.jr-tc b{font-family:var(--display);font-weight:700;font-size:clamp(34px,9vw,54px);line-height:1.02;letter-spacing:-.02em;color:var(--ink);}
+.jr-tc .c{font-family:var(--ui);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--body);}
+.jr-covbox{animation:jrIn .6s var(--ease-in,ease) both;}
+@keyframes jrIn{from{opacity:0;transform:translateY(8px) rotate(-1deg)}to{opacity:1;transform:none}}
+.jr-cov{display:block;width:100%;max-height:420px;object-fit:contain;background:#f3eee2;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);}
+.jr-cov.css{aspect-ratio:3/4;max-height:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center;overflow:hidden;position:relative;}
+.jr-cov.zn{background:#efe6cf;color:#2a2218;font-family:var(--display);border:6px double #6b5638;}
+.jr-cov.zn small{font-size:clamp(10px,2.6vw,13px);letter-spacing:.2em;}
+.jr-cov.zn b{font-size:clamp(22px,6vw,34px);margin:8px 0;}
+.jr-cov.zn i{font-style:normal;font-size:11px;letter-spacing:.18em;}
+.jr-cov.zn .f{position:absolute;bottom:14px;font-size:9px;}
+.jr-cov.lef{background:#e9e2cf;color:#111;font-family:var(--ui);justify-content:flex-start;align-items:flex-start;padding:14px;}
+.jr-cov.lef b{font-size:clamp(46px,13vw,78px);line-height:.9;font-weight:900;color:#c62a1c;letter-spacing:-.03em;}
+.jr-cov.lef i{font-style:normal;font-weight:800;font-size:10px;letter-spacing:.08em;text-align:left;margin-top:8px;}
+.jr-cov.lef .bar{position:absolute;left:-10%;right:-10%;bottom:22%;height:22%;background:#111;transform:rotate(-14deg);}
+.jr-cov.nm{background:#dfe4e2;color:#1d2a2c;font-family:var(--display);}
+.jr-cov.nm b{font-size:clamp(28px,8vw,44px);line-height:1;font-weight:700;letter-spacing:.04em;}
+.jr-cov.nm i{font-style:normal;font-family:var(--ui);font-size:8px;letter-spacing:.1em;margin-top:10px;}
+.jr-task{display:flex;flex-direction:column;gap:10px;}
+.jr-task h3{display:flex;align-items:baseline;gap:10px;margin:0;font-family:var(--display);font-weight:700;font-size:clamp(22px,5.4vw,28px);line-height:1.1;color:var(--ink);}
+.jr-task h3 span{font-family:var(--ui);font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--body);}
+.jr-hint{margin:-4px 0 0;font-family:var(--text);font-weight:500;font-size:14px;color:var(--body);}
+.jr-grid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));}
+.jr-grid.eight{grid-template-columns:repeat(4,minmax(0,1fr));}
+@media (min-width:760px){.jr-grid.six{grid-template-columns:repeat(6,minmax(0,1fr));}.jr-grid.eight{grid-template-columns:repeat(8,minmax(0,1fr));}}
+.jr-p{position:relative;display:flex;flex-direction:column;gap:5px;padding:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;}
+.jr-p img,.jr-p .mono{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.15);outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s,filter .2s,opacity .2s;}
+.jr-p .mono{display:flex;align-items:center;justify-content:center;background:rgba(var(--fg-rgb),.07);font-family:var(--display);font-weight:700;font-size:clamp(28px,7vw,40px);color:var(--body);}
+.jr-p .cap{font-family:var(--text);font-weight:600;font-size:12px;line-height:1.25;color:var(--ink-soft);}
+.jr-p:hover img{filter:none;}
+.jr-p.on img,.jr-p.on .mono{outline-color:var(--ink);filter:none;}
+.jr-p.on .cap{color:var(--ink);}
+.jr-p .mk,.jr-w .mk{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;display:none;align-items:center;justify-content:center;font-style:normal;font-family:var(--ui);font-weight:800;font-size:13px;color:#fff;}
+.jr-p.on .mk,.jr-w.on .mk{display:flex;background:var(--ink);color:var(--canvas);}
+.jr-p.on .mk::after,.jr-w.on .mk::after{content:"✓";}
+.jr-p.ok img,.jr-p.ok .mono{outline-color:#2f7d3a;filter:none;}
+.jr-p.ok .mk,.jr-w.ok .mk{display:flex;background:#2f7d3a;color:#fff;}
+.jr-p.ok .mk::after,.jr-w.ok .mk::after{content:"✓";}
+.jr-p.bad img,.jr-p.bad .mono{outline-color:var(--wax);}
+.jr-p.bad .mk,.jr-w.bad .mk{display:flex;background:var(--wax);color:#fff;}
+.jr-p.bad .mk::after,.jr-w.bad .mk::after{content:"×";}
+.jr-p.off img,.jr-p.off .mono{opacity:.4;}
+.jr-p:disabled,.jr-w:disabled,.jr-dot:disabled{cursor:default;}
+.jr-works{display:grid;gap:8px;grid-template-columns:1fr;}
+@media (min-width:640px){.jr-works{grid-template-columns:1fr 1fr;}}
+.jr-w{position:relative;display:flex;flex-direction:column;gap:3px;padding:12px 40px 12px 14px;border:1px solid var(--hairline);background:none;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,background .15s;}
+.jr-w b{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.2;}
+.jr-w small{font-family:var(--text);font-weight:500;font-size:13px;color:var(--body);}
+.jr-w .mk{top:50%;margin-top:-11px;right:12px;}
+.jr-w:hover{border-color:var(--ink);}
+.jr-w.on{border-color:var(--ink);background:rgba(var(--fg-rgb),.05);}
+.jr-w.ok{border-color:#2f7d3a;}
+.jr-w.bad{border-color:var(--wax);}
+.jr-w.off{opacity:.5;}
+.jr-line{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:center;height:44px;touch-action:none;user-select:none;-webkit-user-select:none;}
+.jr-line::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ink);}
+.jr-dot{position:relative;height:44px;padding:0;border:0;background:none;cursor:pointer;touch-action:none;}
+.jr-dot i{position:absolute;left:50%;top:50%;width:min(12px,80%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--canvas);border:1.5px solid var(--ink);transition:transform .12s,background .12s;}
+.jr-dot:hover i{transform:translate(-50%,-50%) scale(1.25);}
+.jr-dot.on i{background:var(--ink);}
+.jr-dot.ok i{background:#2f7d3a;border-color:#2f7d3a;}
+.jr-dot.on.ok i{box-shadow:0 0 0 3px rgba(47,125,58,.3);}
+.jr-dot.bad i{background:var(--wax);border-color:var(--wax);}
+.jr-dot.off i{opacity:.45;}
+.jr-scale{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));margin-top:-6px;}
+.jr-scale span{font-family:var(--ui);font-size:10px;font-weight:600;color:var(--body);white-space:nowrap;text-align:center;overflow:visible;}
+.jr-ysel{margin:0;font-family:var(--text);font-weight:600;font-size:14px;color:var(--ink-soft);}
+.jr-res{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:4px 0 0;padding-top:10px;border-top:1px solid var(--hairline);font-family:var(--text);font-weight:500;font-size:14px;line-height:1.45;color:var(--ink-soft);}
+.jr-res b{font-family:var(--display);font-weight:700;font-size:20px;white-space:nowrap;color:var(--ink);}
+.jr-res b small{font-family:var(--ui);font-size:11px;font-weight:600;color:var(--body);}
+.jr-res b.full{color:#2f7d3a;} .jr-res b.zero{color:var(--wax);}
+.jr-res span b{font-family:inherit;font-size:inherit;color:var(--ink);}
+.jr-act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center;}
+.jr-go:disabled{opacity:.45;cursor:default;}
+.jr-ref{display:flex;flex-direction:column;gap:8px;padding-top:var(--s-lg);border-top:2px solid var(--ink);}
+.jr-sum{margin:0 0 6px;font-family:var(--display);font-size:22px;color:var(--ink);}
+.jr-lead,.jr-pol{margin:0;max-width:66ch;font-family:var(--text);font-weight:500;font-size:16px;line-height:1.55;color:var(--ink-soft);}
+.jr-facts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-family:var(--text);font-weight:500;font-size:15px;line-height:1.5;color:var(--ink-soft);}
+.jr-tl{list-style:none;margin:0;padding:0;}
+.jr-tl li{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--hairline);font-family:var(--text);font-weight:500;font-size:15px;line-height:1.4;color:var(--ink-soft);}
+.jr-tl .y{font-family:var(--ui);font-weight:700;font-size:13px;color:var(--ink);}
+.jr-tl b{font-family:var(--display);font-weight:700;color:var(--ink);}
+.jr-sc{color:var(--hi);font-weight:600;text-decoration:underline;text-decoration-color:var(--wax);}
+.jr-faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+@media (min-width:760px){.jr-faces{grid-template-columns:repeat(8,minmax(0,1fr));}}
+.jr-faces figure{margin:0;}
+.jr-faces img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;}
+.jr-faces figcaption{margin-top:4px;font-family:var(--text);font-weight:600;font-size:12px;line-height:1.25;color:var(--ink-soft);}
+.jr-ref .crit-arts li{grid-template-columns:1fr;}
+.jr-ref .crit-arts a{color:var(--hi);font-family:var(--text);font-weight:600;text-decoration:underline;text-decoration-color:rgba(var(--fg-rgb),.35);}
+.jr-fin{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(44px,12vw,72px);line-height:1;color:var(--ink);}
+.jr-fin small{display:block;margin-top:6px;font-family:var(--ui);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--body);}
+.jr-finlist{list-style:none;margin:0;padding:0;}
+.jr-finlist li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hairline);}
+.jr-finlist img,.jr-mini{width:44px;height:58px;object-fit:cover;background:#efe6cf;}
+.jr-mini{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:22px;color:#2a2218;}
+.jr-mini.lef{background:#e9e2cf;color:#c62a1c;} .jr-mini.nm{background:#dfe4e2;color:#1d2a2c;}
+.jr-finlist b{display:block;font-family:var(--display);font-size:18px;color:var(--ink);}
+.jr-finlist small{font-family:var(--ui);font-size:12px;font-weight:600;color:var(--body);}
+.jr-finlist em{font-style:normal;font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);}
+@media (max-width:560px){.jr-head.open{grid-template-columns:1fr;}.jr-head.open .jr-covbox{width:62%;margin:0 auto;}}
+.cover .jr-p img,.cover .jr-faces img{width:100%;height:auto;aspect-ratio:3/4;filter:grayscale(.15);}
+.cover .jr-p.on img,.cover .jr-p.ok img,.cover .jr-p:hover img,.cover .jr-faces img{filter:none;}
+.cover .jr-cov{width:100%;height:auto;filter:none;}
+.cover .jr-finlist img{width:44px;height:58px;filter:none;}
+@media (min-width:900px){.mode-grid{grid-template-columns:repeat(6,1fr)!important;}.mode-grid>.mode-card{grid-column:span 2;}.mode-grid>.mode-card:nth-child(n+4){grid-column:span 3;}}
+.jr-head.open .jr-tc b{font-size:clamp(28px,4.4vw,40px);overflow-wrap:anywhere;}
+@media (min-width:760px) and (max-width:899px){.mode-grid>.mode-card:last-child:nth-child(odd){grid-column:1/-1;}}
 </style>
 
 <div id="app">
@@ -1219,6 +1336,7 @@ body.present .res-marks{display:none;}
         <button class="mode-card" data-mode="hero" type="button"><img src="img/s_h_chatsky.webp" alt=""><span class="tag new" id="mcHero">Новое · 5 героев</span><span class="num">II</span><span class="in"><span class="t">Угадай героя</span><span class="d">Узнайте героя по его вещам.</span></span></button>
         <button class="mode-card" data-mode="author" type="button"><img src="img/s_w_chekhov.webp" alt=""><span class="tag new" id="mcAuthor">Новое · 10 писателей</span><span class="num">III</span><span class="in"><span class="t">Угадай автора</span><span class="d">Узнайте писателя по вещам и фактам из жизни.</span></span></button>
         <button class="mode-card" data-mode="author" data-lvl="2" type="button"><img src="img/s_critic_cover.webp" alt=""><span class="tag new" id="mcCritic">Новое · 13 критиков</span><span class="num">IV</span><span class="in"><span class="t">Угадай критика</span><span class="d">Узнайте критика по вещам, статьям и фактам из жизни.</span></span></button>
+        <button class="mode-card" id="journalCard" type="button"><img src="img/s_journal_cover.webp" alt=""><span class="tag new" id="mcJournal">Новое · 13 журналов</span><span class="num">V</span><span class="in"><span class="t">Литературные журналы</span><span class="d">Редакторы, авторы и знаменитые публикации — от Карамзина до Твардовского.</span></span></button>
         </div>
         <section class="how" aria-labelledby="howH">
           <h3 class="how-h" id="howH">Как играть</h3>
@@ -1256,6 +1374,27 @@ body.present .res-marks{display:none;}
         <p class="count-lab">Код урока от учителя</p>
         <div class="code-row"><input id="codeLesson" maxlength="6" autocomplete="off" placeholder="K7QM" aria-label="Код урока"><button id="codeGo" type="button">Войти</button></div>
         <p class="msg" id="codeMsg"></p>
+      </section>
+
+      <section class="step" id="stepJournal" hidden>
+        <button class="back-link" id="backJournal" type="button">← Выбор игры</button>
+        <p class="kicker">Олимпиада · вне классов</p>
+        <h2 class="step-h step-title">Литературные журналы</h2>
+        <div id="jrSetup">
+          <p class="jr-intro">Пушкин и Некрасов, Карамзин и Брюсов были не только писателями, но и редакторами. В каждом раунде — один журнал: угадайте редактора, авторов, произведения, которые в нём печатались, и годы, когда он выходил. После ответа — обложка, справка и ссылки на сканы.</p>
+          <details class="rules"><summary>Как играть</summary>
+            <ol>
+              <li><span><b>Редактор.</b> Выберите портрет того, кто вёл журнал.</span></li>
+              <li><span><b>Авторы.</b> Отметьте тех, кто в нём печатался. Остальные жили раньше или позже.</span></li>
+              <li><span><b>Произведения.</b> Отметьте два, которые печатались в журнале.</span></li>
+              <li><span><b>Годы.</b> Отметьте точки на линии — годы, когда журнал выходил. Можно вести пальцем.</span></li>
+            </ol>
+          </details>
+          <p class="score-line">За журнал до 5 000 очков: редактор 1 250, авторы 1 250, произведения 1 250, годы 1 250.</p>
+          <p class="count-lab">Сколько журналов?</p>
+          <div class="count-row jr-count"><button type="button" data-n="3">3<small>коротко</small></button><button type="button" data-n="6">6<small>урок</small></button><button type="button" data-n="9">9<small>много</small></button><button type="button" data-n="0">13<small>все</small></button></div>
+        </div>
+        <div id="jrPlay" hidden></div>
       </section>
 
       <section class="step" id="stepPlay" hidden>
@@ -5538,6 +5677,281 @@ drawRuler();
     if($('lnWrSel')) $('lnWrSel').onchange=e=>{const s=lnGet(); s.wr=e.target.value; lnSet(s); buildLine(); tsUpdate();};
   };
   const _rs=$('tsReset').onclick; $('tsReset').onclick=function(){ if(TSMODE==='line'){lnSet({});buildLine();tsUpdate();return;} return _rs.apply(this,arguments); };
+})();
+</script>
+<script>
+/* ===== Режим V «Литературные журналы» (09.12.2026). Факты — ru.wikipedia (.work/journals/bio, w), Викитека. ===== */
+const JLIFE={kraevsky:[1810,1889],pogodin:[1800,1875],katkov:[1818,1887],makovsky:[1877,1962],derzhavin:[1743,1816],herzen:[1812,1870],andreev:[1871,1919],pushkin:[1799,1837],gogol:[1809,1852],lermontov:[1814,1841],turgenev:[1818,1883],tolstoy:[1828,1910],zhukovsky:[1783,1852],tyutchev:[1803,1873],griboedov:[1795,1829],krylov:[1769,1844],fonvizin:[1745,1792],solzhenitsyn:[1918,2008],tvardovsky:[1910,1971],sholokhov:[1905,1984],esenin:[1895,1925],tsvetaeva:[1892,1941],grin:[1880,1932]};
+const JNAME={kraevsky:'А. А. Краевский',pogodin:'М. П. Погодин',katkov:'М. Н. Катков',makovsky:'С. К. Маковский',derzhavin:'Г. Р. Державин',herzen:'А. И. Герцен',andreev:'Л. Н. Андреев'};
+const JOURNALS=[
+{id:'j_mosk',t:'Московский журнал',sub:'журнал сентименталистов',city:'Москва',yrs:[[1791,1792]],cover:'img/j_mosk.webp',
+ ed:['karamzin'],edT:'Н. М. Карамзин — издатель, редактор и переводчик',
+ au:['karamzin','derzhavin'],
+ w:[{t:'Бедная Лиза',a:'Н. М. Карамзин',y:'1792'},{t:'Письма русского путешественника',a:'Н. М. Карамзин',y:'1791–1792'}],
+ lead:'Ежемесячный журнал Николая Карамзина, главный журнал русского сентиментализма. Всего вышло 8 частей; переиздание 1801–1803 годов имело большой успех.',
+ facts:['Мысль о журнале возникла у Карамзина во время заграничного путешествия.','Карамзин был в нём издателем, редактором и переводчиком: печатал Стерна, Мармонтеля, Макферсона.','Здесь вышли «Письма русского путешественника», «Бедная Лиза», «Наталья, боярская дочь», «Фрол Силин».','Свои стихи давали Державин, И. И. Дмитриев, Херасков, Капнист, Нелединский-Мелецкий.'],
+ pol:'Журнал регулярно печатал рецензии и театральные разборы — один из первых опытов русской литературной критики.',
+ links:[{t:'Статья в Википедии',u:'https://ru.wikipedia.org/wiki/Московский_журнал'},{t:'Скан, часть I (1791), Викисклад',u:'https://commons.wikimedia.org/wiki/File:Московский_журнал_Часть_1_1791.pdf'}]},
+{id:'j_ve',t:'Вестник Европы',sub:'первый толстый журнал',city:'Москва',yrs:[[1802,1830]],cover:'img/j_ve.webp',
+ ed:['karamzin','zhukovsky'],edT:'Первый редактор — Н. М. Карамзин (идея журнала — книгопродавца И. В. Попова); в 1808–1810 годах журнал редактировал В. А. Жуковский; дольше всех — М. Т. Каченовский',
+ au:['karamzin','zhukovsky','pushkin'],
+ w:[{t:'Марфа-посадница, или Покорение Новагорода',a:'Н. М. Карамзин',y:'1803'},{t:'Светлана',a:'В. А. Жуковский',y:'1813'},{t:'К другу стихотворцу',a:'А. С. Пушкин',y:'1814'}],
+ lead:'Журнал, выходивший в Москве «по две книжки в месяц», — первый в России толстый журнал. Первый номер вышел 4 января 1802 года под редакцией Карамзина.',
+ facts:['Издавать журнал Карамзину предложил книгопродавец И. В. Попов — за 3000 рублей в год.','«Марфа-посадница» (1803) — последнее художественное произведение Карамзина.','В 1814 году здесь впервые напечатаны стихи Пушкина: лицеист обращался «К другу стихотворцу» — Кюхельбекеру.','Тираж в разные годы — от 580 до 1200 экземпляров.'],
+ pol:'С 1815 года, при Каченовском, журнал стал консервативным. С 1866 по 1918 год в Петербурге выходил другой «Вестник Европы» — М. М. Стасюлевича.',
+ links:[{t:'Статья в Википедии',u:'https://ru.wikipedia.org/wiki/Вестник_Европы_(1802—1830)'},{t:'Скан, 1802, № 1, Викисклад',u:'https://commons.wikimedia.org/wiki/File:Vestnik_evropy_1802_01.pdf'}]},
+{id:'j_sovp',t:'Современник',sub:'первые книжки',city:'Санкт-Петербург',yrs:[[1836,1837]],cover:'img/j_sovp.webp',
+ ed:['pushkin'],edT:'Журнал задуман и издавался А. С. Пушкиным; после его смерти в 1837 году — группой писателей во главе с П. А. Вяземским',
+ au:['gogol','tyutchev','zhukovsky'],
+ w:[{t:'Нос',a:'Н. В. Гоголь',y:'1836'},{t:'Капитанская дочка',a:'А. С. Пушкин',y:'1836'},{t:'Скупой рыцарь',a:'А. С. Пушкин',y:'1836'}],
+ lead:'Литературный журнал Пушкина, выходивший 4 раза в год. Первый выпуск появился 11 (23) апреля 1836 года.',
+ facts:['Печатались Гоголь («Коляска», «Нос»), Жуковский, Вяземский, Одоевский, Денис Давыдов, Языков, Баратынский, Тютчев, Кольцов.','У журнала было всего 600 подписчиков — издание разоряло Пушкина.','Последние тома Пушкин больше чем наполовину заполнил своими вещами: «Скупой рыцарь», «Путешествие в Арзрум», «Капитанская дочка».','«Капитанская дочка» вышла без имени автора в 4-й книжке, в конце 1836 года.'],
+ pol:'После Пушкина журнал вёл П. А. Плетнёв (1837–1846); в 1846 году он передал «Современник» Некрасову и Панаеву — с этого начнётся совсем другой журнал.',
+ links:[{t:'Статья в Википедии',u:'https://ru.wikipedia.org/wiki/Современник_(журнал)'},{t:'Скан, 1836, т. I, Викисклад',u:'https://commons.wikimedia.org/wiki/File:Sovremennik_1836_01.pdf'}]},
+{id:'j_ozk',t:'Отечественные записки',sub:'эпоха Лермонтова и Белинского',city:'Санкт-Петербург',yrs:[[1839,1867]],cover:'img/j_ozk.webp',
+ ed:['kraevsky'],edT:'Издатель-редактор — А. А. Краевский (с 1839 года); критический отдел вёл В. Г. Белинский',
+ au:['lermontov','dostoevsky','turgenev','goncharov','herzen','belinsky','saltykov','leskov','nekrasov'],
+ w:[{t:'Бэла',a:'М. Ю. Лермонтов',y:'1839',sc:'Герой нашего времени'},{t:'Фаталист',a:'М. Ю. Лермонтов',y:'1839',sc:'Герой нашего времени'},{t:'Двойник',a:'Ф. М. Достоевский',y:'1846'},{t:'Белые ночи',a:'Ф. М. Достоевский',y:'1848'},{t:'Обломов',a:'И. А. Гончаров',y:'1859'}],
+ lead:'В 1839 году журнал Павла Свиньина взял в аренду Андрей Краевский и превратил его в ежемесячный «учёно-литературный и политический» журнал объёмом до 40 печатных листов.',
+ facts:['Здесь напечатаны почти все произведения Лермонтова 1839–1841 годов: «Бэла», «Тамань», «Фаталист».','Критический отдел вёл Белинский — до апреля 1846 года.','Впервые вышли «Двойник», «Белые ночи» и «Неточка Незванова» Достоевского, ранние повести Салтыкова-Щедрина.','В 1847 году — более 4000 подписчиков, огромное для того времени число.','Позже печатались «Обломов» (1859) и «Тысяча душ» Писемского.'],
+ pol:'Журнал враждовал с «Северной пчелой» Булгарина, «Библиотекой для чтения» Сенковского, «Москвитянином» и славянофилами. В 1847 году Белинский и Герцен ушли в «Современник».',
+ links:[{t:'Статья в Википедии',u:'https://ru.wikipedia.org/wiki/Отечественные_записки'},{t:'Скан, 1860, т. CXXXII, Викисклад',u:'https://commons.wikimedia.org/wiki/File:Отечественные_записки,_1860_132,_№_9-10.pdf'}]},
+{id:'j_sovn',t:'Современник',sub:'новая редакция',city:'Санкт-Петербург',yrs:[[1847,1866]],cover:'img/j_sovn.webp',
+ ed:['nekrasov'],edX:['saltykov','chernyshevsky','dobrolyubov'],edT:'Издатели — Н. А. Некрасов и И. И. Панаев (с 1847 года); программу определял Белинский, позже — Чернышевский и Добролюбов',
+ au:['turgenev','goncharov','tolstoy','chernyshevsky','dobrolyubov','druzhinin','annenkov','herzen'],
+ w:[{t:'Хорь и Калиныч',a:'И. С. Тургенев',y:'1847'},{t:'Обыкновенная история',a:'И. А. Гончаров',y:'1847'},{t:'Детство',a:'Л. Н. Толстой',y:'1852'},{t:'Что делать?',a:'Н. Г. Чернышевский',y:'1863'}],
+ lead:'10 сентября 1846 года Плетнёв передал пушкинский журнал в аренду Панаеву и Некрасову. С 1 января 1847 года «Современник» стал главным журналом эпохи.',
+ facts:['Некрасов привлёк Тургенева, Гончарова, Герцена, Огарёва, Дружинина, Григоровича, Анненкова; печатался Толстой.','С 1853 года журналом вместе с Некрасовым руководил Чернышевский, с 1856-го — Добролюбов.','«Детство» Толстого вышло в № 9 за 1852 год, «Что делать?» Чернышевский пересылал из Петропавловской крепости.','В 1862 году журнал приостановили на 8 месяцев «за вредное направление».','28 мая 1866 года после покушения Каракозова журнал закрыт личным распоряжением Александра II.'],
+ pol:'С 1858 года «Современник» вёл резкую полемику с либеральными и консервативными изданиями. Из-за раскола редакцию покинули Толстой, Тургенев и Григорович.',
+ links:[{t:'Статья в Википедии',u:'https://ru.wikipedia.org/wiki/Современник_(журнал)'},{t:'Скан, 1858, т. LXXI, Викисклад',u:'https://commons.wikimedia.org/wiki/File:Современник_1858_71_№_9.pdf'}]},
+{id:'j_moskv',t:'Москвитянин',sub:'учёно-литературный журнал',city:'Москва',yrs:[[1841,1856]],cover:'img/j_moskv.webp',
+ ed:['pogodin'],edT:'Издатель — историк М. П. Погодин (вместе с С. П. Шевырёвым)',
+ au:['gogol','ostrovsky','agrigoriev','zhukovsky'],
+ w:[{t:'Свои люди — сочтёмся',a:'А. Н. Островский',y:'1850'},{t:'Рим',a:'Н. В. Гоголь',y:''}],
+ lead:'Журнал историка Михаила Погодина, близкий к славянофилам. В первой же книжке Шевырёв развивал формулу «Православие, Самодержавие, Народность».',
+ facts:['Печатались Гоголь (сцены из «Ревизора», «Рим»), Жуковский, Вяземский, Даль, Языков, Загоскин.','В 1846 году у журнала было не больше 300 подписчиков.','В 1850 году Погодин отдал журнал «молодой редакции»: Островский, Аполлон Григорьев, Писемский, Мельников-Печерский.','После публикации в 1850 году «Свои люди — сочтёмся» имела огромный успех.'],
+ pol:'«Москвитянин» стоял на позициях официальной народности и спорил с западниками — прежде всего с «Отечественными записками».',
+ links:[{t:'Статья в Википедии',u:'https://ru.wikipedia.org/wiki/Москвитянин'},{t:'Скан, 1841, № 2, Викисклад',u:'https://commons.wikimedia.org/wiki/File:Москвитянин_1841_ч_1_№_2.pdf'}]},
+{id:'j_rv',t:'Русский вестник',sub:'журнал великих романов',city:'Москва',yrs:[[1856,1906]],cover:'img/j_rv.webp',
+ ed:['katkov'],edT:'Редактор — М. Н. Катков (с 1856 года)',
+ au:['turgenev','tolstoy','dostoevsky','saltykov','leskov'],
+ w:[{t:'Губернские очерки',a:'М. Е. Салтыков-Щедрин',y:'1856'},{t:'Отцы и дети',a:'И. С. Тургенев',y:'1862'},{t:'1805 год',a:'Л. Н. Толстой',y:'1865–1866',sc:'Война и мир'},{t:'Преступление и наказание',a:'Ф. М. Достоевский',y:'1866'},{t:'Бесы',a:'Ф. М. Достоевский',y:'1871–1872'},{t:'Соборяне',a:'Н. С. Лесков',y:'1872'},{t:'Анна Каренина',a:'Л. Н. Толстой',y:'1875–1877'},{t:'Братья Карамазовы',a:'Ф. М. Достоевский',y:''}],
+ lead:'Журнал Михаила Каткова, один из ведущих литературных журналов эпохи. В нём впервые вышли самые знаменитые русские романы.',
+ facts:['«Губернские очерки» Щедрина печатались с августа 1856 года.','«Отцы и дети» (1862) стали сенсацией.','Под заглавием «1805 год» в 1865–1866 годах вышло начало «Войны и мира».','Здесь печатались «Преступление и наказание», «Бесы», «Братья Карамазовы», «Анна Каренина».','На обложке книжки за январь 1865 года — «Тысяча восемьсот пятый год» Л. Н. Толстого.'],
+ pol:'Сначала Катков занимался только редакторской работой и не собирался сам обсуждать политику; позже он стал влиятельным сторонником консервативных взглядов. Поэтому «Соборян» Лескова часть критиков встретила враждебно — из-за «одиозной репутации журнала».',
+ links:[{t:'Статья о М. Н. Каткове в Википедии',u:'https://ru.wikipedia.org/wiki/Катков,_Михаил_Никифорович'},{t:'Обложка, январь 1865, Викисклад',u:'https://commons.wikimedia.org/wiki/File:Russkij_vestnik_1865.jpg'}]},
+{id:'j_ozn',t:'Отечественные записки',sub:'второе рождение',city:'Санкт-Петербург',yrs:[[1868,1884]],cover:'img/j_ozn.webp',
+ ed:['nekrasov','saltykov'],edT:'Фактический руководитель с 1868 года — Н. А. Некрасов, после его смерти (1878) — М. Е. Салтыков-Щедрин',
+ au:['ostrovsky','dostoevsky','pisarev'],
+ w:[{t:'История одного города',a:'М. Е. Салтыков-Щедрин',y:'1869–1870'},{t:'Лес',a:'А. Н. Островский',y:'1871'},{t:'Подросток',a:'Ф. М. Достоевский',y:'1875'},{t:'Четыре дня',a:'В. М. Гаршин',y:'1877'},{t:'Бесприданница',a:'А. Н. Островский',y:'1879'}],
+ lead:'Когда в 1866 году закрыли «Современник», Некрасов остался без журнала. В 1868 году Краевский, его сосед по Литейному проспекту, передал ему руководство «Отечественными записками».',
+ facts:['Некрасов вёл поэзию, отдел беллетристики — Салтыков-Щедрин, публицистику — Елисеев.','За первый год тираж вырос в 4 раза — до 8000, к 1878 году — 20 000 подписчиков.','Впервые напечатаны «Лес», «Бесприданница», «Подросток», «Четыре дня» Гаршина, главы «Истории одного города».','В апреле 1884 года журнал закрыт по распоряжению главного цензора Е. Феоктистова.'],
+ pol:'Майский том 1874 года был уничтожен цензурой. После смерти Некрасова соредактором Щедрина был Н. К. Михайловский.',
+ links:[{t:'Статья в Википедии',u:'https://ru.wikipedia.org/wiki/Отечественные_записки'},{t:'Скан, 1876, Викисклад',u:'https://commons.wikimedia.org/wiki/File:Отечественные_записки._С._-_П.,_1876_г.pdf'}]},
+{id:'j_vesy',t:'Весы',sub:'журнал символистов',city:'Москва',yrs:[[1904,1909]],cover:'img/j_vesy.webp',
+ ed:['bryusov'],edT:'Редактор-издатель — меценат С. А. Поляков; фактический руководитель — В. Я. Брюсов',
+ au:['bely','balmont','blok','voloshin','merezhkovsky','gumilev','chukovsky'],
+ w:[{t:'Огненный ангел',a:'В. Я. Брюсов',y:'1907'},{t:'Серебряный голубь',a:'Андрей Белый',y:'1909'}],
+ lead:'Ежемесячник книгоиздательства «Скорпион», выходивший с января 1904 по декабрь 1909 года, — главный журнал русского символизма.',
+ facts:['Редакция помещалась на 6-м этаже только что построенной гостиницы «Метрополь».','Задумывался как чисто критический журнал по образцу «Mercure de France», но с конца 1905 года печатал и прозу.','Сотрудники — Андрей Белый, Вяч. Иванов, Бальмонт, Волошин, Мережковский, Сологуб, Блок, Гиппиус, Кузмин, Гумилёв.','Здесь вышли романы «Огненный ангел» Брюсова и «Серебряный голубь» Андрея Белого.'],
+ pol:'«Весы» были боевым органом символизма; редакция называла журнал «шлюзом» против «мертвящего влияния материализма в искусстве». Печатали и критику марксизма — статью Чуковского «Циферблат г. Бельтова».',
+ links:[{t:'Статья в Википедии',u:'https://ru.wikipedia.org/wiki/Весы_(журнал)'},{t:'Скан, 1907, № 7, Викисклад',u:'https://commons.wikimedia.org/wiki/File:Весы,_1907,_№_7.pdf'}]},
+{id:'j_apol',t:'Аполлон',sub:'журнал искусства и акмеистов',city:'Санкт-Петербург',yrs:[[1909,1917]],cover:'img/j_apol.webp',
+ ed:['makovsky'],edT:'Инициатор и редактор — С. К. Маковский (до 1912 года); литературно-критическим отделом заведовал Н. С. Гумилёв',
+ au:['gumilev','akhmatova','iannensky','blok','voloshin','bryusov'],
+ w:[{t:'О прекрасной ясности',a:'М. А. Кузмин',y:'№ 4'},{t:'Наследие символизма и акмеизм',a:'Н. С. Гумилёв',y:'1913'}],
+ lead:'Иллюстрированный журнал об изобразительном искусстве, музыке, театре и литературе. Первый номер вышел 25 октября 1909 года.',
+ facts:['Первые два номера вышли с обложкой Льва Бакста.','Гумилёв вёл рубрику «Письма о русской поэзии», Кузмин — «Заметки о русской беллетристике».','Здесь впервые появились стихи, подписанные: Анна Ахматова. Маковский потом говорил, что «выкрал» их из её альбома.','С 1913 года «Аполлон» — трибуна акмеистов: в № 1 вышла статья Гумилёва «Наследие символизма и акмеизм».'],
+ pol:'«Аполлон» враждебно относился и к передвижникам, и к официально-государственному искусству; из крайних левых в нём не печатался никто. Аверченко высмеял журнал в рассказе «Аполлон» (1910).',
+ links:[{t:'Статья в Википедии',u:'https://ru.wikipedia.org/wiki/Аполлон_(журнал)'},{t:'«Наследие символизма и акмеизм» на Викитеке',u:'https://ru.wikisource.org/wiki/Наследие_символизма_и_акмеизм_(Гумилёв)'},{t:'Скан, 1909, № 1, Викисклад',u:'https://commons.wikimedia.org/wiki/File:Аполлон.1909_-_01.pdf'}]},
+{id:'j_zn',t:'Знание',sub:'сборники товарищества',city:'Санкт-Петербург',yrs:[[1904,1913]],css:'zn',
+ ed:['gorky'],edT:'Издательство «Знание» возглавлял М. Горький (с 1900 года), вместе с К. П. Пятницким',
+ au:['chekhov','andreev','bunin','kuprin'],
+ w:[{t:'Жизнь Василия Фивейского',a:'Л. Н. Андреев',y:'1904'},{t:'Вишнёвый сад',a:'А. П. Чехов',y:'1904'},{t:'Красный смех',a:'Л. Н. Андреев',y:''},{t:'Иуда Искариот',a:'Л. Н. Андреев',y:''}],
+ lead:'Не журнал, а серия альманахов: 40 выпусков «Сборников товарищества „Знание“» вышли в 1904–1913 годах. Это главная трибуна писателей-реалистов начала века.',
+ facts:['Горький превратил научно-популярное издательство в издательство реалистической литературы.','Печатались Горький, Бунин, Серафимович, Телешов, Чириков, Андреев, Скиталец, Вересаев, Куприн, Шмелёв, Пришвин.','В мае 1904 года во 2-й книге сборника за 1903 год впервые вышел «Вишнёвый сад».','«Красный смех» Андреева напечатан в сборнике за 1904 год, посвящённом памяти Чехова.'],
+ pol:'«Знание» противопоставляло себя модернистам — символистам, футуристам, акмеистам — и продолжало традицию Некрасова и Добролюбова.',
+ links:[{t:'Статья в Википедии',u:'https://ru.wikipedia.org/wiki/Знание_(издательство,_Санкт-Петербург)'}]},
+{id:'j_lef',t:'ЛЕФ',sub:'Левый фронт искусств',city:'Москва',yrs:[[1923,1925],[1927,1928]],css:'lef',names:true,
+ ed:['mayakovsky'],edT:'Ответственный редактор — В. В. Маяковский (и «ЛЕФа», и «Нового ЛЕФа»)',
+ au:['pasternak',{n:'Н. Н. Асеев'},{n:'С. М. Третьяков'},{n:'В. Б. Шкловский'},{n:'В. В. Каменский'},{n:'А. Е. Кручёных'},{n:'И. Э. Бабель'}],
+ w:[{t:'«За что борется Леф?»',a:'декларация редакции',y:'1923'},{t:'Король',a:'И. Э. Бабель',y:''},{t:'Как это делалось в Одессе',a:'И. Э. Бабель',y:''}],
+ lead:'Журнал объединения ЛЕФ под редакцией Маяковского: семь номеров в 1923–1925 годах. В 1927–1928 годах его продолжил «Новый ЛЕФ» — 22 номера.',
+ facts:['Первый номер вышел в конце марта 1923 года с декларацией «За что борется Леф?».','В редколлегии — Асеев, Брик, Третьяков, Арватов, Кушнер, Чужак.','Каждый номер делился на разделы: Программа, Практика, Теория, Книга, Факты.','Здесь напечатаны рассказы Бабеля из «Конармии» и «Король», «Как это делалось в Одессе».','Журнал закрыли как убыточный: последний номер вышел тиражом 1500 экземпляров.'],
+ pol:'Лефовцы боролись за «производственное искусство» и «литературу факта» — против старых фраз об абсолютных ценностях и вечных красотах. В 1928 году Маяковский разочаровался в ЛЕФе и ушёл.',
+ links:[{t:'Статья в Википедии',u:'https://ru.wikipedia.org/wiki/ЛЕФ_(журнал)'},{t:'«Новый ЛЕФ» в Википедии',u:'https://ru.wikipedia.org/wiki/Новый_ЛЕФ'}]},
+{id:'j_nm',t:'Новый мир',sub:'журнал оттепели',city:'Москва',yrs:[[1950,1954],[1958,1970]],css:'nm',names:true,
+ ed:['tvardovsky'],edT:'Главный редактор — А. Т. Твардовский (1950–1954 и 1958–1970)',
+ au:['solzhenitsyn',{n:'И. Г. Эренбург'},{n:'Ч. Т. Айтматов'},{n:'Ю. В. Трифонов'}],
+ w:[{t:'Люди, годы, жизнь',a:'И. Г. Эренбург',y:'1960'},{t:'Один день Ивана Денисовича',a:'А. И. Солженицын',y:'1962'},{t:'Матрёнин двор',a:'А. И. Солженицын',y:'1963'},{t:'Прощай, Гульсары!',a:'Ч. Т. Айтматов',y:'1966'},{t:'Обмен',a:'Ю. В. Трифонов',y:'1969'}],
+ lead:'Журнал, основанный в 1925 году, при Александре Твардовском стал главным изданием оттепели. Здесь годы его редакторства — 1950–1954 и 1958–1970.',
+ facts:['Осенью 1954 года Твардовского сняли за попытку напечатать поэму «Тёркин на том свете» и за статьи Померанцева, Абрамова, Лифшица, Щеглова.','В ноябре 1962 года вышел «Один день Ивана Денисовича»: Твардовский добился одобрения Хрущёва.','С 1960 года печатались мемуары Эренбурга «Люди, годы, жизнь».','9 февраля 1970 года сменили семь из тринадцати членов редколлегии и самого Твардовского.'],
+ pol:'«Новый мир» Твардовского называли «главным идейным флагманом оттепели». В годы перестройки журнал печатал запрещённые прежде «Доктора Живаго», «Котлован», «Архипелаг ГУЛАГ».',
+ links:[{t:'Статья в Википедии',u:'https://ru.wikipedia.org/wiki/Новый_мир'},{t:'А. Т. Твардовский в Википедии',u:'https://ru.wikipedia.org/wiki/Твардовский,_Александр_Трифонович'}]}
+];
+/* ===== Режим V «Литературные журналы»: раунд = журнал; редактор, авторы, публикации, годы точками ===== */
+(()=>{
+const J$=id=>document.getElementById(id);
+const PTS={ed:1250,au:1250,w:1250,y:1250};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const range=J=>[Math.min(...J.yrs.map(p=>p[0])),Math.max(...J.yrs.map(p=>p[1]))];
+const inYrs=(J,y)=>J.yrs.some(p=>y>=p[0]&&y<=p[1]);
+const overlap=(A,B)=>{const a=range(A),b=range(B);return a[0]<=b[1]&&b[0]<=a[1];};
+// годы жизни: из натюрмортов «Угадай автора» + свой список
+const LIFE=Object.assign({},(()=>{const o={};(typeof WPOOL!=='undefined'?WPOOL:[]).forEach(R=>{const m=/^(\d{4})–(\d{4})$/.exec(R.year||'');if(R.who&&m&&R.author&&!o[R.author])o[R.author]=[+m[1],+m[2]];});return o;})(),JLIFE);
+const nameOf=id=>typeof id==='object'?id.n:((typeof AUTHORS!=='undefined'&&(AUTHORS.find(a=>a.id===id)||{}).name)||JNAME[id]||id);
+const keyOf=id=>typeof id==='object'?id.n:id;
+const hasPic=id=>typeof id==='string';
+const ini=n=>n.replace(/[«»"]/g,'').split(/\s+/).pop().slice(0,1);
+let JS=null; // состояние партии
+
+function personCard(p,names,i,kind){
+  const nm=nameOf(p), pic=(kind==='ed'||!names)&&hasPic(p);
+  return `<button class="jr-p${pic?'':' nm'}" type="button" data-k="${esc(keyOf(p))}" data-kind="${kind}">${pic?`<img src="img/p_${p}.webp" alt="" loading="lazy">`:`<span class="mono">${esc(ini(nm))}</span>`}<span class="cap">${esc(nm)}</span><i class="mk" aria-hidden="true"></i></button>`;
+}
+function build(J){
+  const [a,b]=range(J);
+  // редактор: 1 верный + 5 редакторов других журналов (не с тем же названием)
+  const same=JOURNALS.filter(x=>x.t===J.t).flatMap(x=>x.ed);
+  const edPool=[...new Set(JOURNALS.flatMap(x=>x.ed).concat(['turgenev','tolstoy','dostoevsky','chekhov','gogol','lermontov','griboedov','krylov']))].filter(id=>!J.ed.includes(id)&&!same.includes(id)&&!J.au.includes(id)&&!(J.edX||[]).includes(id)&&id!=='belinsky');
+  const ed=shuf([rnd(J.ed),...shuf(edPool).slice(0,5)]);
+  // авторы: до 3 верных + анахронизмы (умерли до начала или родились позже конца − 15 лет)
+  const nonEd=J.au.filter(p=>!J.ed.includes(p)), good=shuf(nonEd.length>=2?nonEd:J.au).slice(0,3);
+  const cand=Object.keys(LIFE).filter(id=>!J.au.includes(id)&&!J.ed.includes(id)&&id!=='folk'&&(LIFE[id][1]<a||LIFE[id][0]>b-15));
+  const au=shuf(good.concat(shuf(cand).slice(0,8-good.length)));
+  // произведения: 2 верных + 4 из журналов, не пересекающихся по годам
+  const wg=shuf(J.w).slice(0,2);
+  const wb=shuf(JOURNALS.filter(x=>x!==J&&x.t!==J.t&&!overlap(x,J)).flatMap(x=>x.w)).filter(w=>!J.w.some(v=>v.t===w.t)).slice(0,4);
+  const ws=shuf(wg.concat(wb));
+  // годы: окно вокруг журнала, шаг 1 или 2 года
+  const span=b-a+1, step=span+12>40?2:1, W=Math.max(span+10,22)*1, pad=3+Math.floor(Math.random()*Math.max(1,W-span-6));
+  let y0=a-pad; y0-=((y0%step)+step)%step; let y1=Math.min(y0+W*1+ (step-1), 2026);
+  const dots=[]; for(let y=y0;y<=y1;y+=step) dots.push(y);
+  return {J,ed,good,au,wg,ws,step,dots,sel:{ed:null,au:new Set(),w:new Set(),y:new Set()},done:false,pts:null};
+}
+function titleCard(J){
+  return `<div class="jr-tc"><span class="k">${esc(J.sub)}</span><b>«${esc(J.t)}»</b><span class="c">${esc(J.city)}</span></div>`;
+}
+function coverHTML(J){
+  if(J.cover) return `<img class="jr-cov" src="${J.cover}" alt="Обложка или титул журнала «${esc(J.t)}»">`;
+  if(J.css==='zn') return `<div class="jr-cov css zn"><small>СБОРНИКЪ</small><small>ТОВАРИЩЕСТВА</small><b>«ЗНАНІЕ»</b><i>КНИГА ВТОРАЯ</i><small class="f">С.-ПЕТЕРБУРГЪ</small></div>`;
+  if(J.css==='lef') return `<div class="jr-cov css lef"><b>ЛЕФ</b><i>ЖУРНАЛ<br>ЛЕВОГО ФРОНТА<br>ИСКУССТВ</i><span class="bar"></span></div>`;
+  if(J.css==='nm') return `<div class="jr-cov css nm"><b>НОВЫЙ<br>МИР</b><i>ЛИТЕРАТУРНО-ХУДОЖЕСТВЕННЫЙ<br>И ОБЩЕСТВЕННО-ПОЛИТИЧЕСКИЙ<br>ЖУРНАЛ</i></div>`;
+  return '';
+}
+function render(){
+  const R=JS.list[JS.i], J=R.J, n=JS.list.length;
+  const box=J$('jrPlay');
+  box.innerHTML=`<div class="jr-top"><span>Журнал <b>${JS.i+1}</b> из <b>${n}</b></span><span><b id="jrTot">${fmt(JS.total)}</b> очк.</span></div>
+  <div class="jr-head" id="jrHead">${titleCard(J)}<div class="jr-covbox" id="jrCovBox" hidden>${coverHTML(J)}</div></div>
+  <section class="jr-task" id="jrEd"><h3><span>1</span>Кто редактировал журнал?</h3><p class="jr-hint">Выберите один портрет.</p><div class="jr-grid six">${R.ed.map((p,i)=>personCard(p,J.names,i,'ed')).join('')}</div><p class="jr-res" hidden></p></section>
+  <section class="jr-task" id="jrAu"><h3><span>2</span>Кто печатался в журнале?</h3><p class="jr-hint">Отметьте ${['','одного','двоих','троих'][R.good.length]}.</p><div class="jr-grid eight">${R.au.map((p,i)=>personCard(p,J.names,i,'au')).join('')}</div><p class="jr-res" hidden></p></section>
+  <section class="jr-task" id="jrW"><h3><span>3</span>Что печаталось в журнале?</h3><p class="jr-hint">Отметьте два произведения.</p><div class="jr-works">${R.ws.map(w=>`<button class="jr-w" type="button" data-k="${esc(w.t)}"><b>«${esc(w.t.replace(/^«|»$/g,''))}»</b><small>${esc(w.a)}</small><i class="mk" aria-hidden="true"></i></button>`).join('')}</div><p class="jr-res" hidden></p></section>
+  <section class="jr-task" id="jrY"><h3><span>4</span>Когда выходил журнал?</h3><p class="jr-hint">Отметьте точки — годы, когда журнал выходил. Можно вести пальцем по линии.${R.step===2?' Одна точка — два года.':''}</p>
+   <div class="jr-line" id="jrLine" style="--n:${R.dots.length}">${R.dots.map(y=>`<button class="jr-dot" type="button" data-y="${y}" aria-label="${y}${R.step===2?'–'+(y+1):''}"><i></i></button>`).join('')}</div>
+   <div class="jr-scale" style="--n:${R.dots.length}">${R.dots.map(y=>`<span>${(y%10===0||(R.step===1&&y%5===0))?y:''}</span>`).join('')}</div>
+   <p class="jr-ysel" id="jrYsel">Ничего не отмечено</p><p class="jr-res" hidden></p></section>
+  <div class="jr-act"><button class="seal-btn jr-go" id="jrCheck" type="button" disabled>Проверить</button></div>
+  <section class="jr-ref" id="jrRef" hidden></section>`;
+  bind(R); J$('intro').scrollTop=0; upd(R);
+}
+function upd(R){
+  const s=R.sel;
+  J$('jrPlay').querySelectorAll('.jr-p').forEach(b=>b.classList.toggle('on',b.dataset.kind==='ed'?s.ed===b.dataset.k:s.au.has(b.dataset.k)));
+  J$('jrPlay').querySelectorAll('.jr-w').forEach(b=>b.classList.toggle('on',s.w.has(b.dataset.k)));
+  J$('jrPlay').querySelectorAll('.jr-dot').forEach(b=>b.classList.toggle('on',s.y.has(+b.dataset.y)));
+  const ys=[...s.y].sort((a,b)=>a-b), parts=[]; let st=null,pr=null;
+  ys.forEach(y=>{if(st===null){st=y;pr=y;}else if(y===pr+R.step)pr=y;else{parts.push([st,pr]);st=y;pr=y;}}); if(st!==null)parts.push([st,pr]);
+  J$('jrYsel').textContent=parts.length?'Отмечено: '+parts.map(p=>p[0]===p[1]&&R.step===1?String(p[0]):p[0]+'–'+(p[1]+R.step-1)).join(', '):'Ничего не отмечено';
+  const ok=s.ed&&s.au.size===R.good.length&&s.w.size===2&&s.y.size>0;
+  const c=J$('jrCheck'); if(c&&!R.done){c.disabled=!ok;c.textContent=ok?'Проверить':'Проверить · '+[!!s.ed,s.au.size===R.good.length,s.w.size===2,s.y.size>0].filter(Boolean).length+' из 4';}
+}
+function bind(R){
+  const box=J$('jrPlay'), s=R.sel;
+  box.querySelectorAll('.jr-p').forEach(b=>b.onclick=()=>{if(R.done)return;const k=b.dataset.k;
+    if(b.dataset.kind==='ed') s.ed=s.ed===k?null:k;
+    else if(s.au.has(k)) s.au.delete(k); else if(s.au.size<R.good.length) s.au.add(k); else {s.au.delete([...s.au][0]);s.au.add(k);}
+    upd(R);});
+  box.querySelectorAll('.jr-w').forEach(b=>b.onclick=()=>{if(R.done)return;const k=b.dataset.k;
+    if(s.w.has(k)) s.w.delete(k); else if(s.w.size<2) s.w.add(k); else {s.w.delete([...s.w][0]);s.w.add(k);} upd(R);});
+  // точки: нажатие переключает, протяжка красит
+  const line=J$('jrLine'); let paint=null;
+  const hit=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const d=el&&el.closest&&el.closest('.jr-dot');return d&&line.contains(d)?d:null;};
+  line.onpointerdown=e=>{if(R.done)return;const d=hit(e);if(!d)return;e.preventDefault();const y=+d.dataset.y;paint=!s.y.has(y);paint?s.y.add(y):s.y.delete(y);try{line.setPointerCapture(e.pointerId);}catch(_){}upd(R);};
+  line.onpointermove=e=>{if(paint===null||R.done)return;const d=hit(e);if(!d)return;const y=+d.dataset.y;paint?s.y.add(y):s.y.delete(y);upd(R);};
+  line.onpointerup=line.onpointercancel=()=>{paint=null;};
+  line.onclick=e=>e.preventDefault();
+  J$('jrCheck').onclick=()=>check(R);
+}
+function check(R){
+  const J=R.J, s=R.sel, box=J$('jrPlay'); R.done=true;
+  const edOk=J.ed.includes(s.ed);
+  const goodK=R.good.map(keyOf), auOk=[...s.au].filter(k=>goodK.includes(k)).length;
+  const wgK=R.wg.map(w=>w.t), wOk=[...s.w].filter(k=>wgK.includes(k)).length;
+  const truth=new Set(R.dots.filter(y=>[...Array(R.step).keys()].some(d=>inYrs(J,y+d))));
+  let tp=0; s.y.forEach(y=>{if(truth.has(y))tp++;}); const iou=tp/(s.y.size+truth.size-tp);
+  const p={ed:edOk?PTS.ed:0,au:PTS.au*auOk/R.good.length,w:PTS.w*wOk/2,y:PTS.y*iou};
+  R.pts=p; const sum=p.ed+p.au+p.w+p.y; JS.total+=sum; J$('jrTot').textContent=fmt(JS.total);
+  box.querySelectorAll('.jr-p').forEach(b=>{const k=b.dataset.k, right=b.dataset.kind==='ed'?J.ed.includes(k):goodK.includes(k), on=b.classList.contains('on');
+    b.classList.add(right?'ok':on?'bad':'off'); b.disabled=true;});
+  box.querySelectorAll('.jr-w').forEach(b=>{const right=wgK.includes(b.dataset.k), on=b.classList.contains('on'); b.classList.add(right?'ok':on?'bad':'off'); b.disabled=true;});
+  box.querySelectorAll('.jr-dot').forEach(b=>{const y=+b.dataset.y, t=truth.has(y); b.classList.add(t?'ok':s.y.has(y)?'bad':'off'); b.disabled=true;});
+  const yrsTxt=J.yrs.map(p=>p[0]+'–'+p[1]).join(' и ');
+  const res=(id,txt,pts,max)=>{const r=J$(id).querySelector('.jr-res');r.hidden=false;r.innerHTML=`<span>${txt}</span><b class="${pts>=max?'full':pts>0?'part':'zero'}">${fmt(pts)} <small>из ${fmt(max)}</small></b>`;};
+  res('jrEd',esc(J.edT)+'.',p.ed,PTS.ed);
+  res('jrAu',`Верно отмечено: ${auOk} из ${R.good.length}.`,p.au,PTS.au);
+  res('jrW',`Верно отмечено: ${wOk} из 2.`,p.w,PTS.w);
+  res('jrY',`Журнал выходил: <b>${yrsTxt}</b>. Совпадение — ${Math.round(iou*100)}%.`,p.y,PTS.y);
+  J$('jrCovBox').hidden=false; J$('jrHead').classList.add('open');
+  const c=J$('jrCheck'); c.disabled=false; const last=JS.i===JS.list.length-1;
+  c.textContent=last?'Итоги':'Следующий журнал →'; c.onclick=()=>{if(last)final();else{JS.i++;render();}};
+  refHTML(R); J$('jrRef').hidden=false;
+  J$('jrRef').insertAdjacentHTML('afterbegin',`<p class="jr-sum">За журнал: <b>${fmt(sum)}</b> из 5 000</p>`);
+  J$('jrHead').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function sceneFor(w){
+  const t=(w.sc||w.t).replace(/[«»]/g,'').toLowerCase().replace(/ё/g,'е');
+  const R=(typeof ROUNDS!=='undefined'?ROUNDS:[]).find(r=>!r.hero&&!r.who&&(r.title||'').toLowerCase().replace(/ё/g,'е')===t);
+  return R?R.id:null;
+}
+function refHTML(R){
+  const J=R.J, ws=J.w.slice().sort((a,b)=>(parseInt(a.y)||9999)-(parseInt(b.y)||9999));
+  const ppl=J.au.filter(p=>hasPic(p)).slice(0,8);
+  J$('jrRef').innerHTML=`<span class="sec-lab">Справка о журнале</span>
+  <p class="jr-lead">${esc(J.lead)}</p>
+  <h3 class="crit-h">Главное</h3><ul class="jr-facts">${J.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  <h3 class="crit-h">Что здесь напечатано</h3><ul class="jr-tl">${ws.map(w=>{const sc=sceneFor(w);return `<li><span class="y">${esc(w.y||'')}</span><span><b>«${esc(w.t.replace(/^«|»$/g,''))}»</b> — ${esc(w.a)}${sc?` · <a class="jr-sc" href="?s=${sc}">сцена в игре →</a>`:''}</span></li>`;}).join('')}</ul>
+  ${ppl.length?`<h3 class="crit-h">Авторы журнала</h3><div class="jr-faces">${ppl.map(p=>`<figure><img src="img/p_${p}.webp" alt="" loading="lazy"><figcaption>${esc(nameOf(p))}</figcaption></figure>`).join('')}</div>`:''}
+  <h3 class="crit-h">Споры и судьба</h3><p class="jr-pol">${esc(J.pol)}</p>
+  <h3 class="crit-h">Почитать и посмотреть</h3><ul class="crit-arts">${J.links.map(l=>`<li><a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}</a></li>`).join('')}</ul>`;
+}
+function final(){
+  JS.fin=true;
+  const n=JS.list.length, max=n*5000;
+  J$('jrPlay').innerHTML=`<div class="jr-top"><span>Итоги</span><span><b>${fmt(JS.total)}</b> из ${fmt(max)}</span></div>
+  <h2 class="jr-fin">${fmt(JS.total)} <small>очков из ${fmt(max)}</small></h2>
+  <ul class="jr-finlist">${JS.list.map(R=>{const s=R.pts?R.pts.ed+R.pts.au+R.pts.w+R.pts.y:0;return `<li>${R.J.cover?`<img src="${R.J.cover}" alt="">`:`<span class="jr-mini ${R.J.css}">${esc(R.J.t.slice(0,1))}</span>`}<span><b>«${esc(R.J.t)}»</b><small>${R.J.yrs.map(p=>p[0]+'–'+p[1]).join(', ')}</small></span><em>${fmt(s)}</em></li>`;}).join('')}</ul>
+  <div class="jr-act"><button class="seal-btn" id="jrAgain" type="button">Сыграть ещё</button><button class="how-link" id="jrHome" type="button">На главную</button></div>`;
+  J$('jrAgain').onclick=()=>start(JS.n); J$('jrHome').onclick=()=>showStep('stepMode'); J$('intro').scrollTop=0;
+}
+function start(n){
+  const pick=shuf(JOURNALS).slice(0,n);
+  JS={n,i:0,total:0,list:pick.map(build)};
+  J$('jrSetup').hidden=true; J$('jrPlay').hidden=false; render();
+}
+function open(){
+  J$('jrSetup').hidden=false; J$('jrPlay').hidden=true; J$('jrPlay').innerHTML='';
+  showStep('stepJournal');
+}
+// подключение к главной
+const _show=window.showStep;
+window.showStep=showStep=function(id){J$('stepJournal').hidden=id!=='stepJournal';if(id==='stepJournal'){['stepMode','stepWho','stepPlay'].forEach(x=>J$(x).hidden=true);J$('intro').scrollTop=0;return;}return _show.apply(this,arguments);};
+J$('mcJournal').textContent='Новое · '+JOURNALS.length+' журналов';
+J$('journalCard').onclick=open;
+J$('backJournal').onclick=()=>{if(JS&&!JS.fin&&!J$('jrPlay').hidden&&(JS.i>0||JS.list[0].done)&&!confirm('Выйти из партии? Очки не сохранятся.'))return;JS=null;showStep('stepMode');};
+J$('jrSetup').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>start(+b.dataset.n||JOURNALS.length));
 })();
 </script>
 </body>
