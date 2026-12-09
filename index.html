@@ -1145,6 +1145,41 @@ body.present .res-marks{display:none;}
 @media (min-width:900px){.mode-grid{grid-template-columns:repeat(6,1fr)!important;}.mode-grid>.mode-card{grid-column:span 2;}.mode-grid>.mode-card:nth-child(n+4){grid-column:span 3;}}
 .jr-head.open .jr-tc b{font-size:clamp(28px,4.4vw,40px);overflow-wrap:anywhere;}
 @media (min-width:760px) and (max-width:899px){.mode-grid>.mode-card:last-child:nth-child(odd){grid-column:1/-1;}}
+
+/* ---------- главная: редизайн 09.12.2026 ---------- */
+/* «Новое»: крупный тёмный текст вместо мелкого серого */
+.intro{--wn-dot:var(--sealwax);}
+html[data-theme="dark"] .intro{--wn-dot:#e0574d;}
+.intro .whatsnew{padding:16px 46px 16px 20px;border:1px solid var(--ink);border-left:4px solid var(--wn-dot);background:var(--canvas);font-family:var(--serif)!important;font-weight:400;font-size:17px;line-height:1.45;color:var(--ink);}
+.intro .whatsnew>b{margin-bottom:6px;font-family:var(--display);font-style:italic;font-weight:400;font-size:23px;letter-spacing:0;text-transform:none;color:var(--ink);}
+.intro .wn-list{padding-left:0;list-style:none;gap:8px;}
+.intro .wn-list li{position:relative;padding-left:20px;}
+.intro .wn-list li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--wn-dot);}
+.intro .wn-list strong{font-family:var(--display);font-weight:700;color:var(--ink);}
+.intro .whatsnew button{top:10px;right:10px;font-size:22px;}
+/* карточки режимов: ярлык и заголовок сверху, описание внизу */
+.intro .mode-card::after{background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.25) 38%,rgba(0,0,0,.08) 56%,rgba(0,0,0,.86) 100%);}
+.intro .mode-card .tag{top:16px;left:18px;padding:4px 10px 5px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:15px;line-height:1.25;letter-spacing:0;text-transform:none;}
+.intro .mode-card .num{top:10px;right:18px;font-size:40px;}
+.intro .mode-card .in{top:58px;bottom:16px;display:flex;flex-direction:column;}
+.intro .mode-card .t{font-size:clamp(28px,7.6vw,32px);line-height:1.02;}
+.intro .mode-card .d{margin-top:auto;font-size:15px;line-height:1.4;}
+@media (max-width:759px){.intro .mode-card{height:clamp(220px,58vw,260px);}}
+/* «Как играть» и ссылки внизу: двойная рамка */
+.intro .how-btns{display:grid;grid-template-columns:1fr;gap:10px;}
+@media (min-width:640px){.intro .how-btns{grid-template-columns:1fr 1fr;}}
+.intro .how-link,.intro .promo-links .ink-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 20px;border:1px solid var(--ink);background:var(--canvas);color:var(--ink);font-family:var(--display);font-weight:400;font-size:19px;line-height:1.2;letter-spacing:0;text-align:center;text-decoration:none;cursor:pointer;transition:background .2s;}
+.intro .promo-links .ink-btn{font-size:17px;padding:14px 16px;}
+.intro .how-link::before,.intro .promo-links .ink-btn::before{content:"";position:absolute;inset:4px;border:1px solid var(--ink);opacity:.35;pointer-events:none;transition:opacity .2s,inset .2s;}
+.intro .how-link:hover,.intro .promo-links .ink-btn:hover{background:var(--canvas);color:var(--ink);}
+.intro .how-link:hover::before,.intro .promo-links .ink-btn:hover::before{opacity:1;inset:6px;}
+.intro .how-link:focus-visible,.intro .promo-links .ink-btn:focus-visible{outline:2px solid var(--wn-dot);outline-offset:3px;}
+.intro .how-link svg{flex:none;}
+/* «Угадать сцену» и «Кабинет учителя»: сургуч */
+.intro :is(.day-card,.teach-card) .seal-btn{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;background:#b0261f;border-color:#b0261f;color:#fff;font-size:16px;box-shadow:0 8px 22px -8px rgba(176,38,31,.85);}
+.intro :is(.day-card,.teach-card) .seal-btn::after{content:"→";font-weight:400;transition:transform .2s;}
+.intro :is(.day-card,.teach-card) .seal-btn:hover{background:#c92c24;border-color:#c92c24;color:#fff;}
+.intro :is(.day-card,.teach-card) .seal-btn:hover::after{transform:translateX(3px);}
 </style>
 
 <div id="app">
@@ -1323,37 +1358,34 @@ body.present .res-marks{display:none;}
         <p class="sub">Игра по русской литературе для 5–11 классов</p>
         <a class="hero-day" id="heroDay" href="#" hidden></a>
         <div class="whatsnew" id="whatsNew" hidden><b>Новое</b><ul class="wn-list">
-          <li>Третья игра «Угадай автора»: писатель по его вещам и фактам из жизни. Пока 10 авторов 10–11 классов.</li>
-          <li>Ещё 20 героев, от Митрофанушки до Воланда. Всего их 39.</li>
-          <li>Меню ☰ теперь на каждом экране.</li>
-          <li>Игру можно поставить на телефон.</li>
-          <li>«Сцена дня» выходит в Telegram по средам в 17:00 и по субботам в 14:00.</li>
-          <li>Ошибку в сцене можно отправить автору кнопкой под ответом.</li>
+          <li><strong>Литературные журналы</strong> — 13 журналов от Карамзина до Твардовского.</li>
+          <li><strong>Угадай критика</strong> — 13 критиков, от Белинского до Тынянова.</li>
+          <li><strong>Олимпиадный уровень</strong> — поэты Серебряного века и А. К. Толстой в «Угадай автора».</li>
         </ul><button id="whatsNewClose" type="button" aria-label="Скрыть">×</button></div>
         <div class="free-bar" id="freeBar" hidden><span id="freeTxt"></span><button class="free-go" id="freeGo" type="button">Открыть все</button></div>
         <div class="mode-grid">
         <button class="mode-card" data-mode="scene" type="button"><img src="img/s_strannik.webp" alt=""><span class="tag" id="mcScene">42 сцены</span><span class="num">I</span><span class="in"><span class="t">Угадай сцену</span><span class="d">Узнайте произведение по месту действия.</span></span></button>
         <button class="mode-card" data-mode="hero" type="button"><img src="img/s_h_chatsky.webp" alt=""><span class="tag new" id="mcHero">Новое · 5 героев</span><span class="num">II</span><span class="in"><span class="t">Угадай героя</span><span class="d">Узнайте героя по его вещам.</span></span></button>
-        <button class="mode-card" data-mode="author" type="button"><img src="img/s_w_chekhov.webp" alt=""><span class="tag new" id="mcAuthor">Новое · 10 писателей</span><span class="num">III</span><span class="in"><span class="t">Угадай автора</span><span class="d">Узнайте писателя по вещам и фактам из жизни.</span></span></button>
-        <button class="mode-card" data-mode="author" data-lvl="2" type="button"><img src="img/s_critic_cover.webp" alt=""><span class="tag new" id="mcCritic">Новое · 13 критиков</span><span class="num">IV</span><span class="in"><span class="t">Угадай критика</span><span class="d">Узнайте критика по вещам, статьям и фактам из жизни.</span></span></button>
-        <button class="mode-card" id="journalCard" type="button"><img src="img/s_journal_cover.webp" alt=""><span class="tag new" id="mcJournal">Новое · 13 журналов</span><span class="num">V</span><span class="in"><span class="t">Литературные журналы</span><span class="d">Редакторы, авторы и знаменитые публикации — от Карамзина до Твардовского.</span></span></button>
+        <button class="mode-card" data-mode="author" type="button"><img src="img/s_w_chekhov.webp" alt=""><span class="tag new" id="mcAuthor">Новое · 10 писателей</span><span class="num">III</span><span class="in"><span class="t">Угадай автора</span><span class="d">Узнайте писателя по вещам и фактам биографии.</span></span></button>
+        <button class="mode-card" data-mode="author" data-lvl="2" type="button"><img src="img/s_critic_cover.webp" alt=""><span class="tag new" id="mcCritic">Новое · 13 критиков</span><span class="num">IV</span><span class="in"><span class="t">Угадай критика</span><span class="d">Узнайте критика по вещам и статьям.</span></span></button>
+        <button class="mode-card" id="journalCard" type="button"><img src="img/s_journal_cover.webp" alt=""><span class="tag new" id="mcJournal">Новое · 13 журналов</span><span class="num">V</span><span class="in"><span class="t">Литературные журналы</span><span class="d">Редакторы, авторы и публикации от Карамзина до Твардовского.</span></span></button>
         </div>
         <section class="how" aria-labelledby="howH">
           <h3 class="how-h" id="howH">Как играть</h3>
-          <p class="how-p">Сцену можно поворачивать пальцем или мышью. В ней спрятаны детали из текста, и подсказок, где они, нет. Когда разберётесь, отметьте направление, место на карте, выберите автора по портрету и впишите название. После ответа откроются цитата из произведения и разбор сцены.</p>
-          <div class="how-btns"><button class="how-link" type="button" data-video="how-play">▶ Видео: как играть</button><button class="how-link" type="button" data-video="how-install">Как поставить игру на телефон</button></div>
+          <p class="how-p">Поворачивайте сцену и ищите детали из текста — подсказок нет. Потом отметьте направление, место на карте, автора и название. После ответа — цитата и разбор.</p>
+          <div class="how-btns"><button class="how-link" type="button" data-video="how-play"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg>Видео: как играть</button><button class="how-link" type="button" data-video="how-install"><svg width="15" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/></svg>Как поставить игру на телефон</button></div>
         </section>
         <div class="home-pair">
           <section class="day-card" id="dayCard" hidden>
             <a class="day-img" id="dayImgLink" href="#"><img id="dayImg" alt="" loading="lazy"></a>
             <div class="day-tx"><p class="kicker" id="dayKick">Сцена дня</p><h3 id="dayH">Из какого произведения эта сцена?</h3>
               <p class="day-note" id="dayNote"></p>
-              <a class="seal-btn day-go" id="dayGo" href="#">Играть</a></div>
+              <a class="seal-btn day-go" id="dayGo" href="#">Угадать сцену</a></div>
           </section>
           <section class="teach-card">
             <span class="teach-img"><img src="img/s_urok.webp" alt="" loading="lazy"></span>
             <div class="teach-tx"><h3>Учителям</h3>
-            <p class="teach-p">Отметьте сцены или героев для своего класса и отправьте ученикам ссылку. По ней играют без подписки. На уроке можно играть командами на проекторе или раздать распечатанный лист.</p>
+            <p class="teach-p">Соберите сцены или героев для своего класса и отправьте ссылку — по ней ученики играют без подписки. На уроке — команды на проекторе или печатный лист.</p>
             <button class="seal-btn day-go" id="teachGo" type="button">Кабинет учителя</button></div>
           </section>
         </div>
@@ -5216,7 +5248,7 @@ $('mcScene').textContent=POOL.length+' '+sceneWord(POOL.length);
 $('mcHero').textContent=HPOOL.length+' '+heroWord(HPOOL.length);
 {const n=uniqWho(WPOOL.filter(R=>!R.critic)).length; $('mcAuthor').textContent='Новое · '+n+' '+writerWord(n);}
 {const n=WPOOL.filter(R=>R.critic).length; $('mcCritic').textContent='Новое · '+n+' '+criticWord(n);}
-(function(){const KN='knigoskop_news',V='2026-12-06';let seen=null;try{seen=localStorage.getItem(KN);}catch(e){}
+(function(){const KN='knigoskop_news',V='2026-12-09';let seen=null;try{seen=localStorage.getItem(KN);}catch(e){}
   if(seen!==V)$('whatsNew').hidden=false;
   $('whatsNewClose').onclick=()=>{$('whatsNew').hidden=true;try{localStorage.setItem(KN,V);}catch(e){}};})();
 applyModeTexts(); renderGrades(); renderCount();
