@@ -1218,7 +1218,7 @@ body.present .res-marks{display:none;}
         <button class="mode-card" data-mode="scene" type="button"><img src="img/s_strannik.webp" alt=""><span class="tag" id="mcScene">42 сцены</span><span class="num">I</span><span class="in"><span class="t">Угадай сцену</span><span class="d">Узнайте произведение по месту действия.</span></span></button>
         <button class="mode-card" data-mode="hero" type="button"><img src="img/s_h_chatsky.webp" alt=""><span class="tag new" id="mcHero">Новое · 5 героев</span><span class="num">II</span><span class="in"><span class="t">Угадай героя</span><span class="d">Узнайте героя по его вещам.</span></span></button>
         <button class="mode-card" data-mode="author" type="button"><img src="img/s_w_chekhov.webp" alt=""><span class="tag new" id="mcAuthor">Новое · 10 писателей</span><span class="num">III</span><span class="in"><span class="t">Угадай автора</span><span class="d">Узнайте писателя по вещам и фактам из жизни.</span></span></button>
-        <button class="mode-card" data-mode="author" data-lvl="2" type="button"><img src="img/s_w_belinsky.webp" alt=""><span class="tag new" id="mcCritic">Новое · 5 критиков</span><span class="num">IV</span><span class="in"><span class="t">Угадай критика</span><span class="d">Узнайте критика по вещам, статьям и фактам из жизни.</span></span></button>
+        <button class="mode-card" data-mode="author" data-lvl="2" type="button"><img src="img/s_critic_cover.webp" alt=""><span class="tag new" id="mcCritic">Новое · 5 критиков</span><span class="num">IV</span><span class="in"><span class="t">Угадай критика</span><span class="d">Узнайте критика по вещам, статьям и фактам из жизни.</span></span></button>
         </div>
         <section class="how" aria-labelledby="howH">
           <h3 class="how-h" id="howH">Как играть</h3>
@@ -3480,7 +3480,7 @@ const WRITERS = [
           {x:.6,y:.32,w:.2,h:.52,t:'Рожок',q:'В Крымскую войну он вступил добровольцем в стрелковый полк и едва не умер от тифа под Одессой.'},
           {x:.8,y:.52,w:.2,h:.48,t:'Маска',q:'Вместе с двоюродными братьями он выдумал важного чиновника-поэта, автора афоризмов, которого никогда не существовало.'}]},
   /* «Угадай критика» (09.12.2026): critic:true, справка CRINFO, статья — выбор из вариантов */
-  {id:'w_belinsky', hero:true, who:true, critic:true, grade:10, loop:1, img:'img/s_w_belinsky.webp', heroName:'Виссарион Григорьевич Белинский', heroAlt:['белинский','виссарион белинский','виссарион григорьевич белинский'],
+  {id:'w_belinsky', hero:true, who:true, critic:true, loop:1, img:'img/s_w_belinsky.webp', heroName:'Виссарион Григорьевич Белинский', heroAlt:['белинский','виссарион белинский','виссарион григорьевич белинский'],
    title:'Литературные мечтания', titleAlt:['взгляд на русскую литературу 1846 года','герой нашего времени сочинение м лермонтова','горе от ума комедия в 4 х действиях в стихах','литературные мечтания','письмо к гоголю','сочинения александра пушкина статья девятая'],
    author:'belinsky', dir:5, year:'1811–1848', works:'«Литературные мечтания», статьи о «Горе от ума», «Герое нашего времени», «Евгении Онегине», «Письмо к Гоголю»', place:'',
    details:['морская крепость за окном','рукопись пьесы и студенческая фуражка','бутылки целебной воды и вид Кавказа','ворох списков одного письма','стопа журналов'],
@@ -3491,7 +3491,7 @@ const WRITERS = [
           {x:.33,y:0,w:.4,h:.6,t:'Воды',q:'В 1837 году он лечился на кавказских водах и там познакомился с молодым Лермонтовым.'},
           {x:.53,y:.46,w:.34,h:.43,t:'Списки',q:'Его гневное письмо к знаменитому писателю было запрещено, но расходилось по всей России в рукописных копиях.'},
           {x:.8,y:.15,w:.2,h:.7,t:'Журналы',q:'Несколько лет он вёл критический отдел журнала, где вышли его главные статьи.'}]},
-  {id:'w_dobrolyubov', hero:true, who:true, critic:true, grade:10, loop:1, img:'img/s_w_dobrolyubov.webp', heroName:'Николай Александрович Добролюбов', heroAlt:['добролюбов','николай добролюбов','николай александрович добролюбов'],
+  {id:'w_dobrolyubov', hero:true, who:true, critic:true, loop:1, img:'img/s_w_dobrolyubov.webp', heroName:'Николай Александрович Добролюбов', heroAlt:['добролюбов','николай добролюбов','николай александрович добролюбов'],
    title:'Луч света в тёмном царстве', titleAlt:['забитые люди','когда же придет настоящий день','луч света в темном царстве','темное царство','что такое обломовщина'],
    author:'dobrolyubov', dir:5, year:'1836–1861', works:'«Что такое обломовщина?», «Тёмное царство», «Луч света в тёмном царстве», «Когда же придёт настоящий день?»', place:'',
    details:['латинский томик и словарь','рукописная газета','бумажная лента с конспектом','свисток на журналах','пустой футляр от медали'],
@@ -3502,7 +3502,7 @@ const WRITERS = [
           {x:.44,y:.36,w:.14,h:.64,t:'Лента',q:'Статьи он писал по плану, записанному на длинной бумажной ленте, которую наматывал на палец левой руки.'},
           {x:.6,y:.42,w:.28,h:.34,t:'Свисток',q:'В журнале «Современник» он вёл сатирический отдел с «громким» названием.'},
           {x:.78,y:.45,w:.22,h:.4,t:'Футляр',q:'Институт он окончил блестяще, но за вольнодумство его лишили золотой медали.'}]},
-  {id:'w_pisarev', hero:true, who:true, critic:true, grade:10, loop:1, img:'img/s_w_pisarev.webp', heroName:'Дмитрий Иванович Писарев', heroAlt:['писарев','дмитрий писарев','дмитрий иванович писарев'],
+  {id:'w_pisarev', hero:true, who:true, critic:true, loop:1, img:'img/s_w_pisarev.webp', heroName:'Дмитрий Иванович Писарев', heroAlt:['писарев','дмитрий писарев','дмитрий иванович писарев'],
    title:'Базаров', titleAlt:['базаров','борьба за жизнь','мотивы русской драмы','пушкин и белинский','реалисты','цветы невинного юмора'],
    author:'pisarev', dir:5, year:'1840–1868', works:'«Базаров», «Мотивы русской драмы», «Реалисты», «Пушкин и Белинский», «Борьба за жизнь»', place:'',
    details:['французская детская книжка','серебряная медаль и свиток','деревянный медведь','окно с решёткой и рукописи'],
@@ -3512,7 +3512,7 @@ const WRITERS = [
           {x:.25,y:.5,w:.27,h:.38,t:'Медаль',q:'Он окончил гимназию с серебряной медалью, а потом получил ещё одну — за университетское сочинение о древнем мистике.'},
           {x:.47,y:.15,w:.17,h:.66,t:'Медведь',q:'Он перевёл на русский поэму Гейне, главный герой которой — медведь.'},
           {x:.68,y:0,w:.32,h:.9,t:'Решётка',q:'За статью против самодержавия он провёл четыре года в одиночной камере крепости, но и там продолжал писать.'}]},
-  {id:'w_agrigoriev', hero:true, who:true, critic:true, olymp:true, grade:10, loop:1, img:'img/s_w_agrigoriev.webp', heroName:'Аполлон Александрович Григорьев', heroAlt:['григорьев','аполлон григорьев','аполлон александрович григорьев'],
+  {id:'w_agrigoriev', hero:true, who:true, critic:true, olymp:true, loop:1, img:'img/s_w_agrigoriev.webp', heroName:'Аполлон Александрович Григорьев', heroAlt:['григорьев','аполлон григорьев','аполлон александрович григорьев'],
    title:'После «Грозы» Островского', titleAlt:['взгляд на русскую литературу со смерти пушкина','и с тургенев и его деятельность','несколько слов о законах и терминах органической критики','парадоксы органической критики','после грозы островского'],
    author:'agrigoriev', dir:5, year:'1822–1864', works:'«Взгляд на русскую литературу со смерти Пушкина», «После „Грозы“ Островского», статьи об органической критике', place:'',
    details:['связка ключей библиотекаря','решётка и неоплаченные счета','степь с верблюдами','росток в горшке','театрик и том Шекспира'],
@@ -3523,7 +3523,7 @@ const WRITERS = [
           {x:.42,y:0,w:.25,h:.58,t:'Степь',q:'Год он прослужил учителем словесности в кадетском корпусе на краю степей.'},
           {x:.59,y:.37,w:.16,h:.45,t:'Росток',q:'Его теория утверждала, что настоящее искусство растёт из родной почвы, как живое растение.'},
           {x:.73,y:.12,w:.27,h:.78,t:'Театр',q:'Он был театральным критиком и переводил Шекспира — «Ромео и Джульетту», «Сон в летнюю ночь».'}]},
-  {id:'w_druzhinin', hero:true, who:true, critic:true, olymp:true, grade:10, loop:1, img:'img/s_w_druzhinin.webp', heroName:'Александр Васильевич Дружинин', heroAlt:['дружинин','александр дружинин','александр васильевич дружинин'],
+  {id:'w_druzhinin', hero:true, who:true, critic:true, olymp:true, loop:1, img:'img/s_w_druzhinin.webp', heroName:'Александр Васильевич Дружинин', heroAlt:['дружинин','александр дружинин','александр васильевич дружинин'],
    title:'«Обломов». Роман И. А. Гончарова', titleAlt:['критика гоголевского периода русской литературы и наши к ней отношения','обломов роман и а гончарова','стихотворения а а фета'],
    author:'druzhinin', dir:5, year:'1824–1864', works:'«Критика гоголевского периода…», «„Обломов“. Роман И. А. Гончарова», перевод «Короля Лира», «Полинька Сакс»', place:'',
    details:['гвардейский кивер и полковая библиотека','ящик для пожертвований','корона на томе пьес','стопа журналов'],
@@ -4612,11 +4612,11 @@ function roundMax(R){return 5000;}
 /* --- выбор классов: сцены распределены по федеральной рабочей программе --- */
 const GRADES={viy:[8],frog:[5],tsarevna:[5],krylov:[5],vasyutka:[5],spyash:[5],dubrov:[6],oleg:[6],urok:[6],smotr:[7],kalash:[7],hamel:[7],gener:[7],biryuk:[7],danko:[7],larra:[7],sudba:[8],terkin:[8],posle:[8],asya:[8],futlyar:[10],kryzh:[10],balnat:[10],dub:[10],ohota:[10],odin:[11],matera:[11],senokos:[11],svadba:[11],vozvrat:[11],slovo:[9],liza:[9],shinel:[8],vsadnik:[9],mtsyri:[8],pin:[10],capri:[11],chp:[11],grib:[11],kapdoch:[8],shen:[10],aust:[10],borodino:[10],fili:[10],groza:[10],blok:[11],taman:[9],meri:[9],oblomov:[10],revizor:[8],famusov:[9],sad:[10],nadne:[11],don:[11],onegin:[9],plyushkin:[9],otcy:[10],matryona:[8],rekviem:[11],glupov:[10],sobach:[8],nekrasov:[10],braslet:[11],levsha:[6],strannik:[10],ionych:[10],izergil:[7,11],olesya:[11],plennik:[5],mumu:[5],rozhdestvo:[5],bezhin:[6],bulba:[7]};
 const GRADE_LIST=[5,6,7,8,9,10,11];
-const inGrades=(R,set)=>(GRADES[R.id]||(R.who&&R.grade?[R.grade]:GRADE_LIST)).some(g=>set.has(g));
+const inGrades=(R,set)=>R.critic||(GRADES[R.id]||(R.who&&R.grade?[R.grade]:GRADE_LIST)).some(g=>set.has(g));
 let MODE='scene', COUNT=6;
 /* олимпиадный уровень в «Угадай автора»: отдельный набор писателей (olymp:true), сверх школьной программы */
 let LVL=0; try{const v=localStorage.getItem('knigoskop_olymp');LVL=v==='2'?2:v==='1'?1:0;}catch(e){} // 0 программа, 1 олимпиада, 2 критики
-const wPool=l=>WPOOL.filter(R=>l===2?!!R.critic:l===1?!!R.olymp:!R.olymp&&!R.critic);
+const wPool=l=>WPOOL.filter(R=>l===2?!!R.critic:l===1?!!R.olymp&&!R.critic:!R.olymp&&!R.critic); // критики — вне классов, только на уровне «Критики»
 const modePool=()=>MODE==='hero'?HPOOL:MODE==='author'?wPool(LVL):POOL;
 const gradeCount=g=>modePool().filter(R=>inGrades(R,new Set([g]))).length;
 const selGrades=new Set();
@@ -4644,7 +4644,7 @@ const taskWord=n=>{const d=n%10,h=n%100;return d===1&&h!==11?'задание':(d
 const criticWord=n=>{const d=n%10,h=n%100;return d===1&&h!==11?'критик':(d>=2&&d<=4&&(h<12||h>14)?'критика':'критиков');};
 const unitWord=n=>LINE&&LESSON?taskWord(n):MODE==='hero'?heroWord(n):MODE==='author'?(LVL===2&&!LESSON?criticWord(n):writerWord(n)):sceneWord(n);
 function renderGrades(){
-  ['gradeLab','gradeRow','gradeTools'].forEach(id=>$(id).hidden=!!LESSON); $('lessonBar').hidden=!LESSON;
+  ['gradeLab','gradeRow','gradeTools'].forEach(id=>$(id).hidden=!!LESSON||(MODE==='author'&&LVL===2)); $('lessonBar').hidden=!LESSON;
   ['lvlLab','lvlRow'].forEach(id=>$(id).hidden=!!LESSON||MODE!=='author');
   if(MODE==='author'){$('lvlRow').querySelectorAll('button').forEach(b=>{const o=+b.dataset.l===LVL;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);});[0,1,2].forEach(i=>{const n=uniqWho(wPool(i)).length;$('lvlN'+i).textContent=n+' '+(i===2?criticWord(n):writerWord(n));});}
   const GL=MODE==='author'&&LVL?GRADE_LIST.filter(g=>gradeCount(g)>0):GRADE_LIST; $('gradeRow').style.gridTemplateColumns=GL.length<GRADE_LIST.length?'repeat('+GL.length+',minmax(0,1fr))':'';
@@ -4681,9 +4681,9 @@ function buildTsList(){
   $('tsMcScene').textContent=POOL.length+' '+sceneWord(POOL.length); $('tsMcHero').textContent=HPOOL.length+' '+heroWord(HPOOL.length); $('tsMcAuthor').textContent=WPOOL.length+' '+writerWord(WPOOL.length);
   if(TSMODE==='line'){buildLine();tsUpdate();return;}
   const pool=tsPool();
-  $('tsList').innerHTML=GRADE_LIST.filter(g=>pool.some(R=>inGrades(R,new Set([g])))).map(g=>{
-    const sc=pool.filter(R=>inGrades(R,new Set([g])));
-    return `<section class="ts-grade"><div class="ts-head"><h3>${g} класс</h3><button type="button" class="grade-all" data-tg="${g}">Выбрать весь класс</button></div>`+
+  const crit=pool.filter(R=>R.critic), cls=pool.filter(R=>!R.critic);
+  $('tsList').innerHTML=GRADE_LIST.filter(g=>cls.some(R=>inGrades(R,new Set([g])))).map(g=>({g,sc:cls.filter(R=>inGrades(R,new Set([g])))})).concat(crit.length?[{g:0,sc:crit}]:[]).map(({g,sc})=>{
+    return `<section class="ts-grade"><div class="ts-head"><h3>${g?g+' класс':'Критики · вне классов'}</h3><button type="button" class="grade-all" data-tg="${g||'c'}">${g?'Выбрать весь класс':'Выбрать всех'}</button></div>`+
       sc.map(R=>{const au=AUTHORS.find(a=>a.id===R.author);return `<label><input type="checkbox" value="${R.id}"${saved.includes(R.id)?' checked':''}><img src="${thumb(R)}" alt="" loading="lazy"><span>${R.who?esc(R.heroName)+(R.critic?'<em class="ts-ol">критик</em>':'')+(R.olymp?'<em class="ts-ol">олимп.</em>':''):(R.hero?esc(R.heroName)+' · ':'')+'«'+esc(R.title)+'»'}<small>${esc(au.name)}${R.hero?'':' · '+esc(R.place)}</small></span></label>`;}).join('')+'</section>';}).join('');
   $('tsList').querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const bx=[...b.closest('section').querySelectorAll('input')],on=bx.some(i=>!i.checked);bx.forEach(i=>i.checked=on);tsUpdate();});
   $('tsList').querySelectorAll('input').forEach(i=>i.onchange=tsUpdate);
@@ -5374,7 +5374,7 @@ drawRuler();
   function lnWorks(aid){ const m=new Map();
     POOL.concat(HPOOL.filter(R=>!R.who)).filter(R=>R.author===aid).forEach(R=>{const k=norm(R.title); if(!m.has(k)) m.set(k,{key:k,title:R.title,sc:[],he:[]}); (R.hero?m.get(k).he:m.get(k).sc).push(R);});
     return [...m.values()].map(w=>Object.assign(w,{grade:Math.min(...w.sc.concat(w.he).map(gOf))})).sort((a,b)=>a.grade-b.grade);}
-  const lnWriters=aid=>WPOOL.filter(R=>R.author===aid).sort((a,b)=>a.grade-b.grade);
+  const lnWriters=aid=>WPOOL.filter(R=>R.author===aid&&!R.critic).sort((a,b)=>a.grade-b.grade);
   function lnChain(st){ if(!st.a) return []; const ws=lnWorks(st.a).filter(w=>(st.w||[]).includes(w.key)), wr=lnWriters(st.a), out=[];
     if(wr.length&&st.wr!=='none'){ const g=ws.length?Math.min(...ws.map(w=>w.grade)):wr[0].grade; const W=wr.find(R=>R.id===st.wr)||wr.filter(R=>R.grade<=g).pop()||wr[0]; out.push(W); }
     ws.forEach(w=>out.push(...w.sc,...w.he)); return out;}
