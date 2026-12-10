@@ -1230,6 +1230,59 @@ html[data-theme="dark"] .intro{--wn-dot:#e0574d;}
 .count-own[hidden]{display:none;}
 .count-own input{width:90px;padding:10px 12px;border:1.5px solid var(--ink);background:var(--canvas);color:var(--ink);font:600 18px var(--text);}
 .grade-row button small{white-space:nowrap;}
+
+/* Уведомление, подсказка и карточки главной */
+#stepMode .home-toast{position:fixed;z-index:18;top:8px;right:0;width:min(352px,100%);box-sizing:border-box;display:flex;align-items:flex-start;gap:12px;padding:15px 14px 15px 16px;border:1px solid var(--hairline);background:var(--canvas);color:var(--ink);box-shadow:0 12px 30px #0003;animation:home-toast-in .24s ease-out both}
+@keyframes home-toast-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.home-toast__text{flex:1}
+.home-toast h2{margin:0 0 5px;font:700 19px/1.2 var(--display)}
+.home-toast p{margin:0;font:400 15px/1.4 var(--text);color:var(--ink-soft)}
+.home-toast button{display:grid;place-items:center;min-width:36px;height:36px;margin:-5px -5px 0 0;color:var(--ink);background:none;border:0}
+.home-toast button:hover{background:var(--canvas-soft)}
+#freeGo svg{width:15px}
+.home-help-head,.home-help-wrap{display:flex;align-items:center;gap:10px}
+.intro .how:has(.home-help-btn[aria-expanded=true]){position:relative;z-index:3}
+.home-help-head{position:relative}
+.home-help-wrap{position:static}
+.home-help-btn{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink);font:600 16px/1 var(--text);position:relative;isolation:isolate}
+.home-help-btn::before{content:"";position:absolute;inset:8px;border:1px solid var(--hairline);border-radius:50%;z-index:-1;background:var(--canvas)}
+.home-help-btn:hover::before,.home-help-btn[aria-expanded=true]::before{border-color:var(--wax)}
+.intro .home-help-tip{position:absolute;z-index:5;top:calc(100% - 1px);left:0;max-width:min(420px,100%);box-sizing:border-box;padding:14px 16px;border:1px solid var(--hairline);background:var(--canvas);color:var(--ink);box-shadow:0 9px 24px #0002;font:400 15px/1.45 var(--text)}
+.intro .how-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-video{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:58px;padding:8px 13px 8px 9px;border:1px solid var(--hairline);background:var(--canvas);color:var(--ink);font:600 16px/1.18 var(--text);text-align:left;transition:background .16s,border-color .16s}
+.home-video:hover{border-color:var(--wn-dot);background:var(--canvas-soft)}
+.home-action-icon{display:grid;place-items:center;width:34px;height:34px;background:var(--canvas-soft);color:var(--ink)}
+.home-video--primary .home-action-icon{background:var(--wax);color:#fff}
+.home-video>svg:last-child{width:16px;transition:transform .16s}
+.home-video:hover>svg:last-child{transform:translateX(2px)}
+.home-teacher-intro{margin:0 0 13px}
+.home-video:focus-visible,#freeGo:focus-visible,.home-help-btn:focus-visible,#whatsNewClose:focus-visible{outline:2px solid var(--wn-dot);outline-offset:-2px}
+@media(max-width:620px){
+  .intro .how-btns{grid-template-columns:1fr}
+  .intro #freeGo svg{width:12px}
+}
+
+.intro #freeBar.home-quota{display:flex;flex-wrap:nowrap;align-items:center;padding:0;gap:clamp(8px,2vw,16px);min-height:44px;background:transparent;border:0;border-bottom:1px solid var(--hairline);overflow:visible}
+.quota-ribbon{width:9px;height:16px;flex:none;align-self:center;background:var(--wn-dot);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.quota-window{overflow:hidden;flex:1}
+#stepMode #freeTxt{display:block;color:var(--ink-soft);font:500 clamp(13px,1.8vw,15px)/1.4 var(--text);animation:quota-enter .85s cubic-bezier(.16,1,.3,1) both}
+@keyframes quota-enter{from{transform:translateX(-22px);opacity:0}to{transform:none;opacity:1}}
+.intro #freeGo{display:flex;align-items:center;justify-content:center;align-self:stretch;flex:none;text-decoration:none;border:0;background:transparent;font:600 clamp(13px,1.7vw,15px)/1.3 var(--text);padding:0 2px;color:var(--ink);gap:6px}
+.intro #freeGo:hover{background:transparent;text-decoration:underline;text-decoration-color:var(--wn-dot);text-underline-offset:3px}
+.intro .home-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,20px)}
+.intro .folio-card{min-width:0;aspect-ratio:1;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;padding:0;box-sizing:border-box;border:1px solid var(--hairline);border-radius:1px;background:var(--canvas-soft);text-align:left;text-decoration:none;color:var(--ink);cursor:pointer}
+.folio-picture{position:relative;display:block;min-height:0;overflow:hidden;background:#27221c}
+.intro .cover .folio-picture img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 54%;margin:0;filter:none}
+.intro .cover #teachGo .folio-picture img{object-position:83% center}
+.folio-number{position:absolute;top:8%;left:0;padding:4px 10px 4px 8px;background:#f4ead6;color:#35291d;font:italic 600 clamp(13px,2vw,18px)/1 var(--display)}
+.folio-caption{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:2.9em;padding:8px clamp(8px,2vw,19px);border-top:1px solid var(--hairline);font:700 clamp(17px,3vw,31px)/1.02 var(--display);letter-spacing:-.025em}
+.folio-caption i{font:400 .78em/1 var(--text);color:var(--ink-soft)}
+.folio-card:is(:hover,:focus-within) .folio-caption>span{text-decoration:underline;text-decoration-color:var(--wn-dot);text-underline-offset:.14em;text-decoration-thickness:1px}
+.intro .home-pair > .teach-card{display:contents}
+#dayGo{color:inherit;text-decoration:none}
+#dayGo::before{content:"";position:absolute;inset:0;z-index:1}
+.intro .folio-card:focus-visible,#dayCard:focus-within{outline:2px solid var(--wn-dot);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#stepMode #freeTxt,#stepMode .home-toast{animation:none}}
 </style>
 
 <div id="app">
@@ -1407,12 +1460,19 @@ html[data-theme="dark"] .intro{--wn-dot:#e0574d;}
         <div class="brand"><img src="img/emblem.png" alt=""><div><h1>Книгоскопъ</h1></div></div>
         <p class="sub">Игра по русской литературе для 5–11 классов</p>
         <a class="hero-day" id="heroDay" href="#" hidden></a>
-        <div class="whatsnew" id="whatsNew" hidden><b>Новое</b><ul class="wn-list">
-          <li><strong>Литературные журналы</strong> — 13 журналов от Карамзина до Твардовского.</li>
-          <li><strong>Угадай критика</strong> — 13 критиков, от Белинского до Тынянова.</li>
-          <li><strong>Олимпиадный уровень</strong> — поэты Серебряного века и А. К. Толстой в «Угадай автора».</li>
-        </ul><button id="whatsNewClose" type="button" aria-label="Скрыть">×</button></div>
-        <div class="free-bar" id="freeBar" hidden><span id="freeTxt"></span><button class="free-go" id="freeGo" type="button">Открыть все</button></div>
+        <aside class="home-toast" id="whatsNew" aria-labelledby="newsToastTitle" hidden>
+          <div class="home-toast__text">
+            <h2 id="newsToastTitle">Новое в Книгоскопе</h2>
+            <p>Литературные журналы, критики и олимпиадные задания.</p>
+          </div>
+          <button id="whatsNewClose" type="button" aria-label="Закрыть уведомление">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+          </button>
+        </aside>
+        <div class="free-bar home-quota" id="freeBar" hidden>
+          <i class="quota-ribbon" aria-hidden="true"></i><span class="quota-window"><span id="freeTxt"></span></span>
+          <button class="free-go" id="freeGo" type="button">Открыть все <svg aria-hidden="true" viewBox="0 0 20 14" width="19" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h17m-6-5 5 5-5 5"/></svg></button>
+        </div>
         <div class="mode-grid">
         <button class="mode-card" data-mode="scene" type="button"><img src="img/s_strannik.webp" alt=""><span class="tag" id="mcScene">42 сцены</span><span class="num">I</span><span class="in"><span class="t">Угадай сцену</span><span class="d">Узнайте произведение по месту действия.</span></span></button>
         <button class="mode-card" data-mode="hero" type="button"><img src="img/s_h_chatsky.webp" alt=""><span class="tag new" id="mcHero">Новое · 5 героев</span><span class="num">II</span><span class="in"><span class="t">Угадай героя</span><span class="d">Узнайте героя по его вещам.</span></span></button>
@@ -1421,23 +1481,37 @@ html[data-theme="dark"] .intro{--wn-dot:#e0574d;}
         <button class="mode-card" id="journalCard" type="button"><img src="img/s_journal_cover.webp" alt=""><span class="tag new" id="mcJournal">Новое · 13 журналов</span><span class="num">V</span><span class="in"><span class="t">Литературные журналы</span><span class="d">Редакторы, авторы и публикации от Карамзина до Твардовского.</span></span></button>
         </div>
         <section class="how" aria-labelledby="howH">
-          <h3 class="how-h" id="howH">Как играть</h3>
-          <p class="how-p">Поворачивайте сцену и ищите детали из текста — подсказок нет. Потом отметьте направление, место на карте, автора и название. После ответа — цитата и разбор.</p>
-          <div class="how-btns"><button class="how-link" type="button" data-video="how-play"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg>Видео: как играть</button><button class="how-link" type="button" data-video="how-install"><svg width="15" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/></svg>Как поставить игру на телефон</button></div>
+          <div class="home-help-head">
+            <h3 class="how-h" id="howH">Как играть</h3>
+            <div class="home-help-wrap" id="homeHelpWrap">
+              <button id="homeHelp" class="home-help-btn" type="button" aria-label="Как играть: краткая инструкция" aria-expanded="false" aria-controls="homeHelpText">?</button>
+              <p class="how-p home-help-tip" id="homeHelpText" hidden>Поворачивайте сцену и ищите детали из текста — подсказок нет. Потом отметьте направление, место на карте, автора и название. После ответа — цитата и разбор.</p>
+            </div>
+          </div>
+          <div class="how-btns">
+            <button class="home-video home-video--primary" type="button" data-video="how-play">
+              <span class="home-action-icon"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><path d="M6 3.75 16 10 6 16.25z"/></svg></span><span>Видео: как играть</span><svg aria-hidden="true" viewBox="0 0 20 14" width="19" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h17m-6-5 5 5-5 5"/></svg>
+            </button>
+            <button class="home-video" type="button" data-video="how-install">
+              <span class="home-action-icon"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.5" y="2" width="9" height="16" rx="1"/><path d="M9 15h2"/></svg></span><span>Как поставить игру на телефон</span><svg aria-hidden="true" viewBox="0 0 20 14" width="19" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h17m-6-5 5 5-5 5"/></svg>
+            </button>
+          </div>
         </section>
-        <div class="home-pair">
-          <section class="day-card" id="dayCard" hidden>
-            <a class="day-img" id="dayImgLink" href="#"><img id="dayImg" alt="" loading="lazy"></a>
-            <div class="day-tx"><p class="kicker" id="dayKick">Сцена дня</p><h3 id="dayH">Из какого произведения эта сцена?</h3>
-              <p class="day-note" id="dayNote"></p>
-              <a class="seal-btn day-go" id="dayGo" href="#">Угадать сцену</a></div>
+        <div class="home-pair" id="home-pair">
+          <section class="folio-card" id="dayCard" hidden>
+            <a class="folio-picture" id="dayImgLink" href="#" tabindex="-1" aria-hidden="true">
+              <img id="dayImg" alt="" loading="lazy"><span class="folio-number" id="dayKick"></span>
+            </a>
+            <h3 id="dayH" hidden>Из какого произведения эта сцена?</h3>
+            <p id="dayNote" hidden></p>
+            <a class="folio-caption" id="dayGo" href="#" aria-describedby="dayH dayNote"><span>Сцена дня</span><i aria-hidden="true">↗</i></a>
           </section>
-          <section class="teach-card">
-            <span class="teach-img"><img src="img/s_urok.webp" alt="" loading="lazy"></span>
-            <div class="teach-tx"><h3>Учителям</h3>
-            <p class="teach-p">Соберите сцены или героев для своего класса и отправьте ссылку — по ней ученики играют без подписки. На уроке — команды на проекторе или печатный лист.</p>
-            <button class="seal-btn day-go" id="teachGo" type="button">Кабинет учителя</button></div>
-          </section>
+          <div class="teach-card">
+            <button class="folio-card" id="teachGo" type="button">
+              <span class="folio-picture"><img src="img/s_urok.webp" alt="" loading="lazy"></span>
+              <span class="folio-caption"><span>Кабинет учителя</span><i aria-hidden="true">↗</i></span>
+            </button>
+          </div>
         </div>
         <aside class="byline">
           <img class="byline-ph" src="img/author.jpg" alt="Кирилл Минкин">
@@ -1540,6 +1614,7 @@ html[data-theme="dark"] .intro{--wn-dot:#e0574d;}
   <div class="screen panel" id="tsPanel" hidden><article class="page">
     <button class="back-link" data-closep type="button">← Назад</button>
     <h2>Кабинет учителя</h2>
+    <p class="note home-teacher-intro">Соберите набор сцен или героев и отправьте ссылку классу. Ученики сыграют без подписки. Для урока можно открыть командную игру на проекторе или распечатать лист.</p>
     <ol class="ts-steps"><li><b>Соберите набор.</b> Отметьте сцены или героев на вкладке «Набор».</li><li><b>Выберите, как провести урок:</b> ссылка классу, игра командами на слайде или печатный лист.</li></ol>
     <div class="hub-tabs" id="hubTabs"><button class="on" data-tab="set" type="button">Набор</button><button data-tab="class" type="button">Классу</button><button data-tab="slide" type="button">На слайде</button><button data-tab="print" type="button">Лист</button></div>
     <section class="hub-tab" data-tab="set">
@@ -5308,9 +5383,28 @@ $('mcScene').textContent=POOL.length+' '+sceneWord(POOL.length);
 $('mcHero').textContent=HPOOL.length+' '+heroWord(HPOOL.length);
 {const n=uniqWho(WPOOL.filter(R=>!R.critic)).length; $('mcAuthor').textContent='Новое · '+n+' '+writerWord(n);}
 {const n=WPOOL.filter(R=>R.critic).length; $('mcCritic').textContent='Новое · '+n+' '+criticWord(n);}
-(function(){const KN='knigoskop_news',V='2026-12-09';let seen=null;try{seen=localStorage.getItem(KN);}catch(e){}
-  if(seen!==V)$('whatsNew').hidden=false;
-  $('whatsNewClose').onclick=()=>{$('whatsNew').hidden=true;try{localStorage.setItem(KN,V);}catch(e){}};})();
+(function () {
+  const toast = $('whatsNew'), close = $('whatsNewClose');
+  const key = 'knigoskop-news-toast-2026-12-09';
+  if (LESSON) return;
+  try {
+    if (sessionStorage.getItem(key)) return;
+  } catch (error) {}
+  let timer;
+  const hide = () => { clearTimeout(timer); toast.hidden = true; };
+  const schedule = () => { clearTimeout(timer); timer = setTimeout(hide, 10500); };
+  close.onclick = hide;
+  toast.addEventListener('pointerenter', () => clearTimeout(timer));
+  toast.addEventListener('pointerleave', () => { if (!toast.contains(document.activeElement)) schedule(); });
+  toast.addEventListener('focusin', () => clearTimeout(timer));
+  toast.addEventListener('focusout', event => { if (!toast.contains(event.relatedTarget) && !toast.matches(':hover')) schedule(); });
+  setTimeout(() => {
+    if ($('intro').hidden || $('stepMode').hidden) return;
+    toast.hidden = false;
+    try { sessionStorage.setItem(key, '1'); } catch (error) {}
+    schedule();
+  }, 650);
+})();
 applyModeTexts(); renderGrades(); renderCount();
 showStep(LESSON?'stepPlay':'stepMode');
 
@@ -5434,9 +5528,32 @@ function homeRefresh(){
   const k=window.KG&&KG.info?KG.info():null, bar=$('freeBar');
   if(!k||k.ok){ bar.hidden=true; return; }
   const left=Math.max(0,k.free-k.used); bar.hidden=false;
-  $('freeTxt').innerHTML=left?'Без подписки сегодня '+(left===1?'ещё одна сцена.':'ещё '+left+' '+sceneWord(left)+'.'):'Бесплатные сцены на сегодня сыграны, завтра будут новые.';
+  const text = left ? 'Сегодня без подписки ' + (left === 1 ? 'ещё одна сцена.' : 'ещё ' + left + ' ' + sceneWord(left) + '.') : 'Бесплатные сцены на сегодня сыграны, завтра будут новые.';
+  $('freeTxt').textContent = text;
 }
 $('freeGo').onclick=()=>{ if(window.KG&&KG.gate) KG.gate(); };
+(function () {
+  const help = $('homeHelp'), tip = $('homeHelpText'), wrap = $('homeHelpWrap');
+  let pinned = false, hovered = false;
+  const render = () => {
+    const open = pinned || hovered;
+    tip.hidden = !open;
+    help.setAttribute('aria-expanded', String(open));
+  };
+  wrap.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; render(); } });
+  wrap.addEventListener('pointerleave', () => { hovered = false; render(); });
+  help.onclick = () => {
+    pinned = !pinned;
+    if (!pinned) hovered = false;
+    render();
+  };
+  document.addEventListener('pointerdown', event => {
+    if (!wrap.contains(event.target) && pinned) { pinned = false; render(); }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !tip.hidden) { pinned = false; hovered = false; render(); }
+  });
+})();
 $('finFreeGo').onclick=()=>{ if(window.KG&&KG.gate) KG.gate(); };
 addEventListener('kgchange',homeRefresh);
 $('teachGo').onclick=e=>{e.stopPropagation();openTeacherSet(MODE);};
@@ -5457,16 +5574,24 @@ $('videoPanel').querySelectorAll('[data-closep]').forEach(b=>b.addEventListener(
       if(T<=now) idx++; else { next={d,t}; break; } }
     const nextTxt=next?(WD[(next.d+4)%7]+' в '+next.t):'';
     $('dayCard').hidden=false;
-    if(idx<0){ const x=D.days[0];
-      $('dayCard').classList.add('soon');
-      $('dayKick').textContent='Сцена дня'; $('dayH').textContent='Скоро первая сцена дня';
-      $('dayNote').textContent='Сцены выходят в Telegram-канале @egeminkin.'+(nextTxt?' Первая выйдет '+nextTxt+'.':'')+' Угадываете произведение в викторине, а детали ищете здесь, в игре.';
-      $('dayGo').textContent='Канал @egeminkin'; $('dayGo').href='https://t.me/egeminkin'; $('dayGo').target='_blank'; return; }
+    if(idx<0){
+      const x=D.days[0], channel='https://t.me/egeminkin';
+      $('dayImg').src='img/s_'+x.id+'.webp';
+      $('dayImgLink').href=channel;
+      $('dayGo').href=channel;
+      $('dayGo').target='_blank';
+      $('dayGo').rel='noopener';
+      $('dayKick').textContent='Анонс';
+      $('dayH').textContent='Скоро первая сцена дня';
+      $('dayNote').textContent='Анонс в Telegram-канале @egeminkin.'+(nextTxt?' Первая сцена выйдет '+nextTxt+'.':'');
+      return;
+    }
     const x=D.days[idx%D.days.length], url='?s='+x.id+'&day='+(idx+1);
     $('dayImg').src='img/s_'+x.id+'.webp'; $('dayImgLink').href=url; $('dayGo').href=url;
     $('stepMode').style.setProperty('--hero-img','url(img/s_'+x.id+'.webp)'); $('heroDay').href=url; $('heroDay').textContent='На фоне сцена дня № '+(idx+1)+'. Узнаете, откуда она?'; $('heroDay').hidden=false; dispatchEvent(new Event('resize'));
-    $('dayKick').textContent='Сцена дня № '+(idx+1);
-    $('dayNote').textContent='Из канала @egeminkin.'+(nextTxt?' Следующая '+nextTxt+'.':'');
+    $('dayKick').textContent='№ '+(idx+1);
+    $('dayNote').textContent='Из канала @egeminkin.'+(nextTxt?' Следующая сцена '+nextTxt+'.':'');
+    if(nextTxt) $('dayGo').title='Следующая сцена — '+nextTxt;
   }).catch(()=>{});
 })();
 
