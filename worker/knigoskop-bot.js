@@ -195,7 +195,11 @@ const WD = ['в воскресенье', 'в понедельник', 'во вт
 const MSK = 3 * 3600e3;
 const dayMSK = t => Math.floor((t + MSK) / 864e5);
 const weekday = day => (day + 4) % 7; // 1 янв 1970 — четверг
-const postTime = (D, day) => (D.schedule || {})[weekday(day)];
+const postTime = (D, day) => {
+  const prev = D.previousSchedule;
+  const schedule = prev && day <= dayMSK(Date.parse(prev.through)) ? prev.schedule : D.schedule;
+  return (schedule || {})[weekday(day)];
+};
 // номер публикации (с нуля) для даты day; -1, если до старта
 function postIndex(D, day) {
   let n = -1;
@@ -227,7 +231,10 @@ async function postDay(env, chat, i, opts) {
   }
   const d = D.days[i % D.days.length];
   if (opts && opts.ig) return postInstagram(env, d, i, 5); // команда /ig: только Instagram
-  const caption =`🔎 <b>СЦЕНА ДНЯ · № ${i + 1}</b>\n` +
+  const quiz = d.tgQuiz;
+  const htmlText = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const newCaption = quiz ? `🔎 <b>СЦЕНА ДНЯ · № ${i + 1}</b>\n\n${htmlText(quiz.caption)}\n\nОтвет выбирайте в викторине ниже 👇\n\n<i>Из <a href="${env.GAME_URL}">«Книгоскопа»</a>, моей игры по русской литературе.</i>\n\n#сцена_дня #книгоскоп #${d.grade}класс` : '';
+  const caption = quiz ? newCaption : `🔎 <b>СЦЕНА ДНЯ · № ${i + 1}</b>\n` +
     `<i>из <a href="${env.GAME_URL}">«Книгоскопа»</a>, моей игры по русской литературе</i>\n\n` +
     `<b>${HOOKS[i % HOOKS.length]}</b>\n` +
     'Панорама поворачивается по кругу, присмотритесь к деталям. Ответ выбирайте в викторине ниже 👇\n\n' +
@@ -242,11 +249,11 @@ async function postDay(env, chat, i, opts) {
   const poll = await api(env, 'sendPoll', {
     chat_id: chat,
     // q: 'author': в этот день спрашиваем автора, варианты в options — авторы
-    question: d.q === 'author' ? 'Кто написал произведение, из которого эта сцена?' : 'Из какого произведения эта сцена?',
-    options: d.options.map(text => ({ text })),
+    question: quiz ? quiz.question : d.q === 'author' ? 'Кто написал произведение, из которого эта сцена?' : 'Из какого произведения эта сцена?',
+    options: (quiz ? quiz.options : d.options).map(text => ({ text })),
     type: 'quiz',
-    correct_option_id: d.correct,
-    explanation: `${d.explanation} Следующая сцена выйдет ${nextPost(D, today)}.`.slice(0, 200),
+    correct_option_id: quiz ? quiz.correct : d.correct,
+    explanation: quiz ? quiz.explanation : `${d.explanation} Следующая сцена выйдет ${nextPost(D, today)}.`.slice(0, 200),
     is_anonymous: true,
   });
   let res = poll.ok ? 'ok' : 'Опрос не отправлен: ' + poll.description;

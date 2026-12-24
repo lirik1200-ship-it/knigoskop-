@@ -6035,10 +6035,12 @@ $('videoPanel').querySelectorAll('[data-closep]').forEach(b=>b.addEventListener(
 // сцена дня: та, что последней вышла в канале по расписанию day.json (время московское)
 (function(){ const WD=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'];
   fetch('day.json').then(r=>r.json()).then(D=>{
-    const sch=D.schedule||{}, MSK=3*3600e3, now=Date.now(), day0=Math.floor((Date.parse(D.start)+0)/864e5);
+    const sch=D.schedule||{}, MSK=3*3600e3, now=Date.now(), day0=Math.floor(Date.parse(D.start)/864e5);
+    const prev=D.previousSchedule, through=prev?Math.floor(Date.parse(prev.through)/864e5):-Infinity;
+    const timeFor=d=>((d<=through?prev.schedule:sch)||{})[(d+4)%7];
     const at=(d,t)=>d*864e5+(parseInt(t)*60+(+t.split(':')[1]||0))*60e3-MSK;   // момент публикации в UTC
     let idx=-1, next=null;
-    for(let d=day0; d<=day0+400; d++){ const t=sch[(d+4)%7]; if(!t) continue; const T=at(d,t);
+    for(let d=day0; d<=Math.floor((now+MSK)/864e5)+7; d++){ const t=timeFor(d); if(!t) continue; const T=at(d,t);
       if(T<=now) idx++; else { next={d,t}; break; } }
     const nextTxt=next?(WD[(next.d+4)%7]+' в '+next.t):'';
     $('dayCard').hidden=false;
