@@ -233,7 +233,7 @@ async function postDay(env, chat, i, opts) {
   if (opts && opts.ig) return postInstagram(env, d, i, 5); // команда /ig: только Instagram
   const quiz = d.tgQuiz;
   const htmlText = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const newCaption = quiz ? `🔎 <b>СЦЕНА ДНЯ · № ${i + 1}</b>\n\n${htmlText(quiz.caption)}\n\nОтвет выбирайте в викторине ниже 👇\n\n<i>Из <a href="${env.GAME_URL}">«Книгоскопа»</a>, моей игры по русской литературе.</i>\n\n#сцена_дня #книгоскоп #${d.grade}класс` : '';
+  const newCaption = quiz ? `🔎 <b>СЦЕНА ДНЯ · № ${i + 1}</b>\n\n${htmlText(quiz.caption)}\n\nОтвет выбирайте в викторине ниже 👇 После ответа нажмите 💡, чтобы прочитать разгадку и интересный факт.\n\n<i>Из <a href="${env.GAME_URL}">«Книгоскопа»</a>, моей игры по русской литературе.</i>\n\n#сцена_дня #книгоскоп #${d.grade}класс` : '';
   const caption = quiz ? newCaption : `🔎 <b>СЦЕНА ДНЯ · № ${i + 1}</b>\n` +
     `<i>из <a href="${env.GAME_URL}">«Книгоскопа»</a>, моей игры по русской литературе</i>\n\n` +
     `<b>${HOOKS[i % HOOKS.length]}</b>\n` +
@@ -252,7 +252,7 @@ async function postDay(env, chat, i, opts) {
     question: quiz ? quiz.question : d.q === 'author' ? 'Кто написал произведение, из которого эта сцена?' : 'Из какого произведения эта сцена?',
     options: (quiz ? quiz.options : d.options).map(text => ({ text })),
     type: 'quiz',
-    correct_option_id: quiz ? quiz.correct : d.correct,
+    correct_option_ids: [quiz ? quiz.correct : d.correct],
     explanation: quiz ? quiz.explanation : `${d.explanation} Следующая сцена выйдет ${nextPost(D, today)}.`.slice(0, 200),
     is_anonymous: true,
   });
