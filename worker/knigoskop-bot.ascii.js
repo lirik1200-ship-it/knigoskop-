@@ -60,6 +60,14 @@ async function memberStatus(env, uid) {
 
 const channelLink = env => 'https://t.me/' + String(env.CHANNEL).replace(/^@/, '');
 
+const MEMOS = [
+  { re: /\u0442\u0435\u0440\u043c\u0438\u043d|terminy/i, src: 'terminy', file: 'terminy.pdf', caption: '\u041f\u0430\u043c\u044f\u0442\u043a\u0430 \u043a \u043a\u0440\u0438\u0442\u0435\u0440\u0438\u044e \u041a4: \u0434\u0435\u0441\u044f\u0442\u044c \u0442\u0435\u0440\u043c\u0438\u043d\u043e\u0432, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u043f\u0440\u043e\u0449\u0435 \u0432\u0441\u0435\u0433\u043e \u0432\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0432 \u0430\u043d\u0430\u043b\u0438\u0437.' },
+  { re: /\u043e\u0448\u0438\u0431\u043a|oshibki/i, src: 'oshibki', file: 'oshibki.pdf', caption: '\u041f\u0430\u043c\u044f\u0442\u043a\u0430 \u043a \u043a\u0440\u0438\u0442\u0435\u0440\u0438\u044e \u041a3: \u0447\u0430\u0441\u0442\u044b\u0435 \u0444\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043e\u0448\u0438\u0431\u043a\u0438 \u0438 \u043a\u0430\u043a \u0438\u0445 \u043d\u0430\u0439\u0442\u0438.' },
+  { re: /\u0440\u0430\u0437\u043c\u0435\u0440|razmer/i, src: 'razmer', file: 'razmery.pdf', caption: '\u041f\u0430\u043c\u044f\u0442\u043a\u0430: \u043a\u0430\u043a \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0438\u0442\u044c \u0440\u0430\u0437\u043c\u0435\u0440 \u0441\u0442\u0438\u0445\u0430 \u0437\u0430 \u043c\u0438\u043d\u0443\u0442\u0443.' },
+  { re: /\u0436\u0430\u043d\u0440|zhanr/i, src: 'zhanr', file: 'zhanry.pdf', caption: '\u041f\u0430\u043c\u044f\u0442\u043a\u0430: \u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0434\u0435\u043d\u0438\u044f, \u0432 \u0436\u0430\u043d\u0440\u0435 \u043a\u043e\u0442\u043e\u0440\u044b\u0445 \u043b\u0435\u0433\u043a\u043e \u043e\u0448\u0438\u0431\u0438\u0442\u044c\u0441\u044f.' },
+];
+const memoFor = text => MEMOS.find(m => m.re.test(text || '')) || null;
+
 async function onUpdate(req, env, ctx) {
   if (req.headers.get('x-telegram-bot-api-secret-token') !== (await hookSecret(env))) {
     return new Response('forbidden', { status: 403 });
@@ -100,6 +108,17 @@ async function onUpdate(req, env, ctx) {
     }
     const n = parseInt((msg.text.split(/\s+/)[1] || ''), 10);
     await api(env, 'sendMessage', { chat_id: chat, text: await statsText(env, n > 0 && n <= 365 ? n : 7), parse_mode: 'HTML' });
+    return new Response('ok');
+  }
+  // \u043f\u0430\u043c\u044f\u0442\u043a\u0438 \u0438\u0437 \u0440\u043e\u043b\u0438\u043a\u043e\u0432 \u043f\u0440\u043e \u0415\u0413\u042d: \u0441\u043b\u043e\u0432\u043e \u00ab\u0442\u0435\u0440\u043c\u0438\u043d\u00bb \u0438\u043b\u0438 \u00ab\u043e\u0448\u0438\u0431\u043a\u0438\u00bb, \u0430 \u0442\u0430\u043a\u0436\u0435 \u0441\u0441\u044b\u043b\u043a\u0438 /start terminy \u0438 /start oshibki
+  const memo = msg && memoFor(msg.text);
+  if (memo) {
+    const r = await api(env, 'sendDocument', {
+      chat_id: chat, document: env.GAME_URL.replace(/\/?$/, '/') + 'pamyatki/' + memo.file, caption: memo.caption,
+      reply_markup: { inline_keyboard: [[{ text: '\u041d\u0430\u0439\u0442\u0438 \u0434\u0435\u0442\u0430\u043b\u0438 \u0432 \u0438\u0433\u0440\u0435', url: env.GAME_URL }]] },
+    }).catch(() => null);
+    if (!r || r.ok === false) await api(env, 'sendMessage', { chat_id: chat, text: '\u041f\u0430\u043c\u044f\u0442\u043a\u0430 \u0437\u0434\u0435\u0441\u044c: ' + env.GAME_URL.replace(/\/?$/, '/') + 'pamyatki/' + memo.file });
+    await countEvent(env, 'bot', memo.src).catch(() => {});
     return new Response('ok');
   }
   if (msg &&!(msg.text || '').startsWith('/start') && !/\u0434\u043e\u0441\u0442\u0443\u043f|\u0438\u0433\u0440/i.test(msg.text || '')) {

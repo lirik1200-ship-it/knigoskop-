@@ -58,6 +58,14 @@ async function memberStatus(env, uid) {
 
 const channelLink = env => 'https://t.me/' + String(env.CHANNEL).replace(/^@/, '');
 
+const MEMOS = [
+  { re: /термин|terminy/i, src: 'terminy', file: 'terminy.pdf', caption: 'Памятка к критерию К4: десять терминов, которые проще всего включить в анализ.' },
+  { re: /ошибк|oshibki/i, src: 'oshibki', file: 'oshibki.pdf', caption: 'Памятка к критерию К3: частые фактические ошибки и как их найти.' },
+  { re: /размер|razmer/i, src: 'razmer', file: 'razmery.pdf', caption: 'Памятка: как определить размер стиха за минуту.' },
+  { re: /жанр|zhanr/i, src: 'zhanr', file: 'zhanry.pdf', caption: 'Памятка: произведения, в жанре которых легко ошибиться.' },
+];
+const memoFor = text => MEMOS.find(m => m.re.test(text || '')) || null;
+
 async function onUpdate(req, env, ctx) {
   if (req.headers.get('x-telegram-bot-api-secret-token') !== (await hookSecret(env))) {
     return new Response('forbidden', { status: 403 });
@@ -98,6 +106,17 @@ async function onUpdate(req, env, ctx) {
     }
     const n = parseInt((msg.text.split(/\s+/)[1] || ''), 10);
     await api(env, 'sendMessage', { chat_id: chat, text: await statsText(env, n > 0 && n <= 365 ? n : 7), parse_mode: 'HTML' });
+    return new Response('ok');
+  }
+  // памятки из роликов про ЕГЭ: слово «термин» или «ошибки», а также ссылки /start terminy и /start oshibki
+  const memo = msg && memoFor(msg.text);
+  if (memo) {
+    const r = await api(env, 'sendDocument', {
+      chat_id: chat, document: env.GAME_URL.replace(/\/?$/, '/') + 'pamyatki/' + memo.file, caption: memo.caption,
+      reply_markup: { inline_keyboard: [[{ text: 'Найти детали в игре', url: env.GAME_URL }]] },
+    }).catch(() => null);
+    if (!r || r.ok === false) await api(env, 'sendMessage', { chat_id: chat, text: 'Памятка здесь: ' + env.GAME_URL.replace(/\/?$/, '/') + 'pamyatki/' + memo.file });
+    await countEvent(env, 'bot', memo.src).catch(() => {});
     return new Response('ok');
   }
   if (msg &&!(msg.text || '').startsWith('/start') && !/доступ|игр/i.test(msg.text || '')) {
