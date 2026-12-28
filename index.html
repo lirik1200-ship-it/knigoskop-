@@ -764,6 +764,22 @@ body.present .report{display:none!important;}
 body.present .dock{display:none!important;}
 body.present .rail{bottom:96px;}
 body.present #resTiles,body.present .legend,body.present .rrow .p{display:none!important;}
+/* Закладки ведущего: только в рамках текущей партии, без оценивания ученика. */
+#slideRandom{margin-top:8px;width:100%;min-height:44px;}
+#slideGo:disabled{opacity:.55;cursor:not-allowed;background:var(--canvas-soft);color:var(--body);}
+.present-tools{border:1px solid var(--ink);padding:12px;margin:12px 0;}
+.present-tools button,.present-review button,#finList .pr-open{min-height:44px;}
+#presentMark[aria-pressed=true]{background:var(--ink);color:var(--canvas);}
+.present-score-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;}
+.present-score-row b{flex-basis:100%;overflow-wrap:anywhere;}
+#finList .pr-open{white-space:normal;max-width:100%;padding:8px;}
+.present-row-status{font:600 12px var(--ui);color:var(--body);}
+.present-review .review-image{width:100%;max-height:28vh;object-fit:contain;display:block;margin:12px 0;}
+#presentReview .next-row{flex-wrap:wrap;}
+#presentReview .res-desc::first-letter{float:none;font:inherit;margin:0;}
+#presentReviewTitle{font-size:clamp(28px,5vw,45px);}
+#presentReview .res-desc{margin:12px 0;}
+@media(max-width:480px){body.present .rrow{grid-template-columns:52px minmax(0,1fr);}.present-row-status,#finList .pr-open{grid-column:2;}.present-score-row button{flex:1;}.pteam{flex-wrap:wrap;gap:4px;}.pteam .bt{flex-basis:100%;}.pbar button{padding:9px;min-height:44px;}}
 .spot.shown{outline:2px dashed #fff;box-shadow:0 0 0 2px rgba(0,0,0,.45),inset 0 0 0 9999px rgba(255,255,255,.1);}
 @media (max-width:760px){.pbar{grid-template-columns:1fr 1fr;gap:10px;}.pmid{grid-column:1 / -1;order:3;justify-content:center;flex-wrap:wrap;}.pteam .pts{font-size:34px;min-width:40px;}.pteam .nm{max-width:90px;}}
 
@@ -1414,6 +1430,12 @@ html[data-theme="dark"] .intro{--wn-dot:#e0574d;}
       <div class="res-marks" id="resMarks" aria-label="Ваши ответы"></div>
       <div class="fleuron"><svg width="90" height="14" viewBox="0 0 90 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 7h28M60 7h28"/><path d="M45 2c-4 0-6 5-10 5 4 0 6 5 10 5 4 0 6-5 10-5-4 0-6-5-10-5z"/><circle cx="33" cy="7" r="1.3" fill="currentColor"/><circle cx="57" cy="7" r="1.3" fill="currentColor"/></svg></div>
       <div class="facts" id="resFacts"></div>
+      <section id="presentTools" class="present-tools" hidden aria-label="Решения ведущего">
+        <p class="note">Очки начисляет ведущий. Закладка не начисляет штраф.</p>
+        <div id="presentScores"></div>
+        <button id="presentMark" class="ink-btn" type="button" aria-pressed="false">К разбору</button>
+        <p id="presentMarkStatus" class="note" role="status"></p>
+      </section>
       <p class="res-desc" id="resDesc"></p>
       <blockquote class="quote" id="resQuote"></blockquote>
       <section class="why" id="resWhy" hidden></section>
@@ -1446,6 +1468,7 @@ html[data-theme="dark"] .intro{--wn-dot:#e0574d;}
       <p class="note" id="finSync" style="text-align:center" hidden></p>
       <div class="free-bar fin-free" id="finFree" hidden><span>Бесплатные сцены на сегодня сыграны, поэтому партия закончилась раньше. Завтра будут ещё шесть.</span><button class="free-go" id="finFreeGo" type="button">Открыть все сцены</button></div>
       <div class="fix-cta" id="fixCta" hidden></div>
+      <div id="presentCta" class="fix-cta" hidden></div>
       <div id="finList"></div>
       <aside class="byline byline-fin">
         <img class="byline-ph" src="img/author.jpg" alt="Кирилл Минкин">
@@ -1456,6 +1479,18 @@ html[data-theme="dark"] .intro{--wn-dot:#e0574d;}
     </article>
   </div>
 
+  <div class="screen present-review" id="presentReview" hidden>
+    <article class="page">
+      <button class="back-link" id="presentBack" type="button">К итогам партии</button>
+      <p class="rubric">Разбор · без очков</p>
+      <h1 id="presentReviewTitle" class="res-title" tabindex="-1"></h1>
+      <img class="review-image" id="presentReviewImg" alt="">
+      <p id="presentQuestion" class="res-desc"></p>
+      <button class="ink-btn" id="presentExplain" type="button" aria-expanded="false" aria-controls="presentExplanation">Показать комментарий</button>
+      <p id="presentExplanation" class="res-desc" hidden></p>
+      <div class="next-row"><button class="seal-btn" id="presentDone" type="button">Обсудили</button><button class="ink-btn" id="presentLater" type="button">Оставить на потом</button></div>
+    </article>
+  </div>
   <div class="screen" id="fixScr" hidden>
     <article class="page fx-page">
       <button class="back-link" id="fxBack" type="button">К итогам партии</button>
@@ -1648,10 +1683,11 @@ html[data-theme="dark"] .intro{--wn-dot:#e0574d;}
     </section>
     <section class="hub-tab" data-tab="slide" hidden>
       <div class="ts-chip"><span data-tschip></span><button type="button" data-goto="set">Изменить набор</button></div>
-      <p class="note">Игра для всего класса на проекторе: две команды отвечают по очереди вслух, очки начисляете вы. Если в наборе ничего не отмечено, выпадут шесть случайных вопросов выбранного режима.</p>
+      <p class="note">Игра для всего класса на проекторе: две команды отвечают по очереди вслух, очки начисляете вы. Начните игру по выбранному набору или отдельно выберите шесть случайных вопросов текущего режима.</p>
       <div class="team-names"><input id="slideA" value="Команда 1" maxlength="24" aria-label="Первая команда"><input id="slideB" value="Команда 2" maxlength="24" aria-label="Вторая команда"></div>
       <p class="note" id="slideSum"></p>
-      <button class="go-btn" id="slideGo" type="button"><span>▶ Начать на слайде</span><span class="arr">→</span></button>
+      <button class="go-btn" id="slideGo" type="button"><span>▶ Начать по набору</span><span class="arr">→</span></button>
+      <button class="ink-btn" id="slideRandom" type="button">Случайные 6 вопросов</button>
       <h3>Управление</h3>
       <ul class="kbd-list">
         <li><kbd>Пробел</kbd> или <kbd>→</kbd> — показать ответ, затем следующий вопрос</li>
@@ -5353,7 +5389,7 @@ function startRound(){
   S.found=new Set(); loadScene(R);
   const nx=S.list[S.r+1]; if(nx&&!BOOT){const p=new Image();p.src=nx.img.replace('/s_','/l_');}
   if(!BOOT&&!S.present) track('view',R.id);
-  $('result').hidden=true;$('final').hidden=true;
+  $('result').hidden=true;$('final').hidden=true; $('presentReview').hidden=true; $('presentTools').hidden=true;
   if(S.present) renderPbar();
 }
 function missing(){const a=S.a,m=[];if(S.list[S.r].hero){if(!a.hero.trim())m.push(S.list[S.r].who?whoLab(S.list[S.r]).toLowerCase():'герой');}else if(!a.place)m.push('место');if(a.dir==null)m.push(S.list[S.r].who?'год рождения':'направление');if(!a.author)m.push('автор');if(!a.title.trim())m.push('название');return m;}
@@ -5440,6 +5476,7 @@ function showResult(R,x){
     const row=(lab,r,max)=>`<div class="lrow ${r.pts>=max?'ok':(r.pts===0?'no':'')}"><span class="lab">${lab}</span><span class="pts">${fmt(r.pts)} <small>из ${fmt(max)}</small></span><span class="det">${r.det}</span></div>`;
   const mx=roundMax(R);
   $('resTiles').innerHTML=row(R.who?whoLab(R):R.hero?'Герой':'Место',x.pl,MAX.place)+row(R.who?'Год рождения':'Направление',x.dr,MAX.dir)+row(R.who?'Портрет':'Автор',x.ar,MAX.author)+row(R.who?(R.critic?'Статья':'Произведение'):'Название',x.tr,MAX.title)+(x.sp?row('Детали сцены',x.sp,x.sp.max):'')+`<div class="lrow sum"><span class="lab">${R.who?(R.critic?'Итого за критика':'Итого за писателя'):R.hero?'Итого за героя':'Итого за главу'}</span><span class="pts">${fmt(x.sum)} <small>из ${fmt(mx)}</small></span></div>`;
+  $('presentTools').hidden=!S.present;
   renderCrit(R);
   $('btnNext').textContent = S.r+1<S.list.length?(S.list[S.r+1].who?(S.list[S.r+1].critic?'Следующий критик':'Следующий писатель'):S.list[S.r+1].hero?'Следующий герой':'Следующая глава'):'Итоги';
   scoreLine(); renderEge(R);
@@ -5470,9 +5507,10 @@ function showFinal(){
   if(!S.present) track('finish',S.list[0]&&S.list[0].who?'author':S.list[0]&&S.list[0].hero?'hero':'scene');
   $('finTotal').textContent=fmt(S.total);
   const mx=S.list.reduce((a,R)=>a+roundMax(R),0), t=S.total/mx; $('finOf').textContent='из '+fmt(mx); $('finRank').textContent = t>=0.83?'Магистр словесности':t>=0.6?'Знаток русской литературы':t>=0.33?'Внимательный читатель':'Читатель-новичок';
-  $('finList').innerHTML=S.results.map((r,i)=>`<div class="rrow"><img src="${thumb(r.R)}" alt=""><span class="t">${r.R.who?esc(r.R.heroName):(r.R.hero?esc(r.R.heroName)+' · ':'')+'«'+r.R.title+'»'}<small>${AUTHORS.find(a=>a.id===r.R.author).name} · ${DIRS[r.R.dir]}</small></span><span class="p">${fmt(r.sum)}</span></div>`).join('');
+  $('finList').innerHTML=S.results.map((r,i)=>`<div class="rrow"><img src="${thumb(r.R)}" alt=""><span class="t">${r.R.who?esc(r.R.heroName):(r.R.hero?esc(r.R.heroName)+' · ':'')+'«'+r.R.title+'»'}<small>${AUTHORS.find(a=>a.id===r.R.author).name} · ${S.present&&!r.R.hero?esc(r.R.place):DIRS[r.R.dir]}</small></span>${S.present?(r.presentMark?`<button class="ink-btn pr-open" data-review="${i}" type="button">${r.discussed?'Обсудили · открыть':'К разбору →'}</button>`:'<span class="present-row-status">Не отмечали</span>'):`<span class="p">${fmt(r.sum)}</span>`}</div>`).join('');
   if(S.teams){const [a,b]=S.teams;$('finTeams').hidden=false;$('finTeams').innerHTML=`<span class="${a.score>b.score?'w':''}">${esc(a.n)}: ${fmt(a.score)}</span><span class="${b.score>a.score?'w':''}">${esc(b.n)}: ${fmt(b.score)}</span>`;$('finRank').textContent=a.score===b.score?'Ничья!':'Победа: '+(a.score>b.score?a.n:b.n);}else $('finTeams').hidden=true;
-  if(S.present){$('finTotal').textContent=fmt(S.teams[0].score)+' : '+fmt(S.teams[1].score);$('finOf').textContent='счёт команд';}
+  $('presentCta').hidden=!S.present;
+  if(S.present){$('finTotal').textContent=fmt(S.teams[0].score)+' : '+fmt(S.teams[1].score);$('finOf').textContent='счёт команд'; renderPresentFinal();}
   const fs=$('finSync'); fs.hidden=!S.lesson; if(S.lesson){fs.textContent='Отправляю результат учителю…'; saveLesson().then(()=>{fs.textContent=S.lesson.err?'Результат не удалось отправить — покажите этот экран учителю.':'Результат отправлен учителю (урок '+S.lesson.code+').';});}
   $('finFree').hidden=!S.cut;
   $('result').hidden=true; $('final').hidden=false; $('final').scrollTop=0;
@@ -5567,7 +5605,8 @@ const tsKey=()=>TSMODE==='line'?TKEY+'_line':TSMODE==='hero'?TKEY+'_hero':TSMODE
 function tsSel(){if(TSMODE==='line')return lineIds();return [...new Set([...document.querySelectorAll('#tsList input:checked')].map(i=>i.value))];}
 function tsWord(n){return TSMODE==='line'?taskWord(n):TSMODE==='hero'?heroWord(n):TSMODE==='author'?writerWord(n):sceneWord(n);}
 function tsUpdate(){const ids=tsSel(); $('tsCount').textContent='Выбрано: '+ids.length+' '+tsWord(ids.length); $('tsLink').value=ids.length?location.href.split(/[?#]/)[0]+'?s='+ids.join(',')+(TSMODE==='line'?'&o=1':''):''; $('tsMsg').textContent='';
-  $('slideSum').textContent=ids.length?'На слайде будет: '+ids.length+' '+tsWord(ids.length)+' из набора.':(TSMODE==='line'?'Линия пуста — выберите писателя и произведения.':'Набор пуст — выпадут шесть случайных вопросов режима «'+(TSMODE==='hero'?'Угадай героя':TSMODE==='author'?'Угадай автора':'Угадай сцену')+'».');
+  $('slideGo').disabled=!ids.length; $('slideRandom').hidden=TSMODE==='line';
+  $('slideSum').textContent=ids.length?'На слайде будет: '+ids.length+' '+tsWord(ids.length)+' из набора.':(TSMODE==='line'?'Линия пуста — выберите писателя и произведения.':'Набор пуст. При желании отдельно начните шесть случайных вопросов режима «'+(TSMODE==='hero'?'Угадай героя':TSMODE==='author'?'Угадай автора':'Угадай сцену')+'».');
   if(TSMODE!=='line')try{localStorage.setItem(tsKey(),JSON.stringify(ids));}catch(e){} tsNav(ids);}
 function buildTsList(){
   let saved=[]; try{saved=JSON.parse(localStorage.getItem(tsKey())||'[]');}catch(e){}
@@ -5605,7 +5644,7 @@ $('tsCopy').onclick=()=>{const m=$('tsMsg'),v=$('tsLink').value; if(!v){m.classN
   (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(v).then(ok,no):Promise.reject()).catch(no);};
 $('tsPlay').onclick=()=>{const ids=tsSel(); if(!ids.length){$('tsMsg').className='msg';$('tsMsg').textContent='Отметьте хотя бы одну позицию в наборе';return;}
   leaveSet(); LESSON=ids; LINE=TSMODE==='line'; MODE=LINE?'scene':TSMODE; resetGrades(); $('tsPanel').hidden=true; applyModeTexts(); renderGrades(); renderCount(); showStep('stepPlay');};
-$('slideGo').onclick=startPresent;
+$('slideGo').onclick=()=>startPresent(false); $('slideRandom').onclick=()=>startPresent(true);
 const EGE={
  slovo:{q:'Ярославна обращается к Ветру, Днепру и Солнцу. Как называется такой приём?',o:['Риторическое обращение','Гипербола','Литота','Градация'],a:0,e:'Обращение к неодушевлённому как к живому собеседнику: риторическое обращение (апострофа) в сочетании с олицетворением.'},
  liza:{q:'Какая фраза рассказчика стала крылатой?',o:['«И крестьянки любить умеют»','«Рукописи не горят»','«Счастливые часов не наблюдают»','«Человек — это звучит гордо»'],a:0,e:'«…ибо и крестьянки любить умеют» — формула сентиментализма: чувство не зависит от сословия.'},
@@ -5710,14 +5749,14 @@ function renderEge(R){
   const box=$('egeBox'), E=EGE[R.id]; if(!E){box.hidden=true;return;}
   box.hidden=false;
   const order=shuffle(E.o.map((t,i)=>i));
-  box.innerHTML=`<span class="sec-lab">Вопрос в духе ЕГЭ · +${BONUS} очков</span><p class="eq">${esc(E.q)}</p><div class="eo">${order.map(i=>`<button data-i="${i}">${esc(E.o[i])}</button>`).join('')}</div><p class="ee" hidden></p>`;
+  box.innerHTML=`<span class="sec-lab">Вопрос в духе ЕГЭ${S.present?' · без автоматических очков':' · +'+BONUS+' очков'}</span><p class="eq">${esc(E.q)}</p><div class="eo">${order.map(i=>`<button data-i="${i}">${esc(E.o[i])}</button>`).join('')}</div><p class="ee" hidden></p>`;
   box.querySelectorAll('.eo button').forEach(b=>b.onclick=()=>{
     if(box.dataset.done==='1')return; box.dataset.done='1';
     const i=+b.dataset.i, ok=i===E.a;
     box.querySelectorAll('.eo button').forEach(x=>{if(+x.dataset.i===E.a)x.classList.add('ok');});
     if(!ok)b.classList.add('no');
     if(ok&&!S.present){addPts(BONUS);const last=S.results[S.results.length-1];last.bonus=BONUS;last.sum+=BONUS;scoreLine();saveLesson();}
-    const ee=box.querySelector('.ee');ee.hidden=false;ee.innerHTML=(ok?'<b>Верно, +'+BONUS+'.</b> ':'<b>Не совсем.</b> ')+esc(E.e);
+    const ee=box.querySelector('.ee');ee.hidden=false;ee.innerHTML=(ok?(S.present?'<b>Верно.</b> ':'<b>Верно, +'+BONUS+'.</b> '):'<b>Не совсем.</b> ')+esc(E.e);
   });
   box.dataset.done='0';
 }
@@ -5877,25 +5916,54 @@ applyModeTexts(); renderGrades(); renderCount();
 showStep(LESSON?'stepPlay':'stepMode');
 
 /* --- командная игра на слайде: очки начисляет учитель --- */
-function startPresent(){
-  const ids=tsSel(), LN=TSMODE==='line', pool=LN?POOL:tsPool(), list=ids.length?(LN?ids.map(id=>ALLPOOL.find(R=>R.id===id)).filter(Boolean):pool.filter(R=>ids.includes(R.id))):shuffle(TSMODE==='hero'?primaryHeroes:pool).slice(0,6);
+function startPresent(random){
+  const ids=tsSel(), LN=TSMODE==='line', pool=LN?POOL:tsPool();
+  if(random&&LN)return;
+  const list=random?shuffle(TSMODE==='hero'?primaryHeroes:pool).slice(0,6):(LN?ids.map(id=>ALLPOOL.find(R=>R.id===id)).filter(Boolean):pool.filter(R=>ids.includes(R.id)));
+  if(!list.length)return;
   const tm=[$('slideA').value.trim()||'Команда 1',$('slideB').value.trim()||'Команда 2'];
-  $('tsPanel').hidden=true; newGame(0,{list:LN&&ids.length?list:shuffle(list),teams:tm,present:true}); drawRuler(); $('intro').hidden=true;
+  $('tsPanel').hidden=true; newGame(0,{list:LN?list:shuffle(list),teams:tm,present:true}); drawRuler(); $('intro').hidden=true;
   try{const d=document.documentElement; if(d.requestFullscreen) d.requestFullscreen().catch(()=>{});}catch(e){}
 }
 function renderPbar(){ if(!S||!S.present) return; [0,1].forEach(i=>{$('pn'+i).textContent=S.teams[i].n;$('pp'+i).textContent=fmt(S.teams[i].score);$('pt'+i).classList.toggle('turn',S.r%2===i);}); scoreLine(); }
-function pAdd(i,n){ if(!S||!S.present) return; S.teams[i].score=Math.max(0,S.teams[i].score+n); renderPbar(); }
+function pAdd(i,n){ if(!S||!S.present||!$('final').hidden||!$('presentReview').hidden) return; S.teams[i].score=Math.max(0,S.teams[i].score+n); renderPbar(); const score=$('presentScore'+i); if(score)score.textContent=fmt(S.teams[i].score); }
 function pDetail(){ const R=S.list[S.r]; if(!R.spots||!R.spots.length||!$('result').hidden) return;
   let k=R.spots.findIndex((s,i)=>!S.found.has(i)); if(k<0) k=0; const s=R.spots[k], LK=R.loop||LOOPK;
   P.idle=false; P.vx=0; P.x=pano.clientWidth/2-(s.x+s.w/2)*LK*P.w; applyPano(); findSpot(k);
   document.querySelectorAll(`.spot[data-k="${k}"]`).forEach(b=>b.classList.add('shown')); }
-function pReveal(){ if(!$('result').hidden) return; const R=S.list[S.r]; closeSheets(); S.results.push({R,sum:0,team:null});
-  const z={pts:0,det:''}; showResult(R,{pl:z,dr:z,ar:z,tr:z,sp:null,sum:0}); }
-function pNext(){ if(!$('final').hidden) return; if($('result').hidden){pReveal();return;} $('btnNext').click(); }
+function pReveal(){ if(!$('result').hidden) return; const R=S.list[S.r]; closeSheets(); S.results.push({R,presentMark:false,discussed:false});
+  const z={pts:0,det:''}; showResult(R,{pl:z,dr:z,ar:z,tr:z,sp:null,sum:0}); renderPresentTools(); }
+function renderPresentTools(){
+  const r=S.results[S.results.length-1], mark=$('presentMark');
+  if(!r)return;
+  mark.setAttribute('aria-pressed',String(r.presentMark)); mark.textContent=r.presentMark?'К разбору · отмечено':'К разбору'; $('presentMarkStatus').textContent='';
+  mark.onclick=()=>{r.presentMark=!r.presentMark; mark.setAttribute('aria-pressed',String(r.presentMark)); mark.textContent=r.presentMark?'К разбору · отмечено':'К разбору'; $('presentMarkStatus').textContent=r.presentMark?'Закладка добавлена.':'Закладка снята.';};
+  $('presentScores').innerHTML=S.teams.map((t,i)=>`<div class="present-score-row"><b>${esc(t.n)}: <span id="presentScore${i}" aria-live="polite">${fmt(t.score)}</span></b><button class="ink-btn" data-rpa="${i},-1" type="button" aria-label="Снять очко: ${esc(t.n)}">−1</button><button class="ink-btn" data-rpa="${i},1" type="button" aria-label="Добавить очко: ${esc(t.n)}">+1</button><button class="ink-btn" data-rpa="${i},3" type="button" aria-label="Добавить три очка: ${esc(t.n)}">+3</button></div>`).join('');
+  $('presentScores').querySelectorAll('[data-rpa]').forEach(b=>b.onclick=()=>{const [i,n]=b.dataset.rpa.split(',').map(Number);pAdd(i,n);});
+}
+function renderPresentFinal(){
+  const rows=S.results.filter(r=>r.presentMark), n=rows.length, done=rows.filter(r=>r.discussed).length;
+  $('presentCta').innerHTML=n?`<div><b>К разбору · ${n}</b><span>Обсудили ${done} из ${n}. Счёт команд не изменится.</span></div>${done<n?'<button class="seal-btn" id="presentFirst" type="button">Обсудить отмеченное</button>':''}`:'<div><b>Сцен для разбора не отмечали</b><span>Это не означает, что ошибок не было.</span></div>';
+  if($('presentFirst'))$('presentFirst').onclick=()=>openPresentReview(S.results.findIndex(r=>r.presentMark&&!r.discussed));
+  $('finList').querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>openPresentReview(+b.dataset.review));
+}
+function openPresentReview(i){
+  const r=S.results[i]; if(!S.present||!r||!r.presentMark)return;
+  const R=r.R,E=EGE[R.id], img=$('presentReviewImg'); img.src=R.img;
+  $('presentReviewTitle').textContent=R.hero?R.heroName:'«'+R.title+'» · '+R.place;
+  $('presentQuestion').textContent=E?E.q:'Какие детали этой сцены помогли вам узнать ответ? Объясните свой выбор.';
+  $('presentExplanation').textContent=E?E.e:[R.desc,...(R.details||[])].filter(Boolean).join(' ');
+  $('presentExplanation').hidden=true; $('presentExplain').setAttribute('aria-expanded','false');
+  $('presentExplain').onclick=()=>{const open=$('presentExplanation').hidden;$('presentExplanation').hidden=!open;$('presentExplain').setAttribute('aria-expanded',String(open));$('presentExplain').textContent=open?'Скрыть комментарий':'Показать комментарий';}; $('presentExplain').textContent='Показать комментарий';
+  const back=()=>{$('presentReview').hidden=true;showFinal();($('presentCta').querySelector('button')||$('finList').querySelector('[data-review]'))?.focus();};
+  $('presentBack').onclick=back; $('presentLater').onclick=back; $('presentDone').onclick=()=>{r.discussed=true;back();};
+  $('final').hidden=true; $('presentReview').hidden=false; $('presentReview').scrollTop=0; $('presentReviewTitle').focus();
+}
+function pNext(){ if(!$('final').hidden||!$('presentReview').hidden) return; if($('result').hidden){pReveal();return;} $('btnNext').click(); }
 document.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{const [i,n]=b.dataset.pa.split(',').map(Number);pAdd(i,n);});
 $('pDet').onclick=pDetail; $('pAns').onclick=pReveal; $('pNx').onclick=pNext;
 function exitPresent(){ try{if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});}catch(e){}
-  document.body.classList.remove('present'); $('pbar').hidden=true; $('pexit').hidden=true; if(S) S.present=false;
+  document.body.classList.remove('present'); $('pbar').hidden=true; $('pexit').hidden=true; if(S) S.present=false; $('presentReview').hidden=true; $('presentTools').hidden=true;
   $('result').hidden=true; $('final').hidden=true; $('intro').hidden=false; showStep('stepMode'); }
 $('pexit').onclick=exitPresent;
 // на главную; во время партии сначала спрашивает. Возвращает false, если игрок передумал
@@ -5918,7 +5986,8 @@ $('menu').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ const g=b.dat
   else if(g==='teacher') openTeacherSet(MODE); });
 $('menu').querySelectorAll('a').forEach(a=>a.onclick=()=>menuOpen(false));
 addEventListener('keydown',e=>{
-  if(!S||!S.present||!$('intro').hidden) return; const tg=document.activeElement&&document.activeElement.tagName; if(tg==='INPUT'||tg==='TEXTAREA') return;
+  if(!S||!S.present||!$('intro').hidden||!$('final').hidden||!$('presentReview').hidden) return;
+  if(e.target instanceof HTMLElement&&(e.target.closest('input,textarea,select,[contenteditable=true]')||(e.code==='Space'&&e.target.closest('button,a'))))return;
   if(e.code==='Space'||e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();pNext();}
   else if(e.code==='Digit1'){pAdd(0,e.shiftKey?3:1);} else if(e.code==='Digit2'){pAdd(1,e.shiftKey?3:1);}
   else if(e.code==='KeyD'){pDetail();}
@@ -5988,7 +6057,7 @@ if('serviceWorker' in navigator && /^https:$/.test(location.protocol)) addEventL
 function tsNav(ids){ const n=ids.length, w=n?n+' '+tsWord(n):'';
   $('tsNextTxt').textContent=n?'В наборе: '+w+'. Как провести урок?':'Отметьте хотя бы одну позицию, затем выберите, как провести урок';
   $('tsNext').classList.toggle('empty',!n);
-  document.querySelectorAll('[data-tschip]').forEach(e=>e.textContent=n?'В наборе: '+w:'Набор пуст: на слайде выпадут шесть случайных вопросов, ссылка и лист не соберутся'); }
+  document.querySelectorAll('[data-tschip]').forEach(e=>e.textContent=n?'В наборе: '+w:'Набор пуст: отметьте задания или отдельно выберите случайную игру на слайде'); }
 document.querySelectorAll('#tsPanel [data-goto]').forEach(b=>b.onclick=()=>{ hubTab(b.dataset.goto); $('tsPanel').scrollTop=0; if(b.dataset.goto==='print') prSum(); });
 
 /* --- главная: счётчик бесплатных сцен, сцена дня, видео, кабинет учителя --- */
@@ -6206,7 +6275,7 @@ drawRuler();
   const _sr=showResult; showResult=function(R,x){ _sr.apply(this,arguments);
     const kind=(r,max)=>r.pts>=max?'ok':r.pts>0?'part':'no';
     const m=[[R.who?whoLab(R):R.hero?'Герой':'Место',kind(x.pl,MAX.place)],[R.who?'Год рождения':'Направление',kind(x.dr,MAX.dir)],[R.who?'Портрет':'Автор',kind(x.ar,MAX.author)],[R.who?(R.critic?'Статья':'Произведение'):'Название',kind(x.tr,MAX.title)]];
-    const last=S.results[S.results.length-1]; if(last) last.marks=m.map(a=>a[1]);
+    const last=S.results[S.results.length-1]; if(last&&!S.present) last.marks=m.map(a=>a[1]);
     $('resMarks').innerHTML=m.map(([l,k])=>`<span class="${k}">${l}</span>`).join('');
     const pts=document.querySelector('#resTiles .lrow.sum .pts');
     if(pts&&pts.firstChild&&pts.firstChild.nodeType===3){const node=pts.firstChild; const sp=document.createElement('span'); node.replaceWith(sp); sp.after(' '); count(sp,x.sum,900,fmt);}
