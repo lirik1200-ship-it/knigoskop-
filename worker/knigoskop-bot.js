@@ -108,15 +108,34 @@ async function onUpdate(req, env, ctx) {
     await api(env, 'sendMessage', { chat_id: chat, text: await statsText(env, n > 0 && n <= 365 ? n : 7), parse_mode: 'HTML' });
     return new Response('ok');
   }
-  // памятки из роликов про ЕГЭ: слово «термин» или «ошибки», а также ссылки /start terminy и /start oshibki
-  const memo = msg && memoFor(msg.text);
+  // памятки из роликов про ЕГЭ: слова «термин», «ошибки», «размер», «жанр» или ссылка /start terminy.
+  // Сначала подписка на канал, потом файл; кнопка «Я подписался» помнит, какую памятку просили (memo:<метка>)
+  const memo = msg ? memoFor(msg.text) : MEMOS.find(m => 'memo:' + m.src === cb.data);
   if (memo) {
+    if (msg) await countEvent(env, 'bot', memo.src).catch(() => {});
+    const sub = await memberStatus(env, from.id).catch(() => 'error');
+    if (sub === 'none') {
+      await api(env, 'sendMessage', {
+        chat_id: chat,
+        text: (cb ? 'Пока не вижу вашей подписки. ' : '') + 'Памятки получают подписчики канала ' + env.CHANNEL + '.\n\nПодпишитесь и нажмите «Я подписался». Памятка придёт сразу.',
+        reply_markup: { inline_keyboard: [
+          [{ text: 'Подписаться на канал', url: channelLink(env) }],
+          [{ text: 'Я подписался', callback_data: 'memo:' + memo.src }],
+        ] },
+      });
+      return new Response('ok');
+    }
+    if (sub !== 'member') {
+      await api(env, 'sendMessage', { chat_id: chat, text: 'Не получилось проверить подписку. Попробуйте ещё раз через минуту.' });
+      return new Response('ok');
+    }
+    const link = env.GAME_URL.replace(/\/?$/, '/') + 'pamyatki/' + memo.file;
     const r = await api(env, 'sendDocument', {
-      chat_id: chat, document: env.GAME_URL.replace(/\/?$/, '/') + 'pamyatki/' + memo.file, caption: memo.caption,
+      chat_id: chat, document: link, caption: memo.caption,
       reply_markup: { inline_keyboard: [[{ text: 'Найти детали в игре', url: env.GAME_URL }]] },
     }).catch(() => null);
-    if (!r || r.ok === false) await api(env, 'sendMessage', { chat_id: chat, text: 'Памятка здесь: ' + env.GAME_URL.replace(/\/?$/, '/') + 'pamyatki/' + memo.file });
-    await countEvent(env, 'bot', memo.src).catch(() => {});
+    if (!r || r.ok === false) await api(env, 'sendMessage', { chat_id: chat, text: 'Памятка здесь: ' + link });
+    await countEvent(env, 'access', memo.src).catch(() => {});
     return new Response('ok');
   }
   if (msg &&!(msg.text || '').startsWith('/start') && !/доступ|игр/i.test(msg.text || '')) {

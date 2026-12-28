@@ -110,15 +110,34 @@ async function onUpdate(req, env, ctx) {
     await api(env, 'sendMessage', { chat_id: chat, text: await statsText(env, n > 0 && n <= 365 ? n : 7), parse_mode: 'HTML' });
     return new Response('ok');
   }
-  // \u043f\u0430\u043c\u044f\u0442\u043a\u0438 \u0438\u0437 \u0440\u043e\u043b\u0438\u043a\u043e\u0432 \u043f\u0440\u043e \u0415\u0413\u042d: \u0441\u043b\u043e\u0432\u043e \u00ab\u0442\u0435\u0440\u043c\u0438\u043d\u00bb \u0438\u043b\u0438 \u00ab\u043e\u0448\u0438\u0431\u043a\u0438\u00bb, \u0430 \u0442\u0430\u043a\u0436\u0435 \u0441\u0441\u044b\u043b\u043a\u0438 /start terminy \u0438 /start oshibki
-  const memo = msg && memoFor(msg.text);
+  // \u043f\u0430\u043c\u044f\u0442\u043a\u0438 \u0438\u0437 \u0440\u043e\u043b\u0438\u043a\u043e\u0432 \u043f\u0440\u043e \u0415\u0413\u042d: \u0441\u043b\u043e\u0432\u0430 \u00ab\u0442\u0435\u0440\u043c\u0438\u043d\u00bb, \u00ab\u043e\u0448\u0438\u0431\u043a\u0438\u00bb, \u00ab\u0440\u0430\u0437\u043c\u0435\u0440\u00bb, \u00ab\u0436\u0430\u043d\u0440\u00bb \u0438\u043b\u0438 \u0441\u0441\u044b\u043b\u043a\u0430 /start terminy.
+  // \u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u043f\u043e\u0434\u043f\u0438\u0441\u043a\u0430 \u043d\u0430 \u043a\u0430\u043d\u0430\u043b, \u043f\u043e\u0442\u043e\u043c \u0444\u0430\u0439\u043b; \u043a\u043d\u043e\u043f\u043a\u0430 \u00ab\u042f \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u043b\u0441\u044f\u00bb \u043f\u043e\u043c\u043d\u0438\u0442, \u043a\u0430\u043a\u0443\u044e \u043f\u0430\u043c\u044f\u0442\u043a\u0443 \u043f\u0440\u043e\u0441\u0438\u043b\u0438 (memo:<\u043c\u0435\u0442\u043a\u0430>)
+  const memo = msg ? memoFor(msg.text) : MEMOS.find(m => 'memo:' + m.src === cb.data);
   if (memo) {
+    if (msg) await countEvent(env, 'bot', memo.src).catch(() => {});
+    const sub = await memberStatus(env, from.id).catch(() => 'error');
+    if (sub === 'none') {
+      await api(env, 'sendMessage', {
+        chat_id: chat,
+        text: (cb ? '\u041f\u043e\u043a\u0430 \u043d\u0435 \u0432\u0438\u0436\u0443 \u0432\u0430\u0448\u0435\u0439 \u043f\u043e\u0434\u043f\u0438\u0441\u043a\u0438. ' : '') + '\u041f\u0430\u043c\u044f\u0442\u043a\u0438 \u043f\u043e\u043b\u0443\u0447\u0430\u044e\u0442 \u043f\u043e\u0434\u043f\u0438\u0441\u0447\u0438\u043a\u0438 \u043a\u0430\u043d\u0430\u043b\u0430 ' + env.CHANNEL + '.\n\n\u041f\u043e\u0434\u043f\u0438\u0448\u0438\u0442\u0435\u0441\u044c \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u00ab\u042f \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u043b\u0441\u044f\u00bb. \u041f\u0430\u043c\u044f\u0442\u043a\u0430 \u043f\u0440\u0438\u0434\u0451\u0442 \u0441\u0440\u0430\u0437\u0443.',
+        reply_markup: { inline_keyboard: [
+          [{ text: '\u041f\u043e\u0434\u043f\u0438\u0441\u0430\u0442\u044c\u0441\u044f \u043d\u0430 \u043a\u0430\u043d\u0430\u043b', url: channelLink(env) }],
+          [{ text: '\u042f \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u043b\u0441\u044f', callback_data: 'memo:' + memo.src }],
+        ] },
+      });
+      return new Response('ok');
+    }
+    if (sub !== 'member') {
+      await api(env, 'sendMessage', { chat_id: chat, text: '\u041d\u0435 \u043f\u043e\u043b\u0443\u0447\u0438\u043b\u043e\u0441\u044c \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u043f\u043e\u0434\u043f\u0438\u0441\u043a\u0443. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437 \u0447\u0435\u0440\u0435\u0437 \u043c\u0438\u043d\u0443\u0442\u0443.' });
+      return new Response('ok');
+    }
+    const link = env.GAME_URL.replace(/\/?$/, '/') + 'pamyatki/' + memo.file;
     const r = await api(env, 'sendDocument', {
-      chat_id: chat, document: env.GAME_URL.replace(/\/?$/, '/') + 'pamyatki/' + memo.file, caption: memo.caption,
+      chat_id: chat, document: link, caption: memo.caption,
       reply_markup: { inline_keyboard: [[{ text: '\u041d\u0430\u0439\u0442\u0438 \u0434\u0435\u0442\u0430\u043b\u0438 \u0432 \u0438\u0433\u0440\u0435', url: env.GAME_URL }]] },
     }).catch(() => null);
-    if (!r || r.ok === false) await api(env, 'sendMessage', { chat_id: chat, text: '\u041f\u0430\u043c\u044f\u0442\u043a\u0430 \u0437\u0434\u0435\u0441\u044c: ' + env.GAME_URL.replace(/\/?$/, '/') + 'pamyatki/' + memo.file });
-    await countEvent(env, 'bot', memo.src).catch(() => {});
+    if (!r || r.ok === false) await api(env, 'sendMessage', { chat_id: chat, text: '\u041f\u0430\u043c\u044f\u0442\u043a\u0430 \u0437\u0434\u0435\u0441\u044c: ' + link });
+    await countEvent(env, 'access', memo.src).catch(() => {});
     return new Response('ok');
   }
   if (msg &&!(msg.text || '').startsWith('/start') && !/\u0434\u043e\u0441\u0442\u0443\u043f|\u0438\u0433\u0440/i.test(msg.text || '')) {
