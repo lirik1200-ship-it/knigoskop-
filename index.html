@@ -1541,8 +1541,8 @@ html[data-theme="dark"] .intro{--wn-dot:#e0574d;}
         </div>
         <div class="ticket">
           <p class="tk-h">Есть код от учителя?</p>
-          <p class="tk-d">Код из четырёх знаков — учитель покажет его на уроке.</p>
-          <div class="code-row"><input id="codeLesson" maxlength="6" autocomplete="off" placeholder="K7QM" aria-label="Код урока"><button id="codeGo" type="button">Войти</button></div>
+          <p class="tk-d">Уроки по коду пока недоступны. Попросите учителя прислать обычную ссылку на набор заданий.</p>
+          <div class="code-row"><input id="codeLesson" disabled maxlength="6" autocomplete="off" placeholder="K7QM" aria-label="Код урока"><button id="codeGo" disabled type="button">Войти</button></div>
           <p class="msg" id="codeMsg"></p>
         </div>
       </section>
@@ -5473,7 +5473,7 @@ function showFinal(){
   $('finList').innerHTML=S.results.map((r,i)=>`<div class="rrow"><img src="${thumb(r.R)}" alt=""><span class="t">${r.R.who?esc(r.R.heroName):(r.R.hero?esc(r.R.heroName)+' · ':'')+'«'+r.R.title+'»'}<small>${AUTHORS.find(a=>a.id===r.R.author).name} · ${DIRS[r.R.dir]}</small></span><span class="p">${fmt(r.sum)}</span></div>`).join('');
   if(S.teams){const [a,b]=S.teams;$('finTeams').hidden=false;$('finTeams').innerHTML=`<span class="${a.score>b.score?'w':''}">${esc(a.n)}: ${fmt(a.score)}</span><span class="${b.score>a.score?'w':''}">${esc(b.n)}: ${fmt(b.score)}</span>`;$('finRank').textContent=a.score===b.score?'Ничья!':'Победа: '+(a.score>b.score?a.n:b.n);}else $('finTeams').hidden=true;
   if(S.present){$('finTotal').textContent=fmt(S.teams[0].score)+' : '+fmt(S.teams[1].score);$('finOf').textContent='счёт команд';}
-  const fs=$('finSync'); fs.hidden=!S.lesson; if(S.lesson){fs.textContent='Отправляю результат учителю…'; saveLesson().then(()=>{fs.textContent=S.lesson.err?'Результат не удалось отправить — покажите этот экран учителю.':'Результат отправлен учителю (урок '+S.lesson.code+').';});}
+  const fs=$('finSync'); fs.hidden=!NETWORK_LESSONS_ENABLED||!S.lesson; if(NETWORK_LESSONS_ENABLED&&S.lesson){fs.textContent='Отправляю результат учителю…'; saveLesson().then(()=>{fs.textContent=S.lesson.err?'Результат не удалось отправить — покажите этот экран учителю.':'Результат отправлен учителю (урок '+S.lesson.code+').';});}
   $('finFree').hidden=!S.cut;
   $('result').hidden=true; $('final').hidden=false; $('final').scrollTop=0;
 }
@@ -5684,6 +5684,8 @@ const EGE={
 };
 
 /* ===== add-ons: teams, ЕГЭ, library, lessons ===== */
+// Keep named network lessons disabled until storage, access and retention are verified.
+const NETWORK_LESSONS_ENABLED=false;
 const CAP={db:null,user:null,uid:null};
 const BONUS=300;
 const thumb=R=>'img/t_'+R.id+'.webp';
@@ -5723,6 +5725,7 @@ function renderEge(R){
 }
 /* --- capabilities --- */
 async function initCaps(){
+  if(!NETWORK_LESSONS_ENABLED) return;
   if(!window.claude||!window.claude.use) return;
   try{
     const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
@@ -5732,9 +5735,10 @@ async function initCaps(){
 }
 function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=A[Math.floor(Math.random()*A.length)];return s;}
 /* --- student: join lesson --- */
-function openLessonJoin(){$('lesMsg').textContent='';$('lesMsg').className='msg';$('joinPanel').hidden=false;
+function openLessonJoin(){if(!NETWORK_LESSONS_ENABLED) return;$('lesMsg').textContent='';$('lesMsg').className='msg';$('joinPanel').hidden=false;
   if(!CAP.db){$('lesMsg').textContent='Уроки работают, когда игра открыта в Claude по ссылке учителя. Без входа можно играть в обычном режиме.';}}
 async function joinLesson(){
+  if(!NETWORK_LESSONS_ENABLED) return;
   const code=$('lesCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''), name=$('lesName').value.trim();
   const m=$('lesMsg'); m.className='msg';
   if(!name){m.textContent='Впишите имя и фамилию';return;}
@@ -5753,6 +5757,7 @@ async function joinLesson(){
 }
 let saveQ=Promise.resolve();
 function saveLesson(){
+  if(!NETWORK_LESSONS_ENABLED) return Promise.resolve();
   if(!S||!S.lesson||!CAP.db) return;
   saveQ=saveQ.then(async()=>{
     try{
@@ -5769,6 +5774,7 @@ function saveLesson(){
 /* --- teacher --- */
 const T={lessons:[],results:[],sel:null,subL:null,subR:null};
 function openTeacher(){
+  if(!NETWORK_LESSONS_ENABLED) return;
   $('teacherPanel').hidden=false;$('teacherPanel').scrollTop=0;
   if(!$('scenePick').dataset.built){
     $('scenePick').innerHTML=POOL.map(R=>{const au=AUTHORS.find(a=>a.id===R.author);return `<label><input type="checkbox" value="${R.id}"><span>«${esc(R.title)}»<br><small>${esc(au.name)}</small></span></label>`;}).join('');
@@ -5781,6 +5787,7 @@ function openTeacher(){
   }
 }
 async function createLesson(){
+  if(!NETWORK_LESSONS_ENABLED) return;
   const scenes=[...$('scenePick').querySelectorAll('input:checked')].map(i=>i.value), m=$('tMsg');
   m.className='msg'; if(!scenes.length){m.textContent='Отметьте хотя бы одну сцену';return;}
   const title=$('lesTitle').value.trim()||('Урок '+new Date().toLocaleDateString('ru-RU'));
@@ -5842,7 +5849,7 @@ $('backWho').onclick=()=>showStep('stepMode');
 $('backPlay').onclick=()=>showStep(LESSON?'stepMode':'stepWho');
 $('doorStudent').onclick=()=>showStep('stepPlay');
 $('doorTeacher').onclick=()=>openTeacherSet(MODE);
-$('codeGo').onclick=()=>{const c=$('codeLesson').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''), m=$('codeMsg'); m.className='msg';
+$('codeGo').onclick=()=>{if(!NETWORK_LESSONS_ENABLED) return;const c=$('codeLesson').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''), m=$('codeMsg'); m.className='msg';
   if(c.length!==4){m.textContent='Код урока — 4 символа.';return;}
   if(!CAP.db){m.textContent='Уроки по коду работают, когда игра открыта в Claude по ссылке учителя. Попросите у учителя ссылку на набор.';return;}
   m.textContent=''; $('lesCode').value=c; openLessonJoin();};
