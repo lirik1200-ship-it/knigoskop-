@@ -5608,6 +5608,10 @@ function tsUpdate(){const ids=tsSel(); $('tsCount').textContent='Выбрано:
   $('slideGo').disabled=!ids.length; $('slideRandom').hidden=TSMODE==='line';
   $('slideSum').textContent=ids.length?'На слайде будет: '+ids.length+' '+tsWord(ids.length)+' из набора.':(TSMODE==='line'?'Линия пуста — выберите писателя и произведения.':'Набор пуст. При желании отдельно начните шесть случайных вопросов режима «'+(TSMODE==='hero'?'Угадай героя':TSMODE==='author'?'Угадай автора':'Угадай сцену')+'».');
   if(TSMODE!=='line')try{localStorage.setItem(tsKey(),JSON.stringify(ids));}catch(e){} tsNav(ids);}
+// Episode labels belong only to the teacher's scene picker (never to gameplay).
+const TEACHER_SCENE_EPISODE=Object.freeze({
+  don:'Курень Мелеховых', senokos:'Сенокос', svadba:'Свадьба Григория и Натальи', vozvrat:'Возвращение Григория'
+});
 function buildTsList(){
   let saved=[]; try{saved=JSON.parse(localStorage.getItem(tsKey())||'[]');}catch(e){}
   document.querySelectorAll('#tsMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===TSMODE));
@@ -5625,7 +5629,7 @@ function buildTsList(){
   if(crit.length)groups.push({key:'c',title:'Критики · вне классов',sc:crit});
   $('tsList').innerHTML=groups.map(({key,title,sc})=>{
     return `<section class="ts-grade"><div class="ts-head"><h3>${title}</h3><button type="button" class="grade-all" data-tg="${key}">${typeof key==='number'?'Выбрать весь класс':'Выбрать всех'}</button></div>`+
-      sc.map(R=>{const au=AUTHORS.find(a=>a.id===R.author);return `<label><input type="checkbox" value="${R.id}"${saved.includes(R.id)?' checked':''}><img src="${thumb(R)}" alt="" loading="lazy"><span>${R.who?esc(R.heroName)+(R.critic?'<em class="ts-ol">критик</em>':'')+(R.olymp?'<em class="ts-ol">олимп.</em>':''):(R.hero?esc(R.heroName)+' · ':'')+'«'+esc(R.title)+'»'}<small>${esc(au.name)}${R.hero?'':' · '+esc(R.place)}</small></span></label>`;}).join('')+'</section>';}).join('');
+      sc.map(R=>{const au=AUTHORS.find(a=>a.id===R.author);return `<label><input type="checkbox" value="${R.id}"${saved.includes(R.id)?' checked':''}><img src="${thumb(R)}" alt="" loading="lazy"><span>${R.who?esc(R.heroName)+(R.critic?'<em class="ts-ol">критик</em>':'')+(R.olymp?'<em class="ts-ol">олимп.</em>':''):(R.hero?esc(R.heroName)+' · ':'')+'«'+esc(R.title)+'»'}${TSMODE==='scene' && TEACHER_SCENE_EPISODE[R.id] ? ' · '+esc(TEACHER_SCENE_EPISODE[R.id]) : ''}<small>${esc(au.name)}${R.hero?'':' · '+esc(R.place)}</small></span></label>`;}).join('')+'</section>';}).join('');
   $('tsList').querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const bx=[...b.closest('section').querySelectorAll('input')],on=bx.some(i=>!i.checked);bx.forEach(i=>i.checked=on);tsUpdate();});
   $('tsList').querySelectorAll('input').forEach(i=>i.onchange=tsUpdate);
   tsUpdate();
@@ -6280,6 +6284,9 @@ drawRuler();
   const count=(el,to,ms,fmtFn)=>{ if(!el) return; if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmtFn(to);return;}
     const t0=performance.now(); const tick=t=>{const k=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-k,3); el.textContent=fmtFn(Math.round(to*e)); if(k<1) requestAnimationFrame(tick);}; requestAnimationFrame(tick); };
   const _sr=showResult; showResult=function(R,x){ _sr.apply(this,arguments);
+    // Projector reveals the answer; no individual response was submitted.
+    $('resMarks').hidden=!!S.present;
+    if(S.present){ $('resMarks').replaceChildren(); $('resTiles').replaceChildren(); return; }
     const kind=(r,max)=>r.pts>=max?'ok':r.pts>0?'part':'no';
     const m=[[R.who?whoLab(R):R.hero?'Герой':'Место',kind(x.pl,MAX.place)],[R.who?'Год рождения':'Направление',kind(x.dr,MAX.dir)],[R.who?'Портрет':'Автор',kind(x.ar,MAX.author)],[R.who?(R.critic?'Статья':'Произведение'):'Название',kind(x.tr,MAX.title)]];
     const last=S.results[S.results.length-1]; if(last&&!S.present) last.marks=m.map(a=>a[1]);
