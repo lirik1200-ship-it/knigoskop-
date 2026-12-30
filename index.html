@@ -2227,10 +2227,12 @@ const ROUNDS = [
    author:'sholokhov', dir:5, year:'1925–1940', place:'хутор Татарский на Дону', city:'veshenskaya', tol:60, accept:['дон','татарск','вешенск'],
    details:['мартовский лёд','винтовка','патроны','спуск к воде','родной дом'],
    desc:'Конец романа. После многих лет войны Григорий Мелехов, потеряв Аксинью, возвращается к родному хутору по мартовскому льду. У него остался только сын. Это и есть то немногое, что связывает его с землёй и миром.',
-   quote:'', cite:'М. А. Шолохов, «Тихий Дон»'}
+   quote:'', cite:'М. А. Шолохов, «Тихий Дон»'},
+  {"id":"dub_court","loop":1,"noPlace":true,"set":6,"img":"img/s_dub_court.webp","title":"Дубровский","titleAlt":["дубровский"],"author":"pushkin","dir":5,"year":"1833","place":"Уездный суд, город не назван","accept":["уездный суд","суд"],"details":["человек у стены","секретарь с бумагой","человек в кресле у открытых дверей"],"desc":"В уездном суде Троекуров слушает решение сидя, а Андрей Гаврилович стоит у стены. Секретарь читает определение суда по делу о Кистенёвке. Изображение — художественная реконструкция.","quote":"он сел при открытых дверях","cite":"А. С. Пушкин, «Дубровский», глава II"}
 ];
 
 const SPOTS={
+ dub_court:[{"x":0.355,"y":0.242,"w":0.039,"h":0.522,"t":"Человек у стены","q":"Один из спорящих слушает решение стоя, прислонившись к стене."},{"x":0.524,"y":0.35,"w":0.035,"h":0.136,"t":"Секретарь с бумагой","q":"Его голос нарушает тишину в зале."},{"x":0.626,"y":0.337,"w":0.079,"h":0.452,"t":"Человек в кресле у открытых дверей","q":"Судьи встретили его с почтением; кресло придвинули у открытых дверей."}],
  slovo:[{x:0.2663,y:.48,w:0.0745,h:.28,t:'Бебрян рукав',q:'Чей-то шёлковый рукав хотели омочить в далёкой степной реке, чтобы утереть кровавые раны.'},
         {x:0.3707,y:.28,w:0.0261,h:.09,t:'Затмение',q:'Интересный факт: полное солнечное затмение в одном и том же месте Земли бывает в среднем раз в 300–400 лет. Весной 1185 года его сочли дурным знаком — но поход не отменили.'},
         {x:0.2924,y:.25,w:0.0186,h:.15,t:'Зегзица',q:'Так в древности называли кукушку. Чей-то плач на рассвете звучит её голосом.'},
@@ -2709,11 +2711,12 @@ const SPOTS={
       {x:0.74,y:0.085,w:0.075,h:0.27,t:'Родной дом',q:'Вот и всё, что осталось в жизни: дом и сын.'}]
 };
 ROUNDS.forEach(r=>{if(SPOTS[r.id]) r.spots=SPOTS[r.id];});
-const READY = ["aust", "blok", "borodino", "braslet", "capri", "chp", "don", "famusov", "fili", "glupov", "grib", "izergil", "groza", "ionych", "kapdoch", "levsha", "liza", "matryona", "meri", "mtsyri", "nadne", "nekrasov", "oblomov", "olesya", "plennik", "mumu", "rozhdestvo", "bezhin", "bulba", "onegin", "otcy", "pin", "plyushkin", "rekviem", "revizor", "sad", "shen", "slovo", "sobach", "strannik", "taman", "vsadnik",'viy','frog','tsarevna','krylov','vasyutka','spyash','dubrov','oleg','urok','smotr','kalash','hamel','gener','biryuk','danko','larra','sudba','terkin','posle','asya','futlyar','kryzh','balnat','dub','ohota','odin','matera','senokos','svadba','vozvrat'];
+const READY = ["dub_court","aust", "blok", "borodino", "braslet", "capri", "chp", "don", "famusov", "fili", "glupov", "grib", "izergil", "groza", "ionych", "kapdoch", "levsha", "liza", "matryona", "meri", "mtsyri", "nadne", "nekrasov", "oblomov", "olesya", "plennik", "mumu", "rozhdestvo", "bezhin", "bulba", "onegin", "otcy", "pin", "plyushkin", "rekviem", "revizor", "sad", "shen", "slovo", "sobach", "strannik", "taman", "vsadnik",'viy','frog','tsarevna','krylov','vasyutka','spyash','dubrov','oleg','urok','smotr','kalash','hamel','gener','biryuk','danko','larra','sudba','terkin','posle','asya','futlyar','kryzh','balnat','dub','ohota','odin','matera','senokos','svadba','vozvrat'];
 const POOL = ROUNDS.filter(r=>READY.includes(r.id));
 POOL.forEach(r=>{r.img='img/s_'+r.id+'.webp';});
 /* --- режим «Угадай героя»: натюрморты из вещей героя (9 класс) --- */
 const HEROES = [
+  {"id":"h_pugachev","hero":true,"grade":8,"loop":1,"img":"img/s_h_pugachev.webp","heroName":"Емельян Пугачёв","heroAlt":["пугачёв","пугачев","емельян пугачёв","емельян пугачев"],"title":"Капитанская дочка","titleAlt":["капитанская дочка"],"author":"pushkin","dir":5,"year":"1836","place":"","details":["Красный казацкий кафтан","Соболья шапка","Белый платок"],"desc":"Лицо сидящего на крыльце человека кажется Гринёву знакомым. Позже за пленника вступается Савельич. Иллюстрация — художественная реконструкция по тексту.","quote":"Лицо его показалось мне знакомо.","cite":"А. С. Пушкин, «Капитанская дочка»","spots":[{"x":0.095,"y":0.242,"w":0.253,"h":0.68,"t":"Красный казацкий кафтан","q":"В этой одежде герой сидит на крыльце комендантского дома. Какая отделка привлекает внимание рассказчика?"},{"x":0.407,"y":0.137,"w":0.183,"h":0.344,"t":"Соболья шапка","q":"Высокий головной убор надвинут на глаза. Что свисает с него?"},{"x":0.684,"y":0.587,"w":0.224,"h":0.35,"t":"Белый платок","q":"Этим предметом герой подаёт знак, не произнося приказа вслух."}]},
   {id:'h_igor', hero:true, loop:1, img:'img/s_h_igor.webp', heroName:'Князь Игорь Святославич', heroAlt:['игорь','князь игорь','игорь святославич','игорь северский'],
    title:'Слово о полку Игореве', titleAlt:['слово о полку игореве','слово о полку игоря','слово о полку'], author:'unknown', dir:1, year:'конец XII века', place:'',
    details:['шелом с водой','червлёный щит','копьё','солнечное затмение'],
@@ -5518,7 +5521,7 @@ function showFinal(){
 $('btnAgain').onclick=()=>{if(S&&S.present){exitPresent();return;}$('final').hidden=true;$('intro').hidden=false;};
 function roundMax(R){return 5000;}
 /* --- выбор классов: сцены распределены по федеральной рабочей программе --- */
-const GRADES={viy:[8],frog:[5],tsarevna:[5],krylov:[5],vasyutka:[5],spyash:[5],dubrov:[6],oleg:[6],urok:[6],smotr:[7],kalash:[7],hamel:[7],gener:[7],biryuk:[7],danko:[7],larra:[7],sudba:[8],terkin:[8],posle:[8],asya:[8],futlyar:[10],kryzh:[10],balnat:[10],dub:[10],ohota:[10],odin:[11],matera:[11],senokos:[11],svadba:[11],vozvrat:[11],slovo:[9],liza:[9],shinel:[8],vsadnik:[9],mtsyri:[8],pin:[10],capri:[11],chp:[11],grib:[11],kapdoch:[8],shen:[10],aust:[10],borodino:[10],fili:[10],groza:[10],blok:[11],taman:[9],meri:[9],oblomov:[10],revizor:[8],famusov:[9],sad:[10],nadne:[11],don:[11],onegin:[9],plyushkin:[9],otcy:[10],matryona:[8],rekviem:[11],glupov:[10],sobach:[8],nekrasov:[10],braslet:[11],levsha:[6],strannik:[10],ionych:[10],izergil:[7,11],olesya:[11],plennik:[5],mumu:[5],rozhdestvo:[5],bezhin:[6],bulba:[7]};
+const GRADES={dub_court:[6],viy:[8],frog:[5],tsarevna:[5],krylov:[5],vasyutka:[5],spyash:[5],dubrov:[6],oleg:[6],urok:[6],smotr:[7],kalash:[7],hamel:[7],gener:[7],biryuk:[7],danko:[7],larra:[7],sudba:[8],terkin:[8],posle:[8],asya:[8],futlyar:[10],kryzh:[10],balnat:[10],dub:[10],ohota:[10],odin:[11],matera:[11],senokos:[11],svadba:[11],vozvrat:[11],slovo:[9],liza:[9],shinel:[8],vsadnik:[9],mtsyri:[8],pin:[10],capri:[11],chp:[11],grib:[11],kapdoch:[8],shen:[10],aust:[10],borodino:[10],fili:[10],groza:[10],blok:[11],taman:[9],meri:[9],oblomov:[10],revizor:[8],famusov:[9],sad:[10],nadne:[11],don:[11],onegin:[9],plyushkin:[9],otcy:[10],matryona:[8],rekviem:[11],glupov:[10],sobach:[8],nekrasov:[10],braslet:[11],levsha:[6],strannik:[10],ionych:[10],izergil:[7,11],olesya:[11],plennik:[5],mumu:[5],rozhdestvo:[5],bezhin:[6],bulba:[7]};
 const GRADE_LIST=[5,6,7,8,9,10,11];
 const inGrades=(R,set)=>R.critic||(GRADES[R.id]||(R.who&&R.grade?[R.grade]:GRADE_LIST)).some(g=>set.has(g));
 let MODE='scene', COUNT=6;
@@ -5610,6 +5613,7 @@ function tsUpdate(){const ids=tsSel(); $('tsCount').textContent='Выбрано:
   if(TSMODE!=='line')try{localStorage.setItem(tsKey(),JSON.stringify(ids));}catch(e){} tsNav(ids);}
 // Episode labels belong only to the teacher's scene picker (never to gameplay).
 const TEACHER_SCENE_EPISODE=Object.freeze({
+ dub_court:"Уездный суд",
   don:'Курень Мелеховых', senokos:'Сенокос', svadba:'Свадьба Григория и Натальи', vozvrat:'Возвращение Григория'
 });
 function buildTsList(){
@@ -5650,6 +5654,7 @@ $('tsPlay').onclick=()=>{const ids=tsSel(); if(!ids.length){$('tsMsg').className
   leaveSet(); LESSON=ids; LINE=TSMODE==='line'; MODE=LINE?'scene':TSMODE; resetGrades(); $('tsPanel').hidden=true; applyModeTexts(); renderGrades(); renderCount(); showStep('stepPlay');};
 $('slideGo').onclick=()=>startPresent(false); $('slideRandom').onclick=()=>startPresent(true);
 const EGE={
+ dub_court:{"q":"Кому в уездном суде придвинули кресло?","o":["Андрею Дубровскому","Кириле Троекурову","Владимиру Дубровскому","Антону Спицыну"],"a":1,"e":"Кириле Троекурову. «Дубровский», А. С. Пушкин. Андрей Гаврилович слушает решение стоя у стены."},
  slovo:{q:'Ярославна обращается к Ветру, Днепру и Солнцу. Как называется такой приём?',o:['Риторическое обращение','Гипербола','Литота','Градация'],a:0,e:'Обращение к неодушевлённому как к живому собеседнику: риторическое обращение (апострофа) в сочетании с олицетворением.'},
  liza:{q:'Какая фраза рассказчика стала крылатой?',o:['«И крестьянки любить умеют»','«Рукописи не горят»','«Счастливые часов не наблюдают»','«Человек — это звучит гордо»'],a:0,e:'«…ибо и крестьянки любить умеют» — формула сентиментализма: чувство не зависит от сословия.'},
  shinel:{q:'К какому типу героев относится Акакий Акакиевич?',o:['«Маленький человек»','«Лишний человек»','«Новый человек»','Герой-резонёр'],a:0,e:'Башмачкин — один из главных образов «маленького человека» в русской литературе.'},
